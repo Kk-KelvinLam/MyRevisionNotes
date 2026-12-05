@@ -2,3 +2,7 @@
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
 NITRO_PRESET = "node-server"
 VITE_AUTH_ENABLED = "false"
+NIXPACKS_NODE_VERSION = "22"
+
+[phases.install]
+cmds = ["npm install --no-audit --no-fund"]
