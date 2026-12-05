@@ -65,6 +65,24 @@ export const earlyLectures: Lecture[] = [
             ["Numerical", "yes", "yes", "age, temperature, GPA"],
           ],
         },
+        tables: [
+          {
+            caption: "How a short exam prompt is answered.",
+            headers: ["You are given", "Write"],
+            rows: [
+              ["hair colour, city", "nominal"],
+              ["Yes/No", "binary"],
+              ["grade A/B/C", "ordinal; do not average the letters"],
+              ["age, GPA, temperature", "numerical"],
+              ["a relational table", "structured"],
+              ["JSON or XML", "semi-structured"],
+              ["pixels before features", "unstructured"],
+              ["one faster machine", "scale up"],
+              ["more machines", "scale out"],
+              ["wrong or missing fields", "veracity"],
+            ],
+          },
+        ],
       },
       {
         id: "models",
@@ -187,6 +205,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "tf(i,j) 是詞 i 在文件 j 的次數。df(i) 是包含詞 i 的文件數。$idf(i) = log_2(N / df(i))$，N = 3。權重 $w = tf × idf$。詞要喺呢份文件密、喺其他文件稀，權重先高。",
+          "三個 cosine 是 query 用原始次數、文件用 TF-IDF 權重。hotel 的 idf 是 0，所以 query 同 Doc 1 都只剩 quiet、cheap、nice 各 0.585。點積 $3 × 0.585$，兩邊長度相除得 $√3 / 2 ≈ 0.866$。Doc 2 只剩 quiet 同 nice，得 $1/√2 ≈ 0.707$。Doc 3 只在 cheap 同 query 重疊，約 0.173。",
         ],
         tables: [
           {
@@ -219,6 +238,15 @@ export const earlyLectures: Lecture[] = [
               ["3", "0.173"],
             ],
           },
+          {
+            caption: "Why those three cosines. Query stays as raw counts (1, 1, 1, 0, 1). Document weights are tf × idf, and hotel drops out.",
+            headers: ["Document", "Overlap that survives", "Cosine"],
+            rows: [
+              ["1", "quiet, cheap, nice, each 0.585", "√3 / 2 ≈ 0.866"],
+              ["2", "quiet and nice only", "1 / √2 ≈ 0.707"],
+              ["3", "cheap only; noise is absent from the query", "≈ 0.173"],
+            ],
+          },
         ],
       },
       {
@@ -229,6 +257,7 @@ export const earlyLectures: Lecture[] = [
           "距離同相似度方向相反。每個維度可以再乘權重 wi。",
         ],
         shown: [
+          { name: "Minkowski", expr: "(Σ_{i=1}^{p} |x_i − y_i|^N)^{1/N}", en: "N = 1 is Manhattan. N = 2 is Euclidean.", zh: "N = 1 是 Manhattan。N = 2 是 Euclidean。" },
           { name: "Manhattan", expr: "Σ_{i=1}^{p} |x_i − y_i|", en: "Minkowski with N = 1: the sum of absolute coordinate gaps.", zh: "Minkowski 的 N = 1：座標差的絕對值之和。" },
           { name: "Euclidean", expr: "sqrt{Σ_{i=1}^{p} (x_i − y_i)^2}", en: "N = 2. Non-negative, zero from a point to itself, symmetric, and it obeys the triangle inequality.", zh: "N = 2。非負、自己到自己是 0、對稱、符合三角不等式。" },
           { name: "Centroid", expr: "(x_1 + … + x_n) / n", en: "The coordinate-wise mean of n points. k-means moves each centre to this.", zh: "n 個點的座標平均。k-means 每輪都把中心搬到這裡。" },
@@ -251,6 +280,26 @@ export const earlyLectures: Lecture[] = [
         bullets: [
           "限制：要預先給 k；受初始中心影響；離群點會拉走中心；傾向球形、大小相近的簇。",
         ],
+        tables: [
+          {
+            caption: "One iteration. Centres start at (1, 1) and (7, 6). Worked method, not a slide figure. Distance is Euclidean.",
+            headers: ["Point", "Distance to (1,1)", "Distance to (7,6)", "Assigned"],
+            rows: [
+              ["A (1, 1)", "0", "√61 ≈ 7.81", "(1, 1)"],
+              ["B (2, 1)", "1", "√50 ≈ 7.07", "(1, 1)"],
+              ["C (6, 5)", "√41 ≈ 6.40", "√2 ≈ 1.41", "(7, 6)"],
+              ["D (7, 6)", "√61 ≈ 7.81", "0", "(7, 6)"],
+            ],
+          },
+          {
+            caption: "Update. A new centre is the mean of the points just assigned to it.",
+            headers: ["Centre", "Points", "New centre"],
+            rows: [
+              ["first", "A, B", "((1+2)/2, (1+1)/2) = (1.5, 1)"],
+              ["second", "C, D", "((6+7)/2, (5+6)/2) = (6.5, 5.5)"],
+            ],
+          },
+        ],
       },
       {
         id: "dbscan",
@@ -269,6 +318,18 @@ export const earlyLectures: Lecture[] = [
           "若 p 是 core，開一個簇，把鄰域裡未處理的點放進隊列，逐個檢查：新的 core 就擴張，否則標成 border。",
           "若 p 不是 core，先標未歸簇；之後如果被別的 core 掃到就變成 border，算法結束仍無簇則是 outlier。",
         ],
+        tables: [
+          {
+            caption: "Points on a line: 0, 1, 1.2, 8. Eps = 1.5, MinPts = 3, counting the point itself. Worked method, not a slide figure.",
+            headers: ["Point", "Points inside Eps", "Count", "Label"],
+            rows: [
+              ["0", "0, 1, 1.2", "3", "core"],
+              ["1", "0, 1, 1.2", "3", "core"],
+              ["1.2", "0, 1, 1.2", "3", "core"],
+              ["8", "8 only", "1", "outlier"],
+            ],
+          },
+        ],
       },
       {
         id: "hier",
@@ -286,6 +347,18 @@ export const earlyLectures: Lecture[] = [
             ["Centroid", "the distance between the two centroids"],
           ],
         },
+        tables: [
+          {
+            caption: "A at 0, B at 1, C at 4, D at 5. Merge A–B and C–D first (both distance 1). The next height depends on the linkage. Worked method, not a slide figure.",
+            headers: ["Linkage", "Distance of {A,B} to {C,D}", "Which pair sets it"],
+            rows: [
+              ["Single", "3", "nearest pair is B–C"],
+              ["Complete", "5", "furthest pair is A–D"],
+              ["Average", "(4+5+3+4)/4 = 4", "mean of A–C, A–D, B–C, B–D"],
+              ["Centroid", "4", "centres are 0.5 and 4.5"],
+            ],
+          },
+        ],
       },
     ],
     formulas: [
@@ -463,6 +536,18 @@ export const earlyLectures: Lecture[] = [
           "kNN：只睇少數鄰居，對 noise 同 outlier 非常敏感。",
           "樸素貝葉斯：數據少都做得，速度快；代價是獨立假設。",
         ],
+        tables: [
+          {
+            caption: "Query (0.2, 0.2), k = 3, Euclidean. The three nearest votes are Y, Y, N, so the prediction is Y. Worked method, not a slide figure.",
+            headers: ["Neighbour", "Class", "Distance", "In the k"],
+            rows: [
+              ["(0, 0)", "Y", "√0.08 ≈ 0.28", "yes"],
+              ["(0, 1)", "Y", "√0.68 ≈ 0.82", "yes"],
+              ["(1, 0)", "N", "√0.68 ≈ 0.82", "yes"],
+              ["(5, 5)", "N", "much larger", "no"],
+            ],
+          },
+        ],
       },
     ],
     formulas: [
@@ -524,6 +609,17 @@ export const earlyLectures: Lecture[] = [
           title: "Word count",
           text: "Map:    每個詞 w → emit(w, 1)\nReduce: 對同一個 w，把所有 1 相加 → emit(w, 總數)",
         },
+        tables: [
+          {
+            caption: "Input line “a b a”. Trace the pairs. The reducer never sees a word that belongs to another key.",
+            headers: ["Stage", "What you write down"],
+            rows: [
+              ["Map", "(a, 1), (b, 1), (a, 1)"],
+              ["Shuffle", "a → [1, 1]; b → [1]"],
+              ["Reduce", "(a, 2), (b, 1)"],
+            ],
+          },
+        ],
       },
       {
         id: "sql",
@@ -597,6 +693,11 @@ export const earlyLectures: Lecture[] = [
           "讀的時候客戶端先問 NameNode 塊的位置，再直接同 DataNode 傳數據，內容不經過 NameNode。寫亦是先向 NameNode 拿安排，再沿副本管道寫。",
           "MapReduce 跑在 HDFS 上時會盡量把 map 派到塊所在的節點（locality）。負載不均時，已經完成的任務可以開冗餘執行去追上落後的工人。失敗靠重新執行，而不是靠你自己寫鎖。",
         ],
+        pipeline: [
+          { name: "Ask", zhName: "問位置", en: "The client asks the NameNode which DataNodes hold the block.", zh: "客戶端問 NameNode 這個塊在哪些 DataNode。" },
+          { name: "Read", zhName: "直接讀", en: "Bytes come from the nearest DataNode. File bytes do not pass through the NameNode.", zh: "位元組從最近的 DataNode 來。檔案內容不經過 NameNode。" },
+          { name: "Retry", zhName: "換副本", en: "If that DataNode fails, read another replica of the same block.", zh: "這個 DataNode 壞了，就改讀同一個塊的另一個副本。" },
+        ],
       },
       {
         id: "spark",
@@ -609,6 +710,17 @@ export const earlyLectures: Lecture[] = [
         cards: [
           { name: "Narrow", zhName: "窄", en: "map and filter do not move equal keys together.", zh: "map、filter 唔使把相同 key 搬到一起。" },
           { name: "Wide", zhName: "寬", en: "groupByKey and reduceByKey shuffle.", zh: "groupByKey、reduceByKey 要 shuffle。" },
+        ],
+        tables: [
+          {
+            caption: "Name the stage before you name the speed. An action is what makes the DAG run.",
+            headers: ["Call", "Kind", "Moves data across partitions?"],
+            rows: [
+              ["map, filter", "narrow transformation", "no"],
+              ["reduceByKey, groupByKey", "wide transformation", "yes, a shuffle"],
+              ["count, collect, saveAsTextFile", "action", "runs the recorded DAG"],
+            ],
+          },
         ],
       },
     ],
@@ -660,6 +772,33 @@ export const earlyLectures: Lecture[] = [
           "MSE：$L = (1/2) Σ_{i=1}^{m} (h_i − y_i)^2$。預測愈貼近標籤，損失愈小。分類也可以用。",
           "Cross-entropy：$L = − Σ_{i=1}^{k} y_i log(h_i)$。one-hot 標籤只有一維是 1，所以就是 −log(正確類的概率)。正確類概率愈低，損失愈大。",
           "訓練就是改 θ，令 cost 下降。",
+        ],
+        tables: [
+          {
+            caption: "Numbers you should be able to recompute. Sigmoid uses e ≈ 2.718. Softmax of scores (2, 1). Cross-entropy of a correct-class probability 0.8.",
+            headers: ["Quantity", "Plug-in", "Value"],
+            rows: [
+              ["σ(0)", "1 / (1 + e^0)", "0.5"],
+              ["σ(2)", "1 / (1 + e^(−2))", "≈ 0.881"],
+              ["softmax of 2", "e^2 / (e^2 + e) ≈ 7.389 / 10.107", "≈ 0.731"],
+              ["softmax of 1", "e / (e^2 + e)", "≈ 0.269"],
+              ["cross-entropy", "−log(0.8), one-hot on that class", "≈ 0.223"],
+            ],
+          },
+          {
+            caption: "One gradient step. One example, x = 2, y = 4, θ0 = 0, θ1 = 0, α = 0.1. h = 0, so h − y = −4. Update both parameters from these old values.",
+            headers: ["Parameter", "Update", "New value"],
+            rows: [
+              ["θ0", "0 − 0.1 × (−4)", "0.4"],
+              ["θ1", "0 − 0.1 × (−4) × 2", "0.8"],
+              ["next h", "0.4 + 0.8 × 2", "2, closer to 4"],
+            ],
+          },
+          {
+            caption: "One 3×3 convolution at the single position where the window fits. Each output is a multiply-add, then the window would step by the stride.",
+            headers: ["Input window", "Filter", "Output"],
+            rows: [["1 2 0 / 0 1 3 / 2 0 1", "1 0 0 / 0 1 0 / 0 0 1", "1×1 + 1×1 + 1×1 = 3"]],
+          },
         ],
       },
       {

@@ -86,6 +86,7 @@ export const earlyGloss: Record<string, Gloss> = {
         title: "TF-IDF: the three documents",
         paragraphs: [
           "tf(i, j) is how often term i occurs in document j. df(i) is how many documents contain term i. $idf(i) = log_2(N / df(i))$ with N = 3. The weight is $w = tf × idf$. A term scores high when it is frequent here and rare elsewhere.",
+          "The three cosines compare the raw query counts with TF-IDF document weights. Hotel has idf 0, so the query and document 1 both keep quiet, cheap, and nice at 0.585. The dot product is $3 × 0.585$, and dividing by the two lengths gives $√3 / 2 ≈ 0.866$. Document 2 keeps only quiet and nice, so the cosine is $1/√2 ≈ 0.707$. Document 3 overlaps the query only on cheap, about 0.173.",
         ],
       },
       dist: {

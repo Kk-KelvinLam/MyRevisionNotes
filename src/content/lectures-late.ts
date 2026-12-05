@@ -40,6 +40,18 @@ export const lateLectures: Lecture[] = [
           "DFS 用堆疊或遞歸，先走到底再回溯。它不保證最短路。",
           "兩者都要用 visited，避免循環圖無限走。",
         ],
+        tables: [
+          {
+            caption: "Undirected edges A–B, A–C, B–D. BFS from A. Worked order, not a slide figure. The first time a vertex is reached is its distance.",
+            headers: ["Dequeue", "Queue after", "Distance just fixed"],
+            rows: [
+              ["start", "A", "dist(A) = 0"],
+              ["A", "B, C", "dist(B) = dist(C) = 1"],
+              ["B", "C, D", "dist(D) = 2"],
+              ["C", "D", "D is already seen"],
+            ],
+          },
+        ],
       },
       {
         id: "cent",
@@ -50,6 +62,18 @@ export const lateLectures: Lecture[] = [
           "Degree centrality 就是度（有向圖要講明 in 或 out）。Closeness：$C(v) = 1 / Σ_{u ≠ v} dist(v, u)$，dist 是最短路。課程例子：頂點 2 到 1,3,4,5,6,7 的距離是 1,1,2,2,1,2，所以 $C(2) = 1/9$。適用於連通無向圖，n > 1。",
           "PageRank 量全局重要性。頁可以因為很多頁指向它而高，也可以因為少數高分頁把分數集中傳給它而高。課堂例子：C 的入鏈少過 E，但 B 只指向 C，所以 C 分到 B 的大部分分數，C 可以高過 E。",
           "n 個點，初始 PR = 1/n。假設每點都有出邊。迭代：$PR'(v) = (1−d)/n + d Σ_{u → v} (PR(u) / outdeg(u))$。每一輪所有 PR 加總仍是 1；(1−d) 那一份平均分給每個點。",
+          "下面用 d = 0.85 走一輪，方便對公式。三點：1→2，2→3，3→1 同 3→2。出度是 1、1、2。初始每個 1/3。(1−d)/n = 0.05。這不是投影片裡 C 同 E 那張圖。",
+        ],
+        tables: [
+          {
+            caption: "One PageRank iteration. Sum of the new scores is 1.",
+            headers: ["Vertex", "Incoming terms", "PR'"],
+            rows: [
+              ["1", "only 3, and 3 splits its score in half", "0.05 + 0.85 × (1/3) / 2 ≈ 0.192"],
+              ["2", "all of 1, plus half of 3", "0.05 + 0.85 × (1/3 + 1/6) = 0.475"],
+              ["3", "all of 2", "0.05 + 0.85 × (1/3) ≈ 0.333"],
+            ],
+          },
         ],
       },
       {
@@ -65,6 +89,19 @@ export const lateLectures: Lecture[] = [
           "對仍在隊列裡的出邊鄰居做鬆弛：若 dist[u] + w(u, v) 更小，就更新 dist 同 parent，並 decrease-key。",
           "若抽出的點已經是無限大，剩下的都不可達。",
         ],
+        tables: [
+          {
+            caption: "Edges A→B 1, A→C 4, B→C 1, C→D 1. Start at A. Worked method, not a slide figure. After a vertex is extracted, its distance is final.",
+            headers: ["Extract", "dist A", "dist B", "dist C", "dist D"],
+            rows: [
+              ["—", "0", "∞", "∞", "∞"],
+              ["A", "0", "1", "4", "∞"],
+              ["B", "0", "1", "2", "∞"],
+              ["C", "0", "1", "2", "3"],
+              ["D", "0", "1", "2", "3"],
+            ],
+          },
+        ],
       },
       {
         id: "sim",
@@ -75,6 +112,17 @@ export const lateLectures: Lecture[] = [
         shown: [
           { name: "Jaccard", expr: "|N(v) ∩ N(u)| / |N(v) ∪ N(u)|", en: "Local: it only compares the neighbour sets of two vertices. PageRank looks at the whole graph.", zh: "只比較兩個點的鄰居集合，所以是局部的。PageRank 先看全圖。" },
         ],
+        tables: [
+          {
+            caption: "N(u) = {a, b, c}, N(v) = {b, c, d}. Intersection has 2, union has 4.",
+            headers: ["Piece", "Set", "Size"],
+            rows: [
+              ["intersection", "{b, c}", "2"],
+              ["union", "{a, b, c, d}", "4"],
+              ["Jaccard", "2/4", "0.5"],
+            ],
+          },
+        ],
       },
       {
         id: "cc",
@@ -84,6 +132,17 @@ export const lateLectures: Lecture[] = [
           "有向圖的 strongly connected component：沿有向邊互相可達。",
           "Weakly connected：忽略方向後的無向連通分量。",
           "局部聚類係數看一個點的鄰居之間實際有幾多邊，相對它們可以有的邊。k 個鄰居在無向圖最多 k(k−1)/2 條邊，係數就是實際邊數除以這個上限。全圖係數是各點的平均。",
+        ],
+        tables: [
+          {
+            caption: "Vertex v has 4 neighbours and those neighbours have 3 edges between them. Maximum is 4×3/2 = 6.",
+            headers: ["Count", "Value"],
+            rows: [
+              ["k", "4"],
+              ["edges among neighbours", "3"],
+              ["C(v)", "3/6 = 0.5"],
+            ],
+          },
         ],
       },
     ],
@@ -135,6 +194,11 @@ export const lateLectures: Lecture[] = [
         paragraphs: [
           "橫向擴展是加機器並行做。分片把數據切開，複製用來增加讀容量同可用性。複製之後，多個副本要一致就變難。兩階段提交用協調者先問所有人能否提交，全部答應才真正提交；有人失敗或網絡切開，就會卡住或要放棄可用性。",
         ],
+        pipeline: [
+          { name: "Prepare", zhName: "詢問", en: "The coordinator asks every participant whether it can commit.", zh: "協調者問每一個參與者能否提交。" },
+          { name: "Vote", zhName: "投票", en: "Each participant answers yes or no. A yes means it can finish; it must not forget that promise.", zh: "每個參與者答 yes 或 no。答 yes 就要能完成，不能反悔。" },
+          { name: "Decide", zhName: "決定", en: "All yes: commit. Any no, or a lost participant: abort. Waiting forever is the availability cost.", zh: "全部 yes 才 commit。有人 no，或者有人失聯，就 abort。一直等就是可用性的代價。" },
+        ],
       },
       {
         id: "amdahl",
@@ -149,7 +213,10 @@ export const lateLectures: Lecture[] = [
           {
             caption: "speedup = 1 / (s + (1−s)/p)",
             headers: ["s", "p", "(1−s)/p", "denominator", "speedup"],
-            rows: [["0.2", "4", "0.2", "0.4", "2.5"]],
+            rows: [
+            ["0.2", "4", "0.2", "0.4", "2.5"],
+            ["0.2", "∞", "0", "0.2", "5 = 1/s"],
+          ],
           },
         ],
       },
@@ -236,6 +303,16 @@ export const lateLectures: Lecture[] = [
           title: "Update both at once",
           text: "h = θ_0 + θ_1 x\nθ_0 := θ_0 − α (1/m) Σ_{i=1}^{m} (h(x_i) − y_i)\nθ_1 := θ_1 − α (1/m) Σ_{i=1}^{m} (h(x_i) − y_i) x_i",
         },
+        tables: [
+          {
+            caption: "One step, one point. x = 2, y = 4, θ0 = 0, θ1 = 0, α = 0.1, m = 1. Same arithmetic as the neural-net step: h − y = −4.",
+            headers: ["Parameter", "Update", "Result"],
+            rows: [
+              ["θ0", "0 − 0.1 × (−4)", "0.4"],
+              ["θ1", "0 − 0.1 × (−4) × 2", "0.8"],
+            ],
+          },
+        ],
       },
       {
         id: "multi",
@@ -251,6 +328,7 @@ export const lateLectures: Lecture[] = [
         paragraphs: [
           "序列可以拆成趨勢、季節、以及剩低的波動。預測先看圖，再選模型，再用誤差檢討。",
           "Bias（mean error）= $(Σ_{t=1}^{n} (Y_t − F_t)) / n$。正負會抵消，所以偏差小不代表準。MAD 或 MAE = $(Σ_{t=1}^{n} |Y_t − F_t|) / n$，先取絕對值。",
+          "三個誤差 +3、−1、−2：和是 0，所以 bias 是 0；絕對值之和是 6，MAD 是 2。偏差為 0 不代表每次都準。",
         ],
       },
       {
@@ -262,6 +340,17 @@ export const lateLectures: Lecture[] = [
           "k 期移動平均：用最近 k 個實際值的平均預測下一期。課堂貨倉例子，三期：(10+12+16)/3 = 12.67，下一窗 (12+16+13)/3 = 13.67。窗愈長愈穩、愈慢反應。",
           "加權移動平均：近期通常權重更大，權重由你指定。",
           "簡單指數平滑：Ft = α Y_t + (1−α) F_{t−1}。只要上一期預測同最新觀察。α 愈大愈跟新數據，愈小愈平滑。適合相對穩定、沒有明顯趨勢的序列。",
+        ],
+        tables: [
+          {
+            caption: "One SES step. Latest observation Y = 10, previous forecast F = 8, α = 0.2.",
+            headers: ["Term", "Value"],
+            rows: [
+              ["α Y", "0.2 × 10 = 2"],
+              ["(1−α) F", "0.8 × 8 = 6.4"],
+              ["new forecast", "8.4"],
+            ],
+          },
         ],
       },
       {
@@ -342,6 +431,19 @@ export const lateLectures: Lecture[] = [
         ],
         shown: [
           { name: "Bowley", expr: "(Q_3 + Q_1 − 2 Q_2) / (Q_3 − Q_1)", en: "The numerator is (Q3 − Q2) − (Q2 − Q1). A longer upper half is positive.", zh: "分子就是上半段減下半段。上半段較長就是正偏。" },
+        ],
+        tables: [
+          {
+            caption: "Q1 = 10, Q2 = 12, Q3 = 20. Upper half is 8, lower half is 2, so the skew is positive.",
+            headers: ["Piece", "Value"],
+            rows: [
+              ["Q3 − Q2", "8"],
+              ["Q2 − Q1", "2"],
+              ["numerator Q3 + Q1 − 2 Q2", "6"],
+              ["denominator Q3 − Q1", "10"],
+              ["Bowley", "0.6"],
+            ],
+          },
         ],
       },
       {
@@ -456,6 +558,17 @@ export const lateLectures: Lecture[] = [
           "IDaaS：身份服務。SSO 讓員工一組憑證進多個內部系統；人離職時只要在認證伺服器停用帳戶。OpenID 則是用一個外部帳戶登入多個網站。",
           "NaaS：直接、安全地用網絡基礎設施，例如自訂路由、虛擬網絡、頻寬，供應商負責維護。",
           "AIaaS / MLaaS / MaaS：投影片把它們寫成 SaaS 的專門形式。AIaaS 偏呼叫 AI 功能；MLaaS 偏訓練同部署模型。",
+        ],
+        tables: [
+          {
+            caption: "Who operates what. The exam contrast is the boundary, not a product name.",
+            headers: ["Model", "You manage", "The provider manages"],
+            rows: [
+              ["IaaS", "OS and applications", "machines, VMs, storage, network"],
+              ["PaaS", "your application", "the runtime and deploy tools"],
+              ["SaaS", "using the software", "the software and everything under it"],
+            ],
+          },
         ],
       },
       {

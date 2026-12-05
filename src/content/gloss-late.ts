@@ -42,6 +42,7 @@ export const lateGloss: Record<string, Gloss> = {
           "Degree centrality is the degree (say in or out on a directed graph). Closeness is $C(v) = 1 / Σ_{u ≠ v} dist(v, u)$, where dist is shortest-path distance. In the example, vertex 2’s distances to 1, 3, 4, 5, 6, 7 are 1, 1, 2, 2, 1, 2, so $C(2) = 1/9$. This form is for a connected undirected graph with n > 1.",
           "PageRank measures global importance. A page can rank high because many pages point to it, or because a few high-rank pages send it a large share. In the lecture example, C has fewer in-links than E, but B points only to C, so C receives most of B’s rank and can outrank E.",
           "With n nodes, start from PR = 1/n. Assume every node has an out-edge. The update is $PR'(v) = (1−d)/n + d Σ_{u → v} (PR(u) / outdeg(u))$. Each round the scores still sum to 1. The (1−d) mass is shared evenly.",
+          "One iteration below uses d = 0.85 so the formula can be checked. Three vertices: 1→2, 2→3, and 3→1 together with 3→2. Out-degrees are 1, 1, and 2. Each score starts at 1/3. (1−d)/n = 0.05. This is not the slide’s picture of C and E.",
         ],
       },
       short: {
@@ -178,6 +179,7 @@ export const lateGloss: Record<string, Gloss> = {
         paragraphs: [
           "A series can be split into trend, seasonality, and whatever fluctuation remains. Look at the plot, choose a model, then check the errors.",
           "Bias (mean error) = $(Σ_{t=1}^{n} (Y_t − F_t)) / n$. Signs cancel, so a small bias does not mean the forecast is accurate. MAD or MAE = $(Σ_{t=1}^{n} |Y_t − F_t|) / n$.",
+          "Errors +3, −1, and −2 sum to 0, so the bias is 0. The absolute values sum to 6, so MAD is 2. Zero bias does not mean every forecast was exact.",
         ],
       },
       stat: {
