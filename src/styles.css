@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans TC", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Noto Sans TC", serif;
+  --color-paper: #f3efe6;
+  --color-ink: #1c1915;
+  --color-muted: #6e675e;
+  --color-card: #fbf8f2;
+  --color-line: #e3d9c8;
+  --color-accent: #0f6e5c;
+  --color-accent-fg: #f3faf7;
+  --color-stamp: #8d4a1f;
+  --color-stamp-soft: #f6eadf;
+  --radius-lg: 0.875rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    --header-h: 7.25rem;
+    scroll-padding-top: calc(var(--header-h) + 3.75rem);
+  }
+  @media (min-width: 640px) {
+    html {
+      --header-h: 4rem;
+      scroll-padding-top: calc(var(--header-h) + 3.25rem);
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p,
+  li,
+  td {
+    overflow-wrap: break-word;
+  }
+  pre {
+    overflow-wrap: anywhere;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    body {
+      background: white;
+    }
+  }
+}

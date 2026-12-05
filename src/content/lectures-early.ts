@@ -1,0 +1,654 @@
+import type { Lecture } from "./types";
+
+export const earlyLectures: Lecture[] = [
+  {
+    id: "1",
+    no: 1,
+    en: "Introduction to Big Data",
+    zh: "大數據導論",
+    blurb: "4V、擴展策略、屬性類型、數據模型，以及五步分析流程。後面每一課都掛在這條骨架上。",
+    threads: ["骨架", "監督/非監督"],
+    revisionNote: "Revision 直接重考 4V、scale-up/out、屬性、數據模型、結構/非結構、五步流程。",
+    sections: [
+      {
+        id: "assess",
+        title: "考核你要記住的數字",
+        paragraphs: [
+          "期末佔 70%。允許一張 A4 雙面 reference，並要帶計算機。兩份 written assignment 共 15%，project（code、report、presentation，一組 3–4 人）15%。",
+          "遲交：24 小時內扣 20%，24 至 48 小時扣 40%，之後 0 分。所有評估禁止抄襲，亦禁止用生成式 AI。",
+        ],
+        bullets: [
+          "Learning objectives：理解 big data 的挑戰；管理、儲存、查詢不同形態的數據；熟悉經典分析同機器學習；熟悉大規模工具；分析真實應用。",
+          "課序：1 導論，2–3 經典分析，4 Hadoop/MapReduce，5 HDFS/Spark，6 神經網路，7 圖，8 儲存，9 更多分析，10 視覺化，11 雲端同 revision，12–13 project 報告。",
+        ],
+      },
+      {
+        id: "4v",
+        title: "4V，不是 5V",
+        exam: true,
+        paragraphs: [
+          "這門課的特徵是四個 V。考試如果見到 Value 或 Variability，那是其他教材，不是這份大綱。",
+        ],
+        cards: [
+          { name: "Volume", zhName: "量", en: "One machine cannot store it or scan it.", zh: "單一機器放唔落、掃唔完。" },
+          { name: "Velocity", zhName: "速度", en: "How fast data arrives, and how fast you must process it.", zh: "數據產生得有幾快，以及你要處理得有幾快。" },
+          { name: "Variety", zhName: "形態", en: "Tables, text, graphs, images, audio, and spatial data can show up together.", zh: "關聯表、文字、圖、影像、聲音、時空數據可以同時出現。" },
+          { name: "Veracity", zhName: "可信度", en: "Records can be wrong, missing, or contradictory.", zh: "數據可以錯、缺、互相矛盾，唔好假設全部可信。" },
+        ],
+      },
+      {
+        id: "towards",
+        title: "Towards big data：三條高層策略",
+        exam: true,
+        cards: [
+          { name: "Scale up", zhName: "向上", en: "One stronger machine.", zh: "一部更勁的機器。" },
+          { name: "Scale out", zhName: "向外", en: "More machines.", zh: "更多機器。" },
+          { name: "Better algorithms", zhName: "更好的算法", en: "Efficiency means faster and cheaper. Effectiveness means a more useful result.", zh: "Efficiency 是更快、更省。Effectiveness 是結果更有用。" },
+        ],
+        paragraphs: [
+          "技術清單包括大規模並行、海量儲存、高速網絡、高效能計算、task/thread 管理、數據挖掘、檢索、機器學習、視覺化。Lec 4 之後先逐項落地。",
+        ],
+      },
+      {
+        id: "attr",
+        title: "屬性類型",
+        exam: true,
+        paragraphs: [
+          "定性同定量要分開。定性裡，nominal 冇有意義的次序（髮色、城市）；binary 只有兩個狀態（0/1、有/無、真/假）。定量裡，numerical 可以做算術（年齡、溫度）；ordinal 有次序但距離唔可以當數字相減（等級 A/B/C，時間戳在投影片亦放在這一格）。",
+        ],
+        table: {
+          headers: ["Type", "Order", "Arithmetic", "Example"],
+          rows: [
+            ["Nominal", "none", "none", "hair colour, city"],
+            ["Binary", "two states", "treat as a category", "Yes/No"],
+            ["Ordinal", "yes", "no", "Grade A/B/C"],
+            ["Numerical", "yes", "yes", "age, temperature, GPA"],
+          ],
+        },
+      },
+      {
+        id: "models",
+        title: "數據模型同結構",
+        exam: true,
+        cards: [
+          { name: "Structured", zhName: "結構", en: "A model exists in advance, such as a relational table.", zh: "有預先模型，例如關聯表。" },
+          { name: "Semi-structured", zhName: "半結構", en: "JSON and XML have tags, but not a fixed table schema.", zh: "JSON 同 XML 有標籤，但唔係固定欄位的表。" },
+          { name: "Unstructured", zhName: "非結構", en: "Pixels have no queryable meaning until feature extraction turns them into vectors.", zh: "像素冇可以直接查詢的語意，要先抽特徵變成向量。" },
+        ],
+        paragraphs: [
+          "課程列出的模型：relational、text、graph、images/videos、audio、spatial、XML、JSON。",
+        ],
+      },
+      {
+        id: "five",
+        title: "五步分析流程",
+        exam: true,
+        pipeline: [
+          {
+            name: "Acquire",
+            zhName: "取得",
+            en: "Collect the data, then store it, retrieve it, and query it.",
+            zh: "收集數據，再儲存、檢索、查詢。",
+          },
+          {
+            name: "Prepare",
+            zhName: "準備",
+            en: "The revision deck stresses this step: integration, cleaning, feature extraction, and feature scaling. Clustering, TF-IDF, and regression all assume it is already done.",
+            zh: "Revision 強調呢步：整合、清洗、抽特徵、縮放特徵。後面的聚類、TF-IDF、回歸都假定已經做完。",
+          },
+          {
+            name: "Analyze",
+            zhName: "分析",
+            en: "Run the method on the prepared data. Association rules, classification, clustering, and regression in this course sit here.",
+            zh: "在準備好的數據上做分析。呢科的關聯規則、分類、聚類、回歸都係呢步。",
+          },
+          {
+            name: "Report",
+            zhName: "報告",
+            en: "Turn the result into something a person can read: a table, a plot, or a short conclusion. Lecture 10 is the visualization part of this step.",
+            zh: "把結果變成睇得明的表、圖或一句結論。Lecture 10 的視覺化就係呢步。",
+          },
+          {
+            name: "Act",
+            zhName: "行動",
+            en: "Use the result to decide or to change what you do next. The course names the step; it does not set a formula for it.",
+            zh: "用結果做決定，或者改變下一步。課程有呢個名字，冇一條公式。",
+          },
+        ],
+      },
+      {
+        id: "learn",
+        title: "監督 vs 非監督",
+        exam: true,
+        cards: [
+          { name: "Supervised", zhName: "監督", en: "There is a target y. Classification returns a label. Regression returns a number.", zh: "有目標 y。分類回傳離散標籤，回歸回傳實數。" },
+          { name: "Unsupervised", zhName: "非監督", en: "No labels. Clustering and association rules sit here.", zh: "冇標籤。聚類、關聯規則屬這一邊。" },
+        ],
+        bullets: [
+          "一般監督流程：用訓練例子學一個模型，再拿到未見過的輸入上預測。",
+        ],
+      },
+    ],
+    formulas: [
+      { name: "4V", expr: "Volume, Velocity, Variety, Veracity" },
+      { name: "Strategies", expr: "scale up | scale out | better algorithms" },
+      { name: "Pipeline", expr: "Acquire → Prepare → Analyze → Report → Act" },
+    ],
+    pitfalls: [
+      "Ordinal 有次序，但唔好對 A/B/C 做平均，除非題目明確把它編成交數字。",
+      "JSON 是半結構，唔好寫成同影像一樣的非結構。",
+    ],
+  },
+  {
+    id: "2",
+    no: 2,
+    en: "Classic Data Analytics I",
+    zh: "文字、相似度、聚類",
+    blurb: "由文件變成向量，再用 cosine / TF-IDF 搵相似文件；然後用 k-means、DBSCAN、層次聚類分組。",
+    threads: ["相似度", "分群"],
+    revisionNote: "Revision 重做 TF-IDF 三份文件的 cosine，以及三種聚類的定義。",
+    sections: [
+      {
+        id: "text",
+        title: "文字點樣變成數字",
+        paragraphs: [
+          "文字冇固定欄位。典型前處理：tokenization（切開 token）、去掉 stopwords、stemming（Porter stemmer 把詞幹收短）。一整批文件叫 corpus，所有保留下來的相異詞叫 vocabulary。",
+          "Bag-of-words 忽略次序，只記每個詞出現次數。它是 vector space model 的一個例子：每份文件是詞彙空間裡的一點。幾何上，相似文件方向接近。",
+        ],
+      },
+      {
+        id: "cos",
+        title: "內積同 cosine",
+        exam: true,
+        figure: "cosine",
+        paragraphs: [
+          "內積是對應座標相乘再相加。長度會把內積抬高，所以長文件會看起來更相似。",
+          "Cosine 除以長度，量的是夾角。非負詞向量上，結果在 0 到 1。",
+        ],
+        tables: [
+          {
+            caption: "Lecture example. The products are 1, 1, 5, 0, 1.",
+            headers: ["", "c1", "c2", "c3", "c4", "c5", "sum"],
+            rows: [
+              ["q", "1", "1", "1", "0", "1", ""],
+              ["x", "1", "1", "5", "0", "1", ""],
+              ["q · x", "1", "1", "5", "0", "1", "8"],
+            ],
+          },
+        ],
+        bullets: [
+          "$|x| = sqrt{x_1^2 + … + x_p^2}$",
+          "$cos(q, x) = (q · x) / (|q| |x|)$",
+        ],
+      },
+      {
+        id: "tfidf",
+        title: "TF-IDF：課堂三份文件",
+        exam: true,
+        paragraphs: [
+          "tf(i,j) 是詞 i 在文件 j 的次數。df(i) 是包含詞 i 的文件數。$idf(i) = log_2(N / df(i))$，N = 3。權重 $w = tf × idf$。詞要喺呢份文件密、喺其他文件稀，權重先高。",
+        ],
+        tables: [
+          {
+            caption: "Term frequency. Order is quiet, cheap, hotel, noise, nice.",
+            headers: ["", "quiet", "cheap", "hotel", "noise", "nice"],
+            rows: [
+              ["Doc 1", "1", "1", "5", "0", "1"],
+              ["Doc 2", "1", "0", "1", "0", "1"],
+              ["Doc 3", "0", "1", "2", "1", "0"],
+              ["Query", "1", "1", "1", "0", "1"],
+            ],
+          },
+          {
+            caption: "$idf = log_2(3 / df)$. Hotel is in every document, so its weight stays 0.",
+            headers: ["Term", "df", "idf"],
+            rows: [
+              ["quiet", "2", "0.585"],
+              ["cheap", "2", "0.585"],
+              ["nice", "2", "0.585"],
+              ["hotel", "3", "0"],
+              ["noise", "1", "1.585"],
+            ],
+          },
+          {
+            caption: "Cosine of the query against each TF-IDF vector. Document 1 is the top hit.",
+            headers: ["Document", "cosine"],
+            rows: [
+              ["1", "0.866"],
+              ["2", "0.707"],
+              ["3", "0.173"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "dist",
+        title: "數值距離同 centroid",
+        exam: true,
+        paragraphs: [
+          "距離同相似度方向相反。每個維度可以再乘權重 wi。",
+        ],
+        shown: [
+          { name: "Manhattan", expr: "Σ_{i=1}^{p} |x_i − y_i|", en: "Minkowski with N = 1: the sum of absolute coordinate gaps.", zh: "Minkowski 的 N = 1：座標差的絕對值之和。" },
+          { name: "Euclidean", expr: "sqrt{Σ_{i=1}^{p} (x_i − y_i)^2}", en: "N = 2. Non-negative, zero from a point to itself, symmetric, and it obeys the triangle inequality.", zh: "N = 2。非負、自己到自己是 0、對稱、符合三角不等式。" },
+          { name: "Centroid", expr: "(x_1 + … + x_n) / n", en: "The coordinate-wise mean of n points. k-means moves each centre to this.", zh: "n 個點的座標平均。k-means 每輪都把中心搬到這裡。" },
+        ],
+      },
+      {
+        id: "kmeans",
+        title: "k-means",
+        exam: true,
+        figure: "kmeans",
+        paragraphs: [
+          "分割法：n 個點分成 k 堆，每點剛好屬於一堆，每堆用 centroid 代表（MacQueen 1967 這一支）。",
+        ],
+        pipeline: [
+          { name: "Choose", zhName: "選定", en: "Pick k and initialise k centres.", zh: "選 k，並初始化 k 個中心。" },
+          { name: "Assign", zhName: "分派", en: "Give every point to the nearest centre.", zh: "每點分給最近的中心。" },
+          { name: "Update", zhName: "更新", en: "Move each centre to the mean of its points.", zh: "每個中心改成所屬點的平均。" },
+          { name: "Stop", zhName: "停止", en: "Repeat until the centres barely move.", zh: "重複分派同更新，直到中心不再明顯移動。" },
+        ],
+        bullets: [
+          "限制：要預先給 k；受初始中心影響；離群點會拉走中心；傾向球形、大小相近的簇。",
+        ],
+      },
+      {
+        id: "dbscan",
+        title: "DBSCAN",
+        exam: true,
+        paragraphs: [
+          "密度法：鄰域夠密就繼續長大，簇形可以不規則。不夠密的點是 noise。參數是 Eps 同 MinPts。",
+        ],
+        cards: [
+          { name: "Core", zhName: "核心", en: "At least MinPts points lie inside the Eps-neighbourhood.", zh: "Eps 鄰域內的點數達到 MinPts。" },
+          { name: "Border", zhName: "邊界", en: "Not a core, but inside some core’s neighbourhood.", zh: "自己不是 core，但落在某個 core 的鄰域。" },
+          { name: "Outlier", zhName: "離群", en: "Neither a core nor inside a core’s neighbourhood.", zh: "兩者都不是。" },
+        ],
+        bullets: [
+          "揀一個未處理的點 p，搵它的 Eps 鄰域。",
+          "若 p 是 core，開一個簇，把鄰域裡未處理的點放進隊列，逐個檢查：新的 core 就擴張，否則標成 border。",
+          "若 p 不是 core，先標未歸簇；之後如果被別的 core 掃到就變成 border，算法結束仍無簇則是 outlier。",
+        ],
+      },
+      {
+        id: "hier",
+        title: "凝聚式層次聚類",
+        exam: true,
+        paragraphs: [
+          "由下而上：每個點自己一簇，重複合併最近的兩簇，直到剩一簇。過程就是 dendrogram。簇與簇的距離有四種常見定義。",
+        ],
+        table: {
+          headers: ["Linkage", "Distance between two clusters"],
+          rows: [
+            ["Single link", "the nearest pair across the two clusters"],
+            ["Complete link", "the furthest pair across the two clusters"],
+            ["Average link", "the mean of every cross-cluster pair"],
+            ["Centroid", "the distance between the two centroids"],
+          ],
+        },
+      },
+    ],
+    formulas: [
+      { name: "Inner product", expr: "q · x = Σ_{i=1}^{p} q_i x_i" },
+      { name: "Cosine", expr: "cos(q, x) = (q · x) / (|q| |x|)" },
+      { name: "TF-IDF", expr: "w(i,j) = tf(i,j) · log_2(N / df(i))" },
+      { name: "Euclidean", expr: "d = sqrt{Σ_{i=1}^{p} (x_i − y_i)^2}" },
+      { name: "Manhattan", expr: "d = Σ_{i=1}^{p} |x_i − y_i|" },
+      { name: "Centroid", expr: "c = (x_1 + … + x_n) / n" },
+    ],
+    pitfalls: [
+      "idf 的底是 2，因為 $log_2(3/2) ≈ 0.585$、$log_2(3) ≈ 1.585$，同投影片數字對得上。",
+      "hotel 的 idf 是 0，tf 再大權重都是 0。",
+      "Single link 容易拉成鍊，complete link 偏向緊湊的簇。",
+    ],
+  },
+  {
+    id: "3",
+    no: 3,
+    en: "Classic Data Analytics II",
+    zh: "關聯規則同分類",
+    blurb: "Apriori 剪枝、決策樹的 information gain、樸素貝葉斯，以及 kNN 的弱點。",
+    threads: ["規則", "分類"],
+    revisionNote: "Revision 有 support/confidence、Apriori 剪枝圖、Fraud 數據的 IG、Bayes 定理。",
+    sections: [
+      {
+        id: "ar",
+        title: "關聯規則",
+        exam: true,
+        paragraphs: [
+          "規則寫成 X ⇒ Y。X 同 Y 都是 itemset，而且不相交。",
+        ],
+        shown: [
+          {
+            name: "Support",
+            expr: "count(X ∪ Y) / |D|",
+            en: "Share of all transactions that contain both X and Y. The denominator is every transaction.",
+            zh: "全部交易裡，同時有 X 同 Y 的比例。分母是所有交易。",
+          },
+          {
+            name: "Confidence",
+            expr: "count(X ∪ Y) / count(X)",
+            en: "Among transactions that already contain X, how often Y is there too. The denominator is count(X), not |D|. It can be high while support is low.",
+            zh: "已有 X 的交易裡，有幾多亦有 Y。分母是 count(X)，不是 |D|。Support 低時，confidence 仍可以高。",
+          },
+        ],
+        tables: [
+          {
+            caption: "Same numerator, two denominators. Not a slide example: it only shows which count goes where.",
+            headers: ["Count", "Value", "Where it goes"],
+            rows: [
+              ["|D|", "5", "support denominator"],
+              ["count(X)", "3", "confidence denominator"],
+              ["count(X ∪ Y)", "2", "numerator of both"],
+              ["support", "2/5 = 0.4", "2 out of every transaction"],
+              ["confidence", "2/3 ≈ 0.67", "2 out of the transactions that have X"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "apriori",
+        title: "兩步挖掘同 Apriori",
+        exam: true,
+        paragraphs: [
+          "反單調有兩層。Level-wise 由小集合長到大集合，就係靠第一層去剪候選。",
+        ],
+        pipeline: [
+          { name: "Frequent sets", zhName: "頻繁集", en: "Keep every itemset whose support is at least min_sup.", zh: "留下 support 不低於 min_sup 的 itemset。" },
+          { name: "Rules", zhName: "規則", en: "Only then keep rules whose confidence is at least min_conf.", zh: "然後先留 confidence 不低於 min_conf 的規則。" },
+        ],
+        cards: [
+          { name: "Itemsets", zhName: "集合", en: "If a set is infrequent, every superset is infrequent and can be pruned. If it is frequent, every subset is frequent.", zh: "不頻繁的集合，所有超集都不頻繁，可以直接剪掉。頻繁的集合，所有子集都頻繁。" },
+          { name: "Rules", zhName: "規則", en: "On the same itemset, moving more items to the right never raises confidence.", zh: "同一個 itemset，把更多項搬到右邊，confidence 只會下降或不變。" },
+        ],
+      },
+      {
+        id: "tree",
+        title: "決策樹點樣分",
+        exam: true,
+        figure: "tree",
+        paragraphs: [
+          "課堂用 10 筆 Fraud 數據：Refund（Yes/No）、Marital Status（Single/Married/Divorced）、Taxable Income（連續）、類別 Fraud（3 Yes、7 No）。樹由上而下選屬性，葉節點給類別。抽出來的 if-then 規則要跟樹的路徑。",
+          "Nominal 可以一個值一枝，或分組。Ordinal 可以分段，但唔好打亂原有次序。連續屬性要揀一個門檻，變成 ≤ 同 > 兩邊。",
+        ],
+      },
+      {
+        id: "ig",
+        title: "Entropy 同 information gain",
+        exam: true,
+        paragraphs: [
+          "Entropy 量不純度：$H = − Σ_{i=1}^{k} p_i log_2(p_i)$。全部同一類則 H = 0。10 筆裡 3 Yes、7 No，H ≈ 0.881。",
+          "$IG(A) = H(parent) − Σ_{c} (|c| / |parent|) H(c)$。愈大表示分完愈純。根節點揀 Marital Status。",
+        ],
+        tables: [
+          {
+            caption: "Parent is 10 rows, H ≈ 0.881.",
+            headers: ["Split", "Children", "Weighted H", "IG"],
+            rows: [
+              ["Refund", "Yes: 3 rows, all class No (H = 0). No: 3 Yes and 4 No (H ≈ 0.985).", "0.690", "0.191"],
+              ["Marital", "Single 2/2 (H = 1). Married 4, all No (H = 0). Divorced 1/1 (H = 1).", "0.600", "0.281"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "nb",
+        title: "樸素貝葉斯",
+        exam: true,
+        paragraphs: [
+          "目標是後驗 $P(Y|X)$。Bayes：$P(Y|X) = (P(X|Y) P(Y)) / P(X)$。Prior $P(Y)$ 唔睇特徵；likelihood $P(X|Y)$ 是類別已知時見到這堆特徵的概率；$P(X)$ 對所有類別一樣，比較大小時可以不計。",
+          "樸素假設：給定類別後特徵獨立，所以 P(X|Y) = Π P(xi | Y)。揀後驗最大的類別。投影片強調它訓練數據可以很少、算得快，但獨立而且「特徵一樣重要」這兩個假設往往不成立。",
+        ],
+      },
+      {
+        id: "knn",
+        title: "kNN 同三種方法的取捨",
+        exam: true,
+        paragraphs: [
+          "kNN 是懶惰學習：不先建模型，預測時用距離（Minkowski 家族，包括 Euclidean、Manhattan）搵 k 個最近鄰，用多數類別做決定。",
+        ],
+        bullets: [
+          "決策樹：容易解釋，而且可以並行計算。",
+          "kNN：只睇少數鄰居，對 noise 同 outlier 非常敏感。",
+          "樸素貝葉斯：數據少都做得，速度快；代價是獨立假設。",
+        ],
+      },
+    ],
+    formulas: [
+      { name: "Support", expr: "count(X ∪ Y) / |D|" },
+      { name: "Confidence", expr: "count(X ∪ Y) / count(X)" },
+      { name: "Entropy", expr: "H = − Σ_{i=1}^{k} p_i log_2(p_i)" },
+      { name: "Information gain", expr: "IG = H(parent) − Σ_{c} (|c| / |parent|) H(c)" },
+      { name: "Bayes", expr: "P(Y|X) = (P(X|Y) P(Y)) / P(X)" },
+    ],
+    pitfalls: [
+      "Confidence 的分母是 count(X)，不是總交易數。",
+      "IG 要先算 parent entropy，再減加權子節點。Refund 的 0.191 細過 Marital 的 0.281。",
+      "log 的底在 entropy 是 2。",
+    ],
+  },
+  {
+    id: "4",
+    no: 4,
+    en: "MapReduce and Hadoop",
+    zh: "MapReduce 同 Hadoop",
+    blurb: "用 map、shuffle、reduce 表達可以分而治之的大數據工作，避免手寫鎖同失敗處理。",
+    threads: ["分散式"],
+    revisionNote: "Revision 考 Hadoop 四件套、WordCount，以及男性學生按 year 計平均 GPA 的 MapReduce。",
+    sections: [
+      {
+        id: "hadoop",
+        title: "Hadoop 在解決兩件事",
+        exam: true,
+        paragraphs: [
+          "Hadoop 是 Apache 的開源分散式基礎設施，目標是處理同儲存超大數據。兩條主線：點樣分散處理，點樣分散儲存。",
+        ],
+        bullets: [
+          "MapReduce：並行處理。",
+          "HDFS：分散儲存。細節在 Lec 5。",
+          "YARN：資源同作業排程。",
+          "Common：其他組件共用的工具。",
+        ],
+      },
+      {
+        id: "why",
+        title: "點解唔好自己寫並行",
+        paragraphs: [
+          "Word count 一離開單機就碰到鎖、記憶體、失敗、工人之間點樣分工。MapReduce 把程式收成兩段純函數，中間的排序、分組、重試由框架做。Google 當年用它做大量索引類工作；這門課用它做大數據程式的基本抽象。",
+          "適合的問題是可以分而治之、用鍵把相同物件送到同一部 reducer 的工作。",
+        ],
+      },
+      {
+        id: "model",
+        title: "Map、Shuffle、Reduce",
+        exam: true,
+        pipeline: [
+          { name: "Map", zhName: "映射", en: "Read one split and emit zero or more (key, value) pairs. Mappers ignore each other.", zh: "讀一份輸入，吐出零個或多個 (key, value)。Mapper 之間互不理會。" },
+          { name: "Shuffle", zhName: "洗牌", en: "Group by key. Values that share a key become one list for one reducer.", zh: "按 key 分組。相同 key 的 value 變成一個列表，送到同一個 reducer。" },
+          { name: "Reduce", zhName: "彙總", en: "Aggregate that list and write the output.", zh: "對一個 key 同它的 value 列表做聚合，再輸出。" },
+        ],
+        code: {
+          title: "Word count",
+          text: "Map:    每個詞 w → emit(w, 1)\nReduce: 對同一個 w，把所有 1 相加 → emit(w, 總數)",
+        },
+      },
+      {
+        id: "sql",
+        title: "課堂 SQL：男性按年份的平均 GPA",
+        exam: true,
+        paragraphs: [
+          "表 Student(id, name, year, gpa, gender)，10TB。查詢是 SELECT year, AVG(gpa) FROM Student WHERE gender = 'Male' GROUP BY year。過濾放在 map，聚合放在 reduce。",
+        ],
+        code: {
+          title: "MapReduce sketch",
+          text: "Map(key, row):\n  if gender == Male:\n    emit(year, gpa)\n\nReduce(year, gpas):\n  avg = sum(gpas) / count(gpas)\n  emit(year, avg)",
+        },
+      },
+      {
+        id: "limit",
+        title: "限制",
+        paragraphs: [
+          "每輪 map 同 reduce 之間通常要落地，迭代算法（例如很多圖算法、重複的梯度下降）會很貴。它亦不是低延遲查詢引擎。表達能力被 key-value 聚合限制住，所以先有後面的 Spark。",
+        ],
+      },
+    ],
+    formulas: [
+      { name: "Word count", expr: "map: (w → 1) ; reduce: sum" },
+      { name: "Group average", expr: "map filters and emits (group, value); reduce averages" },
+    ],
+    pitfalls: [
+      "WHERE 放 map，GROUP BY 的鍵就是 emit 的 key，AVG 放 reduce。",
+      "唔好在 map 裡就計算全局平均，因為一個 mapper 睇唔到全部男性。",
+    ],
+  },
+  {
+    id: "5",
+    no: 5,
+    en: "HDFS and Spark",
+    zh: "HDFS 同 Spark",
+    blurb: "塊、三副本、NameNode；然後用 RDD 的 lineage 同懶惰轉換取代反覆落碟。",
+    threads: ["分散式", "儲存"],
+    revisionNote: "Revision 有 HDFS 同副本示意。Spark 本身在 revision 大綱裡著墨較少，但 Lec 5 後半是考試範圍。",
+    sections: [
+      {
+        id: "whyhdfs",
+        title: "儲存點解要分散",
+        paragraphs: [
+          "機器會壞，這是常態，不是例外。HDFS 用普通機器，把大檔切塊、複製，讓單一磁碟或單一節點壞掉時檔案仍在。",
+        ],
+      },
+      {
+        id: "block",
+        title: "塊同副本放置",
+        exam: true,
+        figure: "hdfs",
+        paragraphs: [
+          "投影片寫的預設塊大小是 64MB（可設定）。每個塊有多個 replica，預設 replication factor = 3。",
+          "三副本的 rack-aware 放法：一個在本地 rack 的某節點，一個在另一個 rack，第三個在那個遠端 rack 的另一個節點。第 4 個及以後隨機。客戶端讀最近的副本，減少跨 rack 流量。",
+        ],
+      },
+      {
+        id: "roles",
+        title: "NameNode、DataNode、Secondary NameNode",
+        exam: true,
+        bullets: [
+          "NameNode 是 master，只存 metadata：檔案由哪些塊組成、塊在哪些 DataNode。它不存檔案內容。",
+          "DataNode 是 slave，存塊本身，用 heartbeat 報活。心跳停了就當節點壞掉，複製引擎再補副本。",
+          "Secondary NameNode 定期把 FsImage 同 EditLog 合併，再傳回 NameNode，縮短重啟時重放 EditLog 的時間。它可以提供一份副本，但不是最新狀態，亦不是即時接管的熱備。",
+        ],
+      },
+      {
+        id: "rw",
+        title: "讀寫、本地性、失敗",
+        paragraphs: [
+          "讀的時候客戶端先問 NameNode 塊的位置，再直接同 DataNode 傳數據，內容不經過 NameNode。寫亦是先向 NameNode 拿安排，再沿副本管道寫。",
+          "MapReduce 跑在 HDFS 上時會盡量把 map 派到塊所在的節點（locality）。負載不均時，已經完成的任務可以開冗餘執行去追上落後的工人。失敗靠重新執行，而不是靠你自己寫鎖。",
+        ],
+      },
+      {
+        id: "spark",
+        title: "Spark：RDD、窄轉換、寬轉換、action",
+        exam: true,
+        paragraphs: [
+          "Spark 把資料留在記憶體，迭代工作不用每步寫回磁碟。RDD 不可變、分散、有分割。失敗時用 lineage 重算，而不是每步複製結果。",
+          "Action 先觸發 DAG：count、collect、take/show、saveAsTextFile。DataFrame 是帶欄位的更高層 API。",
+        ],
+        cards: [
+          { name: "Narrow", zhName: "窄", en: "map and filter do not move equal keys together.", zh: "map、filter 唔使把相同 key 搬到一起。" },
+          { name: "Wide", zhName: "寬", en: "groupByKey and reduceByKey shuffle.", zh: "groupByKey、reduceByKey 要 shuffle。" },
+        ],
+      },
+    ],
+    formulas: [
+      { name: "HDFS defaults", expr: "block 64MB, replication factor 3" },
+      { name: "Three replicas", expr: "1 on the local rack + 2 on a remote rack (different nodes)" },
+      { name: "RDD", expr: "immutable + distributed + recompute from lineage" },
+      { name: "Lazy", expr: "transformations are recorded; an action runs the DAG" },
+    ],
+    pitfalls: [
+      "Secondary NameNode 不是熱備援，合併完的映像可以落後。",
+      "groupByKey 是 transformation，唔是 action。collect 先是 action。",
+      "塊大小跟這份投影片寫 64MB，唔好背成現時 Hadoop 常見的 128MB。",
+    ],
+  },
+  {
+    id: "6",
+    no: 6,
+    en: "Neural Networks",
+    zh: "神經網路",
+    blurb: "由線性神經元到 sigmoid、softmax、反向傳播，再到 CNN、GAN 同過擬合。",
+    threads: ["優化", "分類"],
+    revisionNote: "Revision 停在 logistic neuron、MSE，以及一層網絡點樣對 w 做梯度。",
+    sections: [
+      {
+        id: "neuron",
+        title: "線性神經元同 logistic neuron",
+        exam: true,
+        figure: "sigmoid",
+        paragraphs: [
+          "一個神經元吃向量 x（常常再加一維常數 1 做偏置），參數是 θ 或 w。線性輸出 h = w · x，只能做線性可分的決定。",
+          "Logistic neuron 在外面套 sigmoid：$h = 1 / (1 + e^{(−z)})$，$z = w · x$。底是 $e ≈ 2.718$。輸出落在 (0, 1)，可以當成二元分類的概率。AND、OR 可以用一條直線分開；XNOR 不行，所以要多層先可以組合出非線性。",
+        ],
+      },
+      {
+        id: "multi",
+        title: "多層同 softmax",
+        exam: true,
+        paragraphs: [
+          "多層網絡：前一層的啟動值是下一層的輸入。多類分類時，最後一層 k 個分數 a，用 softmax 變成概率。",
+          "$s_i = exp(a_i) / Σ_{j=1}^{k} exp(a_j)$。分母保證 k 個數加總是 1。如果某個 $a_i$ 遠大於其他，對應概率趨向 1。",
+        ],
+      },
+      {
+        id: "loss",
+        title: "兩種 cost",
+        exam: true,
+        bullets: [
+          "MSE：$L = (1/2) Σ_{i=1}^{m} (h_i − y_i)^2$。預測愈貼近標籤，損失愈小。分類也可以用。",
+          "Cross-entropy：$L = − Σ_{i=1}^{k} y_i log(h_i)$。one-hot 標籤只有一維是 1，所以就是 −log(正確類的概率)。正確類概率愈低，損失愈大。",
+          "訓練就是改 θ，令 cost 下降。",
+        ],
+      },
+      {
+        id: "bp",
+        title: "梯度下降同反向傳播",
+        exam: true,
+        paragraphs: [
+          "最簡單的一層：$z = w_0 + w_1 x$，$a = f(z)$，J 是 a 同 y 的 cost。更新 $w := w − α ∂J/∂w$。α 是學習率。",
+          "J 是複合函數，梯度要用鏈鎖規則：先對損失對 a 的導數，再乘啟動函數對 z 的導數，再乘 z 對該權重的導數。多層時由輸出層逐層乘回去，這就是 backprop。多個訓練例子就把梯度累積或平均。",
+        ],
+      },
+      {
+        id: "cnn",
+        title: "影像：卷積同池化",
+        paragraphs: [
+          "全連接用在影像上參數太多。卷積層只把每個輸出接上局部區域：一個小濾波器（課堂例子 3×3）在輸入上滑動，每步做對應位置相乘再相加。Stride 是每次滑幾多個像素。",
+          "池化在每張 activation map 上獨立做，把表示變小。常用 max pooling 同 average pooling，亦可以加快訓練。",
+        ],
+      },
+      {
+        id: "gan",
+        title: "GAN 同擬合",
+        paragraphs: [
+          "GAN 是一個 min-max 博弈：generator 製造樣本，discriminator 分辨真假。平衡用 Nash equilibrium 理解。GPT 同 diffusion 只是例子，不是計算題。",
+        ],
+        cards: [
+          { name: "Underfit", zhName: "欠擬合", en: "More data, or a higher-capacity model.", zh: "更多數據，或者更有容量的模型。" },
+          { name: "Overfit", zhName: "過擬合", en: "Feature selection drops useless features. Regularization keeps them but shrinks the parameters.", zh: "Feature selection 丟掉沒用的特徵。Regularization 保留特徵，但把參數壓小。" },
+        ],
+      },
+    ],
+    formulas: [
+      { name: "Sigmoid", expr: "σ(z) = 1 / (1 + e^{(−z)})" },
+      { name: "Softmax", expr: "s_i = exp(a_i) / Σ_{j=1}^{k} exp(a_j)" },
+      { name: "MSE", expr: "L = (1/2) Σ_{i=1}^{m} (h_i − y_i)^2" },
+      { name: "Cross-entropy", expr: "L = − Σ_{i=1}^{k} y_i log(h_i)" },
+      { name: "Gradient step", expr: "w := w − α ∂J/∂w" },
+    ],
+    pitfalls: [
+      "Softmax 的分母是所有類別，不是只同最大的比。",
+      "Underfitting 的投影片寫 more data 同 more powerful model；overfitting 先是 feature selection 同 regularization。",
+      "XNOR 不是線性可分，一層線性神經元做不到。",
+    ],
+  },
+];

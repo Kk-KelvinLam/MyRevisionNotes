@@ -1,0 +1,4 @@
+[variables]
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+NITRO_PRESET = "node-server"
+VITE_AUTH_ENABLED = "false"
