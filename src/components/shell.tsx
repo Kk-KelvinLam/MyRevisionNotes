@@ -61,13 +61,21 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
+      <p className="border-b border-line bg-stamp-soft text-stamp">
+        <span className="mx-auto block max-w-6xl px-4 py-2 text-sm leading-relaxed sm:px-6">
+          For personal revision only. Not the course materials, and not for redistribution or submission as your own work.
+          {mode === "parallel" ? (
+            <span lang="zh-Hant" className="mt-0.5 block text-[0.95rem]">只供個人溫習。不是課程原文，不可轉載，亦不可當作自己的功課提交。</span>
+          ) : null}
+        </span>
+      </p>
       <div className="mx-auto w-full min-w-0 max-w-6xl px-4 py-6 sm:px-6 sm:py-8">{children}</div>
-      <footer className="no-print border-t border-line">
+      <footer className="border-t border-line">
         <p lang="en" className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted sm:px-6">
-          Rewritten in my own words from the COMP5434 Big Data Computing slides (Jieming Shi, PolyU), so the numbers can be recomputed. Not the original slides, and not material beyond the one allowed sheet.
+          Personal revision notes, rewritten from the COMP5434 slides (Jieming Shi, PolyU) so the numbers can be recomputed. Not the original slides.
           {mode === "parallel" ? (
             <span lang="zh-Hant" className="mt-1 block text-[0.95rem] leading-[1.75]">
-              依課堂投影片用自己的話重寫，方便重算。不是投影片原文。
+              依課堂投影片用自己的話重寫，方便重算。只供個人溫習，不是投影片原文。
             </span>
           ) : null}
         </p>

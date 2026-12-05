@@ -274,6 +274,18 @@ export const lateLectures: Lecture[] = [
           "把不同週期裡同一季的比率再平均，就是該季的 seasonal index。",
           "除以指數可以 deseasonalize，預測完再乘回指數。",
         ],
+        tables: [
+          {
+            caption: "Two years, four quarters. Year means are 5 and 6. The index is the mean of the two ratios. Worked method, not a slide table.",
+            headers: ["Quarter", "Year 1", "Ratio", "Year 2", "Ratio", "Index"],
+            rows: [
+              ["Q1", "2", "2/5 = 0.40", "3", "3/6 = 0.50", "0.45"],
+              ["Q2", "4", "4/5 = 0.80", "5", "5/6 ≈ 0.83", "0.815"],
+              ["Q3", "6", "6/5 = 1.20", "7", "7/6 ≈ 1.17", "1.185"],
+              ["Q4", "8", "8/5 = 1.60", "9", "9/6 = 1.50", "1.55"],
+            ],
+          },
+        ],
       },
     ],
     formulas: [

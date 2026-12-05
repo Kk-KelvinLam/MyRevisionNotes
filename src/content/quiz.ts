@@ -103,6 +103,20 @@ export const quiz: QuizItem[] = [
     whyZh: "不頻繁集合的所有超集都不頻繁。有一個子集不頻繁，這個候選就不用再數。",
   },
   {
+    id: "q10b",
+    lecture: "3",
+    prompt: "Rules produced from one frequent itemset",
+    options: [
+      "share that itemset’s support, and can differ in confidence",
+      "share one confidence, and can differ in support",
+      "always have confidence equal to support",
+      "are kept only when the left side is a single item",
+    ],
+    answer: 0,
+    why: "Support of A ⇒ (I without A) is count(I) / |D|. Confidence changes with the left side: count(I) / count(A).",
+    whyZh: "規則的 support 是 count(I) / |D|。Confidence 跟左邊變：count(I) / count(A)。",
+  },
+  {
     id: "q10",
     lecture: "3",
     prompt: "On the fraud data, the information gains of Refund and Marital Status at the root are about",

@@ -126,7 +126,8 @@ export const earlyGloss: Record<string, Gloss> = {
     blurb: "Apriori pruning, information gain for decision trees, naïve Bayes, and why kNN is fragile.",
     revision: "The revision deck has support and confidence, the Apriori pruning picture, information gain on the fraud table, and Bayes’ theorem.",
     pitfalls: [
-      "The denominator of confidence is count(X), not the number of transactions.",
+      "The denominator of confidence is count(X), not the number of transactions. Rules from one frequent itemset share its support.",
+      "In the worked pass, {a,b,c} is pruned because {b,c} is not in L2. You do not count it first.",
       "Compute the parent entropy first, then subtract the weighted children. Refund’s 0.191 is smaller than Marital’s 0.281.",
       "Entropy uses log base 2.",
     ],
@@ -134,13 +135,14 @@ export const earlyGloss: Record<string, Gloss> = {
       ar: {
         title: "Association rules",
         paragraphs: [
-          "A rule is written X ⇒ Y. X and Y are disjoint itemsets.",
+          "A rule is X ⇒ Y. X is the antecedent and Y the consequent. Both are nonempty and they are disjoint. The support of the rule is the support of the itemset X ∪ Y, so every split of one itemset shares one support and can have different confidences.",
+          "The exam task is: given the transactions, min_sup and min_conf, list every rule that passes both. Listing every itemset is exponential, so Apriori keeps only the frequent itemsets and rules are generated from those.",
         ],
       },
       apriori: {
         title: "Two-step mining and Apriori",
         paragraphs: [
-          "Anti-monotonicity has two layers. Level-wise search grows small sets into large ones by using the first.",
+          "The four transactions below run the whole mining procedure once. The minimum support count is 2 (support at least 2/4) and the minimum confidence is 0.6. This is the lecture procedure with numbers filled in, not the slide’s table.",
         ],
       },
       tree: {
@@ -153,7 +155,7 @@ export const earlyGloss: Record<string, Gloss> = {
       ig: {
         title: "Entropy and information gain",
         paragraphs: [
-          "Entropy measures impurity: $H = − Σ_{i=1}^{k} p_i log_2(p_i)$. A pure node has H = 0. For 3 Yes and 7 No out of 10, H ≈ 0.881.",
+          "Entropy measures impurity: $H = − Σ_{i=1}^{k} p_i log_2(p_i)$. A pure node has H = 0. For 3 Yes and 7 No out of 10: $−(0.3 log_2 0.3 + 0.7 log_2 0.7) ≈ 0.881$.",
           "$IG(A) = H(parent) − Σ_{c} (|c| / |parent|) H(c)$. Larger gain means purer children. The root is Marital Status.",
         ],
       },
@@ -161,7 +163,8 @@ export const earlyGloss: Record<string, Gloss> = {
         title: "Naïve Bayes",
         paragraphs: [
           "The target is the posterior $P(Y|X)$. Bayes: $P(Y|X) = (P(X|Y) P(Y)) / P(X)$. The prior $P(Y)$ ignores the features. The likelihood $P(X|Y)$ is the probability of the features when the class is known. $P(X)$ is the same for every class, so it can be dropped when only the ranking matters.",
-          "The naïve assumption says features are independent given the class, so P(X | Y) = Π P(xi | Y). Choose the class with the largest posterior. The slides stress that it needs little training data and is fast, but independence and “every feature matters equally” often fail.",
+          "The naïve assumption says features are independent given the class, so $P(X|Y)$ is the product of each $P(x_i|Y)$. When you only rank classes, dividing by P(X) does not change the winner. The slides stress that it needs little training data and is fast, but independence and “every feature matters equally” often fail.",
+          "One ranking, not the fraud table. Of 10 messages, 4 are spam and 6 are ham. The word free appears in 3 spam and 1 ham. Given free, the spam score is $(3/4)·(4/10) = 0.30$ and the ham score is $(1/6)·(6/10) = 0.10$. Predict spam.",
         ],
       },
       knn: {

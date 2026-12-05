@@ -316,7 +316,8 @@ export const earlyLectures: Lecture[] = [
         title: "關聯規則",
         exam: true,
         paragraphs: [
-          "規則寫成 X ⇒ Y。X 同 Y 都是 itemset，而且不相交。",
+          "規則寫成 X ⇒ Y。X 是 antecedent，Y 是 consequent。兩者都要非空，而且不相交。一條規則的 support 就是 itemset X ∪ Y 的 support，所以同一 itemset 拆出來的規則 support 一樣，confidence 可以不同。",
+          "考試要你做的是：給定交易表、min_sup、min_conf，找出所有達標的規則。暴力列舉所有 itemset 是指數級，所以先用 Apriori 只留下頻繁集，再由頻繁集產生規則。",
         ],
         shown: [
           {
@@ -351,15 +352,64 @@ export const earlyLectures: Lecture[] = [
         title: "兩步挖掘同 Apriori",
         exam: true,
         paragraphs: [
-          "反單調有兩層。Level-wise 由小集合長到大集合，就係靠第一層去剪候選。",
+          "下面用 4 筆交易把整條 Mining Association Rules 走一次。min support count = 2（即 support ≥ 2/4），min confidence = 0.6。這是把課堂步驟算完的例子，不是投影片那張表。",
         ],
         pipeline: [
-          { name: "Frequent sets", zhName: "頻繁集", en: "Keep every itemset whose support is at least min_sup.", zh: "留下 support 不低於 min_sup 的 itemset。" },
-          { name: "Rules", zhName: "規則", en: "Only then keep rules whose confidence is at least min_conf.", zh: "然後先留 confidence 不低於 min_conf 的規則。" },
+          { name: "L1", zhName: "單項", en: "Count every item. Keep those whose count is at least min_sup. That set is L1.", zh: "數每個單項。次數達 min_sup 的留下，就是 L1。" },
+          { name: "Join", zhName: "連接", en: "Sort items. Two frequent (k−1)-sets join into a k-candidate only when their first k−2 items are the same.", zh: "項目先排序。兩個頻繁的 (k−1) 集，前 k−2 項相同才合成一個 k 候選。" },
+          { name: "Prune", zhName: "剪枝", en: "Drop the candidate if any of its (k−1)-subsets is missing from L(k−1). Do this before counting.", zh: "候選的任一 (k−1) 子集不在上一層，就先丟掉，不用再掃描交易。" },
+          { name: "Count", zhName: "計數", en: "Count the survivors. Those still at least min_sup form Lk. Stop when Lk is empty.", zh: "再數剩下的候選。仍然達標的是 Lk。Lk 空了就停。" },
+          { name: "Rules", zhName: "出規則", en: "For a frequent itemset I and each nonempty proper subset A, keep A ⇒ I without A when count(I) / count(A) ≥ min_conf.", zh: "對頻繁集 I 的每個非空真子集 A，若 count(I) / count(A) ≥ min_conf，就留下 A ⇒ I\\A。" },
         ],
         cards: [
-          { name: "Itemsets", zhName: "集合", en: "If a set is infrequent, every superset is infrequent and can be pruned. If it is frequent, every subset is frequent.", zh: "不頻繁的集合，所有超集都不頻繁，可以直接剪掉。頻繁的集合，所有子集都頻繁。" },
-          { name: "Rules", zhName: "規則", en: "On the same itemset, moving more items to the right never raises confidence.", zh: "同一個 itemset，把更多項搬到右邊，confidence 只會下降或不變。" },
+          { name: "Itemsets", zhName: "集合", en: "Support only falls as an itemset grows. An infrequent set kills every superset. A frequent set has only frequent subsets.", zh: "集合愈大 support 只會跌。不頻繁的集合，超集全部不頻繁。頻繁集的子集一定頻繁。" },
+          { name: "Rules", zhName: "規則", en: "Moving an item from the left to the right never raises confidence, because the denominator count(left) can only stay or grow.", zh: "把左邊的項搬到右邊，confidence 不會上升：分母 count(左邊) 只會不變或變大。" },
+        ],
+        tables: [
+          {
+            caption: "Four transactions. An itemset is frequent when its count is at least 2.",
+            headers: ["TID", "Items"],
+            rows: [
+              ["1", "a, b, c"],
+              ["2", "a, b"],
+              ["3", "a, c"],
+              ["4", "b, d"],
+            ],
+          },
+          {
+            caption: "L1. d is infrequent, so no later candidate may contain d.",
+            headers: ["Item", "Count", "Keep"],
+            rows: [
+              ["a", "3", "yes"],
+              ["b", "3", "yes"],
+              ["c", "2", "yes"],
+              ["d", "1", "no"],
+            ],
+          },
+          {
+            caption: "C2 is every pair from L1. {b,c} dies at the count, so it is not in L2.",
+            headers: ["Candidate", "Count", "In L2"],
+            rows: [
+              ["{a,b}", "2 (T1, T2)", "yes"],
+              ["{a,c}", "2 (T1, T3)", "yes"],
+              ["{b,c}", "1 (T1 only)", "no"],
+            ],
+          },
+          {
+            caption: "The only 3-candidate is {a,b,c}. Prune it: {b,c} is not in L2. There is no L3.",
+            headers: ["Candidate", "Missing subset", "Action"],
+            rows: [["{a,b,c}", "{b,c}", "prune, do not count"]],
+          },
+          {
+            caption: "Rules from L2. Support of each is 2/4. Confidence uses the left-hand count.",
+            headers: ["Rule", "Confidence", "Keep at 0.6"],
+            rows: [
+              ["a ⇒ b", "2/3 ≈ 0.67", "yes"],
+              ["b ⇒ a", "2/3 ≈ 0.67", "yes"],
+              ["a ⇒ c", "2/3 ≈ 0.67", "yes"],
+              ["c ⇒ a", "2/2 = 1", "yes"],
+            ],
+          },
         ],
       },
       {
@@ -377,7 +427,7 @@ export const earlyLectures: Lecture[] = [
         title: "Entropy 同 information gain",
         exam: true,
         paragraphs: [
-          "Entropy 量不純度：$H = − Σ_{i=1}^{k} p_i log_2(p_i)$。全部同一類則 H = 0。10 筆裡 3 Yes、7 No，H ≈ 0.881。",
+          "Entropy 量不純度：$H = − Σ_{i=1}^{k} p_i log_2(p_i)$。全部同一類則 H = 0。10 筆裡 3 Yes、7 No：$−(0.3 log_2 0.3 + 0.7 log_2 0.7) ≈ −(0.3·(−1.737) + 0.7·(−0.515)) ≈ 0.881$。",
           "$IG(A) = H(parent) − Σ_{c} (|c| / |parent|) H(c)$。愈大表示分完愈純。根節點揀 Marital Status。",
         ],
         tables: [
@@ -397,7 +447,8 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "目標是後驗 $P(Y|X)$。Bayes：$P(Y|X) = (P(X|Y) P(Y)) / P(X)$。Prior $P(Y)$ 唔睇特徵；likelihood $P(X|Y)$ 是類別已知時見到這堆特徵的概率；$P(X)$ 對所有類別一樣，比較大小時可以不計。",
-          "樸素假設：給定類別後特徵獨立，所以 P(X|Y) = Π P(xi | Y)。揀後驗最大的類別。投影片強調它訓練數據可以很少、算得快，但獨立而且「特徵一樣重要」這兩個假設往往不成立。",
+          "樸素假設：給定類別後特徵獨立，所以給定類別之後，$P(X|Y)$ 是每個 $P(x_i|Y)$ 相乘。比較類別時 P(X) 大家一樣，可以不除。投影片強調它訓練數據可以很少、算得快，但獨立而且「特徵一樣重要」這兩個假設往往不成立。",
+          "計一次排名（不是 Fraud 表的格數）。10 筆裡 Spam 4、Ham 6。出現 free 的有 3 個 Spam、1 個 Ham。見到 free：Spam 的分數是 $(3/4)·(4/10) = 0.30$，Ham 是 $(1/6)·(6/10) = 0.10$。揀 Spam。",
         ],
       },
       {
@@ -417,12 +468,14 @@ export const earlyLectures: Lecture[] = [
     formulas: [
       { name: "Support", expr: "count(X ∪ Y) / |D|" },
       { name: "Confidence", expr: "count(X ∪ Y) / count(X)" },
+      { name: "Rule confidence", expr: "count(I) / count(A)" },
       { name: "Entropy", expr: "H = − Σ_{i=1}^{k} p_i log_2(p_i)" },
       { name: "Information gain", expr: "IG = H(parent) − Σ_{c} (|c| / |parent|) H(c)" },
       { name: "Bayes", expr: "P(Y|X) = (P(X|Y) P(Y)) / P(X)" },
     ],
     pitfalls: [
-      "Confidence 的分母是 count(X)，不是總交易數。",
+      "Confidence 的分母是 count(X)，不是總交易數。同一頻繁集拆出的規則 support 相同。",
+      "{a,b,c} 在例子裡要剪掉，因為 {b,c} 不在 L2，不是因為你已經數過它。",
       "IG 要先算 parent entropy，再減加權子節點。Refund 的 0.191 細過 Marital 的 0.281。",
       "log 的底在 entropy 是 2。",
     ],
