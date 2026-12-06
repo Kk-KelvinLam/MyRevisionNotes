@@ -3,7 +3,7 @@ import type { Gloss } from "./types";
 export const lateGloss: Record<string, Gloss> = {
   "7": {
     blurb: "Graph representation, BFS/DFS, centrality, PageRank, Dijkstra, Jaccard, and connected components.",
-    revision: "The revision deck only lists the outline: basics, traversal, centrality, shortest paths, node similarity, and community. The definitions you compute with are in this lecture.",
+    revision: "The revision outline names Community and Clustering Concepts. The definitions in the lecture are connected components and the clustering coefficient, not a community-detection algorithm.",
     pitfalls: [
       "Unweighted shortest paths use BFS. Non-negative weights use Dijkstra. Do not use Dijkstra on negative weights.",
       "Closeness divides by the sum of distances. Match the lecture example 1/9.",
@@ -39,7 +39,7 @@ export const lateGloss: Record<string, Gloss> = {
       cent: {
         title: "Centrality and PageRank",
         paragraphs: [
-          "Degree centrality is the degree (say in or out on a directed graph). Closeness is $C(v) = 1 / Σ_{u ≠ v} dist(v, u)$, where dist is shortest-path distance. In the example, vertex 2’s distances to 1, 3, 4, 5, 6, 7 are 1, 1, 2, 2, 1, 2, so $C(2) = 1/9$. This form is for a connected undirected graph with n > 1.",
+          "Degree centrality is the degree (say in or out on a directed graph). Closeness is $C(v) = 1 / Σ_{u ≠ v} dist(v, u)$, where dist is shortest-path distance. In the example, vertex 2’s distances to 1, 3, 4, 5, 6, 7 are 1, 1, 2, 2, 1, 2, so $C(2) = 1/9$. The slide states those six distances and does not print the edge list, so do not invent a drawing and treat it as the original. The sum you need is 1+1+2+2+1+2 = 9. This form is for a connected undirected graph with n > 1.",
           "PageRank measures global importance. A page can rank high because many pages point to it, or because a few high-rank pages send it a large share. In the lecture example, C has fewer in-links than E, but B points only to C, so C receives most of B’s rank and can outrank E.",
           "With n nodes, start from PR = 1/n. Assume every node has an out-edge. The update is $PR'(v) = (1−d)/n + d Σ_{u → v} (PR(u) / outdeg(u))$. Each round the scores still sum to 1. The (1−d) mass is shared evenly.",
           "One iteration below uses d = 0.85 so the formula can be checked. Three vertices: 1→2, 2→3, and 3→1 together with 3→2. Out-degrees are 1, 1, and 2. Each score starts at 1/3. (1−d)/n = 0.05. This is not the slide’s picture of C and E.",
@@ -70,6 +70,7 @@ export const lateGloss: Record<string, Gloss> = {
           "A strongly connected component of a directed graph: every pair can reach each other along directed edges.",
           "A weakly connected component ignores direction and then uses ordinary connectivity.",
           "The local clustering coefficient compares how many edges exist among a vertex’s neighbours with how many could exist. k neighbours have at most k(k−1)/2 undirected edges, and the coefficient divides the actual edges by that maximum. The graph coefficient averages the local ones.",
+          "The outline calls this block Community and Clustering Concepts. Community detection is named as an application and no algorithm is given. A connected component is about reachability. The clustering coefficient is a local density score. Neither is a grouping algorithm.",
         ],
       },
     },
@@ -117,7 +118,7 @@ export const lateGloss: Record<string, Gloss> = {
         title: "CAP",
         paragraphs: [
           "A distributed database with shared data can guarantee at most two of C, A, and P. C: everyone sees the same data at the same time. A: every request receives a response. P: the system keeps working when the network splits.",
-          "Systems such as those at Google and Amazon put availability first. With thousands of machines a partition is almost certain, so they give up strict consistency.",
+          "The slide says that when companies such as Google and Amazon designed large-scale databases, 24/7 availability was a key. Dynamo is the example on that side. Not every Google system gives up consistency. With thousands of machines a partition is almost certain, so those designs give up strict consistency.",
         ],
       },
       base: {
@@ -158,7 +159,7 @@ export const lateGloss: Record<string, Gloss> = {
         title: "Univariate linear regression",
         paragraphs: [
           "This is supervised learning with a real-valued output. Example: estimate first salary y from GPA x. m is the number of training examples and n is the number of inputs. Univariate means n = 1. The model is $h(x) = θ_0 + θ_1 x$.",
-          "The best line makes each estimate close to y. The cost is $J = (1/(2m)) Σ_{i=1}^{m} (h(x_i) − y_i)^2$. The square keeps the error non-negative. The 1/2 cancels the 2 that appears when you differentiate.",
+          "The best line makes each estimate close to y. The cost is $J = (1/(2m)) Σ_{i=1}^{m} (h(x_i) − y_i)^2$. The square keeps the error non-negative. The 1/2 cancels the 2 that appears when you differentiate. This lecture also divides by m. Lecture 6’s MSE is (1/2) times the sum and has no 1/m. The one-point updates match only when m = 1.",
         ],
       },
       gd: {
@@ -188,7 +189,7 @@ export const lateGloss: Record<string, Gloss> = {
           "Naïve: Ft = Y_{t−1}. Last period’s actual value is this period’s forecast.",
           "A k-period moving average forecasts the next period with the mean of the last k actuals. In the shed example, three periods: (10+12+16)/3 = 12.67, then (12+16+13)/3 = 13.67. A longer window is steadier and slower to react.",
           "A weighted moving average usually gives recent periods larger weights. You choose the weights.",
-          "Simple exponential smoothing: Ft = α Y_t + (1−α) F_{t−1}. It needs only the previous forecast and the latest observation. A larger α follows new data. A smaller α is smoother. It suits a stable series without a strong trend.",
+          "Simple exponential smoothing: Ft = α Y_t + (1−α) F_{t−1}. Ft is the level updated after Y_t is seen, and it is the forecast for t+1. A larger α follows new data. A smaller α is smoother. It suits a stable series without a strong trend.",
         ],
       },
       season: {
@@ -220,7 +221,7 @@ export const lateGloss: Record<string, Gloss> = {
       plots: {
         title: "Five basic plots",
         bullets: [
-          "Boxplot: the five-number summary. Minimum, Q1 (25%), median Q2, Q3 (75%), and maximum, plus outliers. Here min and max are the ends after outliers are set aside.",
+          "Boxplot: the five-number summary. Minimum, Q1 (25%), median Q2, Q3 (75%), and maximum, plus outliers. On the slide, min and max already exclude outliers. This slide does not give a fence formula.",
           "Histogram: cut the values into adjacent bins. Height is the count in each bin. It shows unimodal, symmetric, left-skewed, or right-skewed shapes.",
           "Quantile plot: each xi is paired with an fi such that about 100·fi% of the data are ≤ xi.",
           "Q-Q plot: quantiles of one distribution against quantiles of another.",
@@ -263,7 +264,7 @@ export const lateGloss: Record<string, Gloss> = {
     revision: "The last revision slide is the cloud outline: applications, advantages and challenges, technology, infrastructure, deployment, service models, and security.",
     pitfalls: [
       "Hybrid is not a free lunch of “secure and cheap”. The slides list networking, compliance, and complexity.",
-      "Type 1 versus Type 2 is about whether the hypervisor sits on a host operating system.",
+      "Type 1 versus Type 2 is about whether the hypervisor sits on a host operating system. The slide puts Hyper-V and containers on the Type 2 page. Outside this course Hyper-V is usually Type 1, and a container is not a hypervisor. Follow the slide in the exam.",
       "With SaaS you do not manage the runtime. With IaaS you do.",
     ],
     sections: {
@@ -271,7 +272,7 @@ export const lateGloss: Record<string, Gloss> = {
         title: "What the cloud is for",
         paragraphs: [
           "The cloud is remote resources. Cloud computing means configuring, operating, and accessing applications online, together with online storage, infrastructure, and software.",
-          "The old choice: buy for the average day and crash at the peak, or buy for the peak and leave the machine idle 99% of the time. The cloud adds machines for the peak and removes them when the peak ends. That is elasticity.",
+          "The old choice: buy for the average day and crash at the peak, or buy for the peak and leave most of that capacity idle. The cloud adds machines for the peak and removes them when the peak ends. That is elasticity. The worked hours below are about 10% of the peak plan, not 1%.",
         ],
       },
       hard: {

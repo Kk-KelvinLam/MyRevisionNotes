@@ -70,7 +70,7 @@ export const earlyLectures: Lecture[] = [
           { name: "Better algorithms", zhName: "更好的算法", en: "Efficiency means faster and cheaper. Effectiveness means a more useful result.", zh: "Efficiency 是更快、更省。Effectiveness 是結果更有用。" },
         ],
         paragraphs: [
-          "技術清單包括大規模並行、海量儲存、高速網絡、高效能計算、task/thread 管理、數據挖掘、檢索、機器學習、視覺化。Lec 4 之後先逐項落地。",
+          "技術清單包括大規模並行、海量儲存、高速網絡、高效能計算、task/thread 管理、數據挖掘、檢索、機器學習、視覺化。挖掘、機器學習、視覺化由 Lec 2、3、6、10 開始；並行同儲存由 Lec 4 起。",
         ],
         tables: [
           {
@@ -89,7 +89,7 @@ export const earlyLectures: Lecture[] = [
         title: "屬性類型",
         exam: true,
         paragraphs: [
-          "定性同定量要分開。定性裡，nominal 冇有意義的次序（髮色、城市）；binary 只有兩個狀態（0/1、有/無、真/假）。定量裡，numerical 可以做算術（年齡、溫度）；ordinal 有次序但距離唔可以當數字相減（等級 A/B/C，時間戳在投影片亦放在這一格）。",
+          "定性同定量要分開。定性裡，nominal 冇有意義的次序（髮色、城市）；binary 只有兩個狀態（0/1、有/無、真/假）。定量裡，numerical 可以做算術（年齡、溫度）；ordinal 有次序但距離唔可以當數字相減（等級 A/B/C）。時間戳在投影片放在 ordinal。考試跟投影片。課程以外，時間差可以加減，通常當 interval。",
         ],
         table: {
           headers: ["Type", "Order", "Arithmetic", "Example"],
@@ -297,7 +297,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "tf(i,j) 是詞 i 在文件 j 的次數。df(i) 是包含詞 i 的文件數。$idf(i) = log_2(N / df(i))$，N = 3。權重 $w = tf × idf$。詞要喺呢份文件密、喺其他文件稀，權重先高。",
-          "三個 cosine 是 query 用原始次數、文件用 TF-IDF 權重。hotel 的 idf 是 0，所以 query 同 Doc 1 都只剩 quiet、cheap、nice 各 0.585。點積 $3 × 0.585$，兩邊長度相除得 $√3 / 2 ≈ 0.866$。Doc 2 只剩 quiet 同 nice，得 $1/√2 ≈ 0.707$。Doc 3 只在 cheap 同 query 重疊，約 0.173。",
+          "三個 cosine 是 query 維持原始次數 (1, 1, 1, 0, 1)，文件先乘 TF-IDF。hotel 的 idf 是 0，所以 Doc 1 的權重是 0.585 × (1, 1, 0, 0, 1)。query 本身不是 0.585。0.585 在 cosine 裡會消掉，剩下 $√3 / 2 ≈ 0.866$。Doc 2 只剩 quiet 同 nice，cosine 是 $1/√2 ≈ 0.707$。Doc 3 只在 cheap 同 query 重疊，約 0.173。若把 query 也寫成全是 0.585，cosine 會變成 1，那就錯。",
         ],
         tables: [
           {
@@ -334,7 +334,7 @@ export const earlyLectures: Lecture[] = [
             caption: "Why those three cosines. Query stays as raw counts (1, 1, 1, 0, 1). Document weights are tf × idf, and hotel drops out.",
             headers: ["Document", "Overlap that survives", "Cosine"],
             rows: [
-              ["1", "quiet, cheap, nice, each 0.585", "√3 / 2 ≈ 0.866"],
+              ["1", "document weights 0.585 on quiet, cheap, and nice; the query stays 1, 1, 1", "√3 / 2 ≈ 0.866"],
               ["2", "quiet and nice only", "1 / √2 ≈ 0.707"],
               ["3", "cheap only; noise is absent from the query", "≈ 0.173"],
             ],
@@ -623,7 +623,7 @@ export const earlyLectures: Lecture[] = [
             headers: ["Split", "Children", "Weighted H", "IG"],
             rows: [
               ["Refund", "Yes: 3 rows, all class No (H = 0). No: 3 Yes and 4 No (H ≈ 0.985).", "0.690", "0.191"],
-              ["Marital", "Single 2/2 (H = 1). Married 4, all No (H = 0). Divorced 1/1 (H = 1).", "0.600", "0.281"],
+              ["Marital", "Single: 2 Yes and 2 No (4 rows, H = 1). Married: 0 Yes and 4 No (H = 0). Divorced: 1 Yes and 1 No (2 rows, H = 1).", "0.600", "0.281"],
             ],
           },
         ],
@@ -634,7 +634,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "目標是後驗 $P(Y|X)$。Bayes：$P(Y|X) = (P(X|Y) P(Y)) / P(X)$。Prior $P(Y)$ 唔睇特徵；likelihood $P(X|Y)$ 是類別已知時見到這堆特徵的概率；$P(X)$ 對所有類別一樣，比較大小時可以不計。",
-          "樸素假設：給定類別後特徵獨立，所以給定類別之後，$P(X|Y)$ 是每個 $P(x_i|Y)$ 相乘。比較類別時 P(X) 大家一樣，可以不除。投影片強調它訓練數據可以很少、算得快，但獨立而且「特徵一樣重要」這兩個假設往往不成立。",
+          "樸素假設：給定類別後特徵獨立，所以給定類別之後，$P(X|Y)$ 是每個 $P(x_i|Y)$ 相乘。比較類別時 P(X) 大家一樣，可以不除。投影片強調它訓練數據可以很少、算得快，但獨立假設往往不成立。",
           "計一次排名（不是 Fraud 表的格數）。10 筆裡 Spam 4、Ham 6。出現 free 的有 3 個 Spam、1 個 Ham。見到 free：Spam 的分數是 $(3/4)·(4/10) = 0.30$，Ham 是 $(1/6)·(6/10) = 0.10$。揀 Spam。",
         ],
       },
@@ -896,7 +896,7 @@ export const earlyLectures: Lecture[] = [
         title: "Spark：RDD、窄轉換、寬轉換、action",
         exam: true,
         paragraphs: [
-          "Spark 把資料留在記憶體，迭代工作不用每步寫回磁碟。RDD 不可變、分散、有分割。失敗時用 lineage 重算，而不是每步複製結果。",
+          "Spark 把資料留在記憶體，迭代工作不用每步寫回磁碟。記憶體不夠時，一個分割仍然可以 spill 到碟，唔好讀成永不落碟。RDD 不可變、分散、有分割。失敗時用 lineage 重算，而不是每步複製結果。",
           "Action 先觸發 DAG：count、collect、take/show、saveAsTextFile。DataFrame 是帶欄位的更高層 API。",
         ],
         cards: [
@@ -969,7 +969,7 @@ export const earlyLectures: Lecture[] = [
         ],
         tables: [
           {
-            caption: "Example. Two class scores a = (0, 2). e^0 = 1, e^2 ≈ 7.389, sum ≈ 8.389. 分母係兩個 exp 加埋。",
+            caption: "Example. Two class scores a = (0, 2). e^0 = 1, e^2 ≈ 7.389, sum ≈ 8.389. Class B ≈ 0.881 is this probability, not σ(2) and not the fraud entropy. 三個 0.881 是不同的量。",
             headers: ["Class", "Score", "Probability"],
             rows: [
               ["A", "0", "1 / 8.389 ≈ 0.119"],
@@ -985,7 +985,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         bullets: [
           "MSE：$L = (1/2) Σ_{i=1}^{m} (h_i − y_i)^2$。預測愈貼近標籤，損失愈小。分類也可以用。",
-          "Cross-entropy：$L = − Σ_{i=1}^{k} y_i log(h_i)$。one-hot 標籤只有一維是 1，所以就是 −log(正確類的概率)。正確類概率愈低，損失愈大。",
+          "Cross-entropy：$L = − Σ_{i=1}^{k} y_i ln(h_i)$。one-hot 標籤只有一維是 1，所以就是 −ln(正確類的概率)。正確類概率愈低，損失愈大。底是自然對數，不是 entropy 那個 log₂。−ln(0.8) ≈ 0.223；−log₂(0.8) ≈ 0.322。",
           "訓練就是改 θ，令 cost 下降。",
         ],
         tables: [
@@ -994,10 +994,10 @@ export const earlyLectures: Lecture[] = [
             headers: ["Quantity", "Plug-in", "Value"],
             rows: [
               ["σ(0)", "1 / (1 + e^0)", "0.5"],
-              ["σ(2)", "1 / (1 + e^(−2))", "≈ 0.881"],
+              ["σ(2), sigmoid, not the fraud entropy", "1 / (1 + e^(−2))", "≈ 0.881"],
               ["softmax of 2", "e^2 / (e^2 + e) ≈ 7.389 / 10.107", "≈ 0.731"],
               ["softmax of 1", "e / (e^2 + e)", "≈ 0.269"],
-              ["cross-entropy", "−log(0.8), one-hot on that class", "≈ 0.223"],
+              ["cross-entropy", "−ln(0.8), natural log, not log₂", "≈ 0.223"],
             ],
           },
           {
@@ -1057,10 +1057,10 @@ export const earlyLectures: Lecture[] = [
         id: "gan",
         title: "GAN 同擬合",
         paragraphs: [
-          "GAN 是一個 min-max 博弈：generator 製造樣本，discriminator 分辨真假。平衡用 Nash equilibrium 理解。GPT 同 diffusion 只是例子，不是計算題。",
+          "GAN 是一個 min-max 博弈：generator 製造樣本，discriminator 分辨真假。平衡用 Nash equilibrium 理解。GPT 同 diffusion 在附近幾頁，是其他生成模型，不是 GAN，亦不是計算題。",
         ],
         cards: [
-          { name: "Underfit", zhName: "欠擬合", en: "More data, or a higher-capacity model.", zh: "更多數據，或者更有容量的模型。" },
+          { name: "Underfit", zhName: "欠擬合", en: "The slide lists more data, or a higher-capacity model. Outside this course, more data is more often the remedy for high variance. In the exam, follow the slide.", zh: "投影片寫更多數據，或者更有容量的模型。課程以外，更多數據較常用來處理高 variance。考試跟投影片。" },
           { name: "Overfit", zhName: "過擬合", en: "Feature selection drops useless features. Regularization keeps them but shrinks the parameters.", zh: "Feature selection 丟掉沒用的特徵。Regularization 保留特徵，但把參數壓小。" },
         ],
         tables: [
@@ -1081,7 +1081,7 @@ export const earlyLectures: Lecture[] = [
       { name: "Sigmoid", expr: "σ(z) = 1 / (1 + e^{(−z)})" },
       { name: "Softmax", expr: "s_i = exp(a_i) / Σ_{j=1}^{k} exp(a_j)" },
       { name: "MSE", expr: "L = (1/2) Σ_{i=1}^{m} (h_i − y_i)^2" },
-      { name: "Cross-entropy", expr: "L = − Σ_{i=1}^{k} y_i log(h_i)" },
+      { name: "Cross-entropy", expr: "L = − Σ_{i=1}^{k} y_i ln(h_i)" },
       { name: "Gradient step", expr: "w := w − α ∂J/∂w" },
     ],
     pitfalls: [

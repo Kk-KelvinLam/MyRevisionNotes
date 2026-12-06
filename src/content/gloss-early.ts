@@ -29,13 +29,13 @@ export const earlyGloss: Record<string, Gloss> = {
       towards: {
         title: "Three high-level strategies",
         paragraphs: [
-          "The technique list includes massive parallelism, huge storage, high-speed networks, high-performance computing, task and thread management, data mining, retrieval, machine learning, and visualization. Those land in later lectures.",
+          "The technique list includes massive parallelism, huge storage, high-speed networks, high-performance computing, task and thread management, data mining, retrieval, machine learning, and visualization. Mining, machine learning, and visualization start in Lectures 2, 3, 6, and 10. Parallelism and storage start at Lecture 4.",
         ],
       },
       attr: {
         title: "Attribute types",
         paragraphs: [
-          "Separate qualitative from quantitative. Among qualitative attributes, nominal has no meaningful order (hair colour, city) and binary has only two states (0/1, present/absent, true/false). Among quantitative attributes, numerical supports arithmetic (age, temperature) and ordinal has an order but the gaps are not distances (grades A/B/C; the slide also places timestamps here).",
+          "Separate qualitative from quantitative. Among qualitative attributes, nominal has no meaningful order (hair colour, city) and binary has only two states (0/1, present/absent, true/false). Among quantitative attributes, numerical supports arithmetic (age, temperature) and ordinal has an order but the gaps are not distances (grades A/B/C). The slide places timestamps under ordinal. Follow that in the exam. Outside this course a time difference can be added and subtracted, so a timestamp is usually an interval.",
         ],
       },
       models: {
@@ -86,7 +86,7 @@ export const earlyGloss: Record<string, Gloss> = {
         title: "TF-IDF: the three documents",
         paragraphs: [
           "tf(i, j) is how often term i occurs in document j. df(i) is how many documents contain term i. $idf(i) = log_2(N / df(i))$ with N = 3. The weight is $w = tf × idf$. A term scores high when it is frequent here and rare elsewhere.",
-          "The three cosines compare the raw query counts with TF-IDF document weights. Hotel has idf 0, so the query and document 1 both keep quiet, cheap, and nice at 0.585. The dot product is $3 × 0.585$, and dividing by the two lengths gives $√3 / 2 ≈ 0.866$. Document 2 keeps only quiet and nice, so the cosine is $1/√2 ≈ 0.707$. Document 3 overlaps the query only on cheap, about 0.173.",
+          "The three cosines keep the query as raw counts (1, 1, 1, 0, 1) and weight only the documents by TF-IDF. Hotel has idf 0, so document 1 is 0.585 × (1, 1, 0, 0, 1). The query itself is not 0.585. The 0.585 cancels in the cosine and leaves $√3 / 2 ≈ 0.866$. Document 2 keeps only quiet and nice, so the cosine is $1/√2 ≈ 0.707$. Document 3 overlaps the query only on cheap, about 0.173. If the query were also all 0.585s, the cosine would be 1, which is the wrong reading.",
         ],
       },
       dist: {
@@ -164,7 +164,7 @@ export const earlyGloss: Record<string, Gloss> = {
         title: "Naïve Bayes",
         paragraphs: [
           "The target is the posterior $P(Y|X)$. Bayes: $P(Y|X) = (P(X|Y) P(Y)) / P(X)$. The prior $P(Y)$ ignores the features. The likelihood $P(X|Y)$ is the probability of the features when the class is known. $P(X)$ is the same for every class, so it can be dropped when only the ranking matters.",
-          "The naïve assumption says features are independent given the class, so $P(X|Y)$ is the product of each $P(x_i|Y)$. When you only rank classes, dividing by P(X) does not change the winner. The slides stress that it needs little training data and is fast, but independence and “every feature matters equally” often fail.",
+          "The naïve assumption says features are independent given the class, so $P(X|Y)$ is the product of each $P(x_i|Y)$. When you only rank classes, dividing by P(X) does not change the winner. The slides stress that it needs little training data and is fast, but the independence assumption often fails.",
           "One ranking, not the fraud table. Of 10 messages, 4 are spam and 6 are ham. The word free appears in 3 spam and 1 ham. Given free, the spam score is $(3/4)·(4/10) = 0.30$ and the ham score is $(1/6)·(6/10) = 0.10$. Predict spam.",
         ],
       },
@@ -265,7 +265,7 @@ export const earlyGloss: Record<string, Gloss> = {
       spark: {
         title: "Spark: RDDs, narrow and wide transforms, actions",
         paragraphs: [
-          "Spark keeps data in memory, so iterative jobs need not write to disk every step. An RDD is immutable, distributed, and partitioned. A lost partition is recomputed from lineage.",
+          "Spark keeps data in memory, so iterative jobs need not write to disk every step. A partition can still spill to disk when memory is short. An RDD is immutable, distributed, and partitioned. A lost partition is recomputed from lineage.",
           "An action triggers the DAG: count, collect, take/show, saveAsTextFile. A DataFrame is a higher-level API with columns.",
         ],
       },
@@ -298,7 +298,7 @@ export const earlyGloss: Record<string, Gloss> = {
         title: "Two costs",
         bullets: [
           "MSE: $L = (1/2) Σ_{i=1}^{m} (h_i − y_i)^2$. Closer predictions give a smaller loss. Classification can use it too.",
-          "Cross-entropy: $L = − Σ_{i=1}^{k} y_i log(h_i)$. A one-hot label has a single 1, so this is −log(probability of the true class). A low probability on the true class makes a large loss.",
+          "Cross-entropy: $L = − Σ_{i=1}^{k} y_i ln(h_i)$. A one-hot label has a single 1, so this is −ln(probability of the true class). The base is the natural log, not the log₂ of entropy. −ln(0.8) ≈ 0.223, while −log₂(0.8) ≈ 0.322.",
           "Training changes θ so the cost falls.",
         ],
       },
@@ -319,7 +319,7 @@ export const earlyGloss: Record<string, Gloss> = {
       gan: {
         title: "GANs and fit",
         paragraphs: [
-          "A GAN is a min-max game: the generator makes samples and the discriminator tells real from fake. The balance is a Nash equilibrium. GPT and diffusion are examples, not calculation questions.",
+          "A GAN is a min-max game: the generator makes samples and the discriminator tells real from fake. The balance is a Nash equilibrium. GPT and diffusion appear on nearby slides as other generative models. They are not GANs and they are not calculation questions.",
         ],
       },
     },

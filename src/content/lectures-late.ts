@@ -8,7 +8,7 @@ export const lateLectures: Lecture[] = [
     zh: "圖分析",
     blurb: "圖的表示、BFS/DFS、中心性、PageRank、Dijkstra、Jaccard，以及連通分量。",
     threads: ["圖", "相似度"],
-    revisionNote: "Revision 只列出大綱：基本概念、遍歷、中心性、最短路、節點相似度、社群。計算題要靠這一課的定義。",
+    revisionNote: "Revision 的圖大綱有 Community and Clustering Concepts 這個標題。正文定義的是連通分量同聚類係數，沒有社群偵測算法。",
     sections: [
       {
         id: "model",
@@ -79,7 +79,7 @@ export const lateLectures: Lecture[] = [
         exam: true,
         figure: "pagerank",
         paragraphs: [
-          "Degree centrality 就是度（有向圖要講明 in 或 out）。Closeness：$C(v) = 1 / Σ_{u ≠ v} dist(v, u)$，dist 是最短路。課程例子：頂點 2 到 1,3,4,5,6,7 的距離是 1,1,2,2,1,2，所以 $C(2) = 1/9$。適用於連通無向圖，n > 1。",
+          "Degree centrality 就是度（有向圖要講明 in 或 out）。Closeness：$C(v) = 1 / Σ_{u ≠ v} dist(v, u)$，dist 是最短路。課程例子：頂點 2 到 1,3,4,5,6,7 的距離是 1,1,2,2,1,2，所以 $C(2) = 1/9$。投影片給的是這六個距離，文字沒有邊的清單，不要自己畫一張圖再當係原圖。要交的是和：1+1+2+2+1+2 = 9。適用於連通無向圖，n > 1。",
           "PageRank 量全局重要性。頁可以因為很多頁指向它而高，也可以因為少數高分頁把分數集中傳給它而高。課堂例子：C 的入鏈少過 E，但 B 只指向 C，所以 C 分到 B 的大部分分數，C 可以高過 E。",
           "n 個點，初始 PR = 1/n。假設每點都有出邊。迭代：$PR'(v) = (1−d)/n + d Σ_{u → v} (PR(u) / outdeg(u))$。每一輪所有 PR 加總仍是 1；(1−d) 那一份平均分給每個點。",
           "下面用 d = 0.85 走一輪，方便對公式。三點：1→2，2→3，3→1 同 3→2。出度是 1、1、2。初始每個 1/3。(1−d)/n = 0.05。這不是投影片裡 C 同 E 那張圖。",
@@ -160,6 +160,7 @@ export const lateLectures: Lecture[] = [
           "有向圖的 strongly connected component：沿有向邊互相可達。",
           "Weakly connected：忽略方向後的無向連通分量。",
           "局部聚類係數看一個點的鄰居之間實際有幾多邊，相對它們可以有的邊。k 個鄰居在無向圖最多 k(k−1)/2 條邊，係數就是實際邊數除以這個上限。全圖係數是各點的平均。",
+          "大綱把這一節叫 Community and Clustering Concepts。社群偵測只在應用列表出現，這裡沒有算法。連通分量是可達性，聚類係數是一個局部密度分數，兩者都不是分群算法。",
         ],
         tables: [
           {
@@ -172,7 +173,7 @@ export const lateLectures: Lecture[] = [
             ],
           },
           {
-            caption: "Example. Edges Ann–Bo and, separately, Cy–Di. Two undirected components. Add Cy→Ann and Ann→Bo→Cy: {Ann, Bo, Cy} is one strong component, Di is not in it. 有向要互相行到。",
+            caption: "Example. Edges Ann–Bo and, separately, Cy–Di. Two undirected components. Directed: Ann→Bo→Cy→Ann, plus Di→Ann. {Ann, Bo, Cy} is one strong component. Di can reach them but they cannot reach Di, so Di is its own strong component. 有向要互相行到。",
             headers: ["Graph", "Components"],
             rows: [
               ["Undirected, two edges", "{Ann, Bo} and {Cy, Di}"],
@@ -257,7 +258,7 @@ export const lateLectures: Lecture[] = [
         pipeline: [
           { name: "Prepare", zhName: "詢問", en: "The coordinator asks every participant whether it can commit.", zh: "協調者問每一個參與者能否提交。" },
           { name: "Vote", zhName: "投票", en: "Each participant answers yes or no. A yes means it can finish; it must not forget that promise.", zh: "每個參與者答 yes 或 no。答 yes 就要能完成，不能反悔。" },
-          { name: "Decide", zhName: "決定", en: "All yes: commit. Any no, or a lost participant: abort. Waiting forever is the availability cost.", zh: "全部 yes 才 commit。有人 no，或者有人失聯，就 abort。一直等就是可用性的代價。" },
+          { name: "Decide", zhName: "決定", en: "All yes: commit. Any no: abort. After a yes, a coordinator failure can block the participants. That wait is the availability cost. A lost participant is not an automatic abort.", zh: "全部 yes 才 commit。有人 no 就 abort。投了 yes 之後，協調者失效可以令參與者卡住。這個等待才是可用性的代價，不是失聯就自動 abort。" },
         ],
       },
       {
@@ -287,7 +288,7 @@ export const lateLectures: Lecture[] = [
         figure: "cap",
         paragraphs: [
           "共享數據的分散式資料庫，C、A、P 最多同時要兩個。C：大家同時見到同一份數據。A：每個請求都有回應。P：網絡被切開仍然繼續運作。",
-          "Google、Amazon 這類系統把可用性放很前。機器上千之後分割幾乎一定會發生，所以放棄嚴格一致。",
+          "投影片寫 Google、Amazon 設計大規模資料庫時把 24/7 可用性放很前。Dynamo 是這一邊的例子。不是每一個 Google 系統都放棄一致。機器上千之後分割幾乎一定會發生，所以這些設計放棄嚴格一致。",
         ],
         cards: [
           { name: "A + P", zhName: "可用且容忍分割", en: "Give up the current consistent value.", zh: "放棄當下的一致。" },
@@ -381,7 +382,7 @@ export const lateLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "監督、輸出是實數。例子：用 GPA x 估第一份人工 y。m 是訓練樣本數，n 是輸入個數；一元就是 n = 1。模型 $h(x) = θ_0 + θ_1 x$。",
-          "最好的直線令每點的估計貼近 y。Cost：$J = (1/(2m)) Σ_{i=1}^{m} (h(x_i) − y_i)^2$。平方令誤差非負；前面的 1/2 是為了求導時同後面的 2 抵消。",
+          "最好的直線令每點的估計貼近 y。Cost：$J = (1/(2m)) Σ_{i=1}^{m} (h(x_i) − y_i)^2$。平方令誤差非負；前面的 1/2 是為了求導時同後面的 2 抵消。這一課多除了 m。Lec 6 的 MSE 是 (1/2) 乘總和，沒有 1/m。只有 m = 1 時，兩課的一步更新先同形。",
         ],
         tables: [
           {
@@ -441,7 +442,7 @@ export const lateLectures: Lecture[] = [
         title: "時間序列預測流程同誤差",
         exam: true,
         paragraphs: [
-          "序列可以拆成趨勢、季節、以及剩低的波動。預測先看圖，再選模型，再用誤差檢討。",
+          "序列可以拆成趨勢、季節、以及剩餘的波動。預測先看圖，再選模型，再用誤差檢討。",
           "Bias（mean error）= $(Σ_{t=1}^{n} (Y_t − F_t)) / n$。正負會抵消，所以偏差小不代表準。MAD 或 MAE = $(Σ_{t=1}^{n} |Y_t − F_t|) / n$，先取絕對值。",
           "三個誤差 +3、−1、−2：和是 0，所以 bias 是 0；絕對值之和是 6，MAD 是 2。偏差為 0 不代表每次都準。",
         ],
@@ -454,7 +455,7 @@ export const lateLectures: Lecture[] = [
           "Naïve：Ft = Y_{t−1}。上一期的實際值就是今期預測。",
           "k 期移動平均：用最近 k 個實際值的平均預測下一期。課堂貨倉例子，三期：(10+12+16)/3 = 12.67，下一窗 (12+16+13)/3 = 13.67。窗愈長愈穩、愈慢反應。",
           "加權移動平均：近期通常權重更大，權重由你指定。",
-          "簡單指數平滑：Ft = α Y_t + (1−α) F_{t−1}。只要上一期預測同最新觀察。α 愈大愈跟新數據，愈小愈平滑。適合相對穩定、沒有明顯趨勢的序列。",
+          "簡單指數平滑：Ft = α Y_t + (1−α) F_{t−1}。Ft 是見到 Y_t 之後更新的 level，用來預測 t+1，不是「今期已經發生的預測」再套一次。α 愈大愈跟新數據，愈小愈平滑。適合相對穩定、沒有明顯趨勢的序列。",
         ],
         tables: [
           {
@@ -480,12 +481,12 @@ export const lateLectures: Lecture[] = [
         ],
         tables: [
           {
-            caption: "Two years, four quarters. Year means are 5 and 6. The index is the mean of the two ratios. Worked method, not a slide table.",
+            caption: "Two years, four quarters. Year means are 5 and 6. Average the exact ratios, then round. Q2 is 49/60 and Q3 is 71/60. The four indexes sum to 4. Worked method, not a slide table.",
             headers: ["Quarter", "Year 1", "Ratio", "Year 2", "Ratio", "Index"],
             rows: [
               ["Q1", "2", "2/5 = 0.40", "3", "3/6 = 0.50", "0.45"],
-              ["Q2", "4", "4/5 = 0.80", "5", "5/6 ≈ 0.83", "0.815"],
-              ["Q3", "6", "6/5 = 1.20", "7", "7/6 ≈ 1.17", "1.185"],
+              ["Q2", "4", "4/5", "5", "5/6", "49/60 ≈ 0.817"],
+              ["Q3", "6", "6/5", "7", "7/6", "71/60 ≈ 1.183"],
               ["Q4", "8", "8/5 = 1.60", "9", "9/6 = 1.50", "1.55"],
             ],
           },
@@ -541,7 +542,7 @@ export const lateLectures: Lecture[] = [
         title: "五種基本圖",
         exam: true,
         bullets: [
-          "箱線圖：五數概括。最小值、Q1（25%）、中位數 Q2、Q3（75%）、最大值，並標出離群。這裡的 min/max 是剔除離群之後的端點。",
+          "箱線圖：五數概括。最小值、Q1（25%）、中位數 Q2、Q3（75%）、最大值，並標出離群。投影片的 min/max 是剔除離群之後的端點。這一頁沒有給 fence 公式。",
           "直方圖：把值切成相鄰的 bin，高度是落入的次數。可看出單峰、對稱、左偏或右偏。",
           "分位數圖：每個 xi 配一個 fi，大約 100·fi% 的數據 ≤ xi。",
           "Q-Q 圖：一組分位數對另一組分位數。",
@@ -549,11 +550,11 @@ export const lateLectures: Lecture[] = [
         ],
         tables: [
           {
-            caption: "Example. Five numbers: 2, 4, 7, 9, 20. Median is 7, so the box sits left of the long right tail. 五個數就可以讀一張箱線圖。",
+            caption: "Example. Five numbers: 2, 4, 7, 9, 11. For n = 5, Q1 and Q3 are the medians of the halves that include the median, so Q1 = 4 and Q3 = 9. No point sits past a 1.5 IQR fence, so the slide’s min and max are the raw ends. 這組沒有離群，所以 max 就是 11，不是先剔除再寫 20。",
             headers: ["Summary", "Value"],
             rows: [
-              ["min, Q1, Q2, Q3, max", "2, 4, 7, 9, 20"],
-              ["histogram bins of width 5", "two in 0–5, two in 5–10, one in 15–20"],
+              ["min, Q1, Q2, Q3, max", "2, 4, 7, 9, 11"],
+              ["histogram bins of width 5", "two in 0–5, two in 5–10, one in 10–15"],
               ["scatter (2, 1) and (9, 8)", "up to the right, positive association"],
             ],
           },
@@ -636,8 +637,8 @@ export const lateLectures: Lecture[] = [
         pipeline: [
           { name: "Center", zhName: "中心化", en: "Subtract each dimension’s mean. Centred points are about (−9.6, −9.6), (−5.6, −4.6), (3.4, 0.4), (5.4, 5.4), (6.4, 8.4).", zh: "每維減自己的平均。中心化後大約是 (−9.6,−9.6)、(−5.6,−4.6)、(3.4,0.4)、(5.4,5.4)、(6.4,8.4)。平均不影響變異。" },
           { name: "Covariance", zhName: "共變異", en: "The lecture matrix is S = [[51.3, 50.55], [50.55, 53.3]].", zh: "課堂結果 S = [[51.3, 50.55], [50.55, 53.3]]。" },
-          { name: "Eigen", zhName: "特徵值", en: "λ1 ≈ 1.74 with unit vector about (−0.714, 0.700). λ2 ≈ 102.86 with unit vector about (0.700, 0.714). They are orthogonal.", zh: "λ1 ≈ 1.74，單位向量約 (−0.714, 0.700)。λ2 ≈ 102.86，單位向量約 (0.700, 0.714)。兩者垂直。" },
-          { name: "Keep", zhName: "保留", en: "102.86 is far above 1.74, so the first component explains almost all of the variance.", zh: "102.86 遠大於 1.74，第一主成分幾乎解釋全部變異。" },
+          { name: "Eigen", zhName: "特徵值", en: "Order by size. The large one is about 102.86 with unit vector about (0.700, 0.714). The small one is about 1.74 with unit vector about (−0.714, 0.700). They are orthogonal. Do not label the small one as the first.", zh: "由大到細排。大的約 102.86，單位向量約 (0.700, 0.714)。小的約 1.74，單位向量約 (−0.714, 0.700)。兩者垂直。不要把小的記成第一個。" },
+          { name: "Keep", zhName: "保留", en: "Project onto the large eigenvector, about (0.700, 0.714). S is the sample covariance, divided by n−1 = 4. Dividing by n gives different eigenvalues.", zh: "投影到大約 (0.700, 0.714) 這個大特徵向量。S 是樣本共變異，除以 n−1 = 4。除以 n 會得到另一組特徵值。" },
           { name: "Project", zhName: "投影", en: "Onto that eigenvector the points are about −13.57, −7.20, 2.67, 7.64, 10.48.", zh: "第一點約 −13.57，其餘約 −7.20、2.67、7.64、10.48。" },
         ],
       },
@@ -668,7 +669,7 @@ export const lateLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "雲是遠端的資源。雲端計算指在線配置、操作同存取應用，同時提供在線的儲存、基礎設施同軟件。",
-          "舊做法：機器按日常流量買，大促就崩潰；或者按峰值買，其餘 99% 時間閒置。雲的做法：峰值臨時加機器，峰值結束就收掉。這就是彈性。",
+          "舊做法：機器按日常流量買，大促就崩潰；或者按峰值買，平日大部分時間閒置。雲的做法：峰值臨時加機器，峰值結束就收掉。這就是彈性。下面的例子大約用了峰值方案 10% 的 server-hours，不是 1%。",
         ],
         tables: [
           {
@@ -804,7 +805,7 @@ export const lateLectures: Lecture[] = [
     ],
     pitfalls: [
       "Hybrid 不是「又安全又便宜」的無代價選項，投影片寫了網絡、合規同複雜度。",
-      "Type 1 / Type 2 以宿主在不在作業系統上做區分。",
+      "Type 1 / Type 2 以宿主在不在作業系統上做區分。投影片把 Hyper-V 同 containers 放在 Type 2。課程以外 Hyper-V 通常是 Type 1，container 亦不是 hypervisor。考試跟投影片。",
       "SaaS 你不用管運行環境；IaaS 你要管。",
     ],
   },

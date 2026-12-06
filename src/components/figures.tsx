@@ -136,9 +136,9 @@ const figures: Record<string, { en: string; zh: string; node: React.ReactNode }>
         <line x1="160" y1="44" x2="50" y2="78" stroke={stroke} />
         <line x1="160" y1="44" x2="160" y2="78" stroke={stroke} />
         <line x1="160" y1="44" x2="270" y2="78" stroke={stroke} />
-        <text x="18" y="112" fontSize="12">Single 2/2</text>
+        <text x="8" y="112" fontSize="12">Single 2Y+2N</text>
         <text x="124" y="112" fontSize="12">Married No</text>
-        <text x="228" y="112" fontSize="12">Divorced 1/1</text>
+        <text x="214" y="112" fontSize="12">Divorced 1Y+1N</text>
       </Frame>
     ),
   },
