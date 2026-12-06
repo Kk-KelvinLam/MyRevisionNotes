@@ -19,6 +19,16 @@ export const lateLectures: Lecture[] = [
           "例子：路口/路段、人/朋友、電腦/連線。無向無權可以是朋友關係；有權可以是路長或頻寬。有向圖先分清入邊同出邊。",
           "應用場景課上提過：社交網、用戶–物品的二分圖（推薦）、網頁超連結、交易網、電信、航空（機場是點，航班是帶時間同票價的有向邊）、蛋白質交互。",
         ],
+        tables: [
+          {
+            caption: "Example. Three people. Undirected friendship has no arrow. A flight does. 同一班人，兩種邊。",
+            headers: ["Graph", "Vertices", "Edges"],
+            rows: [
+              ["Friendship", "Ann, Bo, Cy", "Ann–Bo, Bo–Cy, undirected"],
+              ["Flights", "HKG, TPE, NRT", "HKG→TPE, fare 800, directed"],
+            ],
+          },
+        ],
       },
       {
         id: "rep",
@@ -29,6 +39,16 @@ export const lateLectures: Lecture[] = [
           "完全圖：每對頂點都有邊。",
           "鄰接矩陣：有邊是 1，否則 0，稠密圖方便，稀疏圖浪費。",
           "鄰接表：每個點存鄰居列表，稀疏圖省空間。",
+        ],
+        tables: [
+          {
+            caption: "Example. Undirected edges Ann–Bo and Bo–Cy. Bo’s degree is 2. Path Ann–Bo–Cy does not repeat a vertex. 矩陣同列表記同一張圖。",
+            headers: ["View", "Ann", "Bo", "Cy"],
+            rows: [
+              ["Matrix row", "0, 1, 0", "1, 0, 1", "0, 1, 0"],
+              ["List", "[Bo]", "[Ann, Cy]", "[Bo]"],
+            ],
+          },
         ],
       },
       {
@@ -122,6 +142,14 @@ export const lateLectures: Lecture[] = [
               ["Jaccard", "2/4", "0.5"],
             ],
           },
+          {
+            caption: "Example. Personalized PageRank. Damping mass 0.15 all restarts at Ann, not spread over every vertex. 重啟只回到起點。",
+            headers: ["Restart", "Where 0.15 goes"],
+            rows: [
+              ["Ordinary PageRank", "0.15 / n to every vertex"],
+              ["Personalized, source = Ann", "all 0.15 returns to Ann"],
+            ],
+          },
         ],
       },
       {
@@ -141,6 +169,14 @@ export const lateLectures: Lecture[] = [
               ["k", "4"],
               ["edges among neighbours", "3"],
               ["C(v)", "3/6 = 0.5"],
+            ],
+          },
+          {
+            caption: "Example. Edges Ann–Bo and, separately, Cy–Di. Two undirected components. Add Cy→Ann and Ann→Bo→Cy: {Ann, Bo, Cy} is one strong component, Di is not in it. 有向要互相行到。",
+            headers: ["Graph", "Components"],
+            rows: [
+              ["Undirected, two edges", "{Ann, Bo} and {Cy, Di}"],
+              ["Directed cycle Ann→Bo→Cy→Ann, plus Di→Ann", "strong: {Ann, Bo, Cy}; Di alone"],
             ],
           },
         ],
@@ -175,6 +211,18 @@ export const lateLectures: Lecture[] = [
           "結構化：有預先模型，例如關聯表。非結構化：文字、影像、聲音；JSON/XML 仍叫半結構。動態數據經常改（交易、辦公文檔）；靜態數據寫入後很少改（醫學影像、媒體檔案庫）。",
           "四格只是設計提示：交易系統多是動態+結構；倉儲偏靜態+結構；媒體製作偏動態+非結構；醫學影像檔案偏靜態+非結構。關聯庫擅長結構數據；NoSQL 同時應付會變的結構數據同非結構數據。",
         ],
+        tables: [
+          {
+            caption: "Example. Put the dataset in a cell before you pick a store. 先歸格，再揀庫。",
+            headers: ["Dataset", "Cell"],
+            rows: [
+              ["today’s bank transfers", "dynamic + structured"],
+              ["last year’s invoices, never edited", "static + structured"],
+              ["a film still being cut", "dynamic + unstructured"],
+              ["an X-ray archive", "static + unstructured"],
+            ],
+          },
+        ],
       },
       {
         id: "acid",
@@ -186,6 +234,18 @@ export const lateLectures: Lecture[] = [
           "Consistency：交易前後數據都滿足約束。轉帳例子：兩個戶口總和不變。",
           "Isolation：別人睇唔到你進行中的中間狀態。",
           "Durability：commit 之後靠日誌同備份留下，當機也不會消失。",
+        ],
+        tables: [
+          {
+            caption: "Example. Transfer 100. A starts at 500, B at 200, sum 700. 四個性質對住同一筆轉帳。",
+            headers: ["Property", "What a correct transfer looks like"],
+            rows: [
+              ["Atomicity", "A=400 and B=300, or both unchanged. Never only one side."],
+              ["Consistency", "the two balances still sum to 700"],
+              ["Isolation", "nobody observes A=400 while B is still 200"],
+              ["Durability", "after commit, a crash still shows 400 and 300"],
+            ],
+          },
         ],
       },
       {
@@ -234,6 +294,17 @@ export const lateLectures: Lecture[] = [
           { name: "C + P", zhName: "一致且容忍分割", en: "One side has to look unavailable.", zh: "其中一邊看起來不可用。" },
           { name: "C + A", zhName: "一致且可用", en: "Only while the network stays whole. That gives up P.", zh: "只在沒有分割時成立，等於放棄 P。" },
         ],
+        tables: [
+          {
+            caption: "Example. Two shops share one stock count of 1. The link between them breaks. 條線斷咗之後你只能揀一邊。",
+            headers: ["Choice", "What the customer sees"],
+            rows: [
+              ["A + P", "both shops sell the last item; you fix the conflict later"],
+              ["C + P", "one shop refuses to sell until the link returns"],
+              ["C + A", "only possible if the link never breaks"],
+            ],
+          },
+        ],
       },
       {
         id: "base",
@@ -248,6 +319,17 @@ export const lateLectures: Lecture[] = [
           "Column / wide-column：Bigtable、Cassandra、HBase。",
           "Graph：Neo4j、InfoGrid。",
         ],
+        tables: [
+          {
+            caption: "Example. Write balance 100 on replica 1. Read replica 2 at once and it still says 80. A minute later both say 100. 暫時唔同，之後先一致。",
+            headers: ["When", "Replica 1", "Replica 2"],
+            rows: [
+              ["before", "80", "80"],
+              ["just after the write", "100", "80"],
+              ["later", "100", "100"],
+            ],
+          },
+        ],
       },
       {
         id: "papers",
@@ -259,6 +341,17 @@ export const lateLectures: Lecture[] = [
           'F. Chang et al., "Bigtable: A distributed storage system for structured data," in Proc. 7th USENIX Symp. Operating Systems Design and Implementation, 2006, pp. 205–218.',
           'G. DeCandia et al., "Dynamo: Amazon\'s highly available key-value store," in Proc. 21st ACM Symp. Operating Systems Principles, 2007, pp. 205–220.',
           'S. Gilbert and N. Lynch, "Brewer\'s conjecture and the feasibility of consistent, available, partition-tolerant web services," ACM SIGACT News, vol. 33, no. 2, pp. 51–59, 2002.',
+        ],
+        tables: [
+          {
+            caption: "Example of what each paper is for, not a page to memorise. 三篇各自答一個設計問題。",
+            headers: ["Paper", "The idea you are allowed to use it for"],
+            rows: [
+              ["Bigtable, 2006", "a wide-column store for structured data at Google scale"],
+              ["Dynamo, 2007", "a key-value store that prefers availability"],
+              ["Gilbert and Lynch, 2002", "CAP as a proved limit, not only a slogan"],
+            ],
+          },
         ],
       },
     ],
@@ -290,6 +383,16 @@ export const lateLectures: Lecture[] = [
           "監督、輸出是實數。例子：用 GPA x 估第一份人工 y。m 是訓練樣本數，n 是輸入個數；一元就是 n = 1。模型 $h(x) = θ_0 + θ_1 x$。",
           "最好的直線令每點的估計貼近 y。Cost：$J = (1/(2m)) Σ_{i=1}^{m} (h(x_i) − y_i)^2$。平方令誤差非負；前面的 1/2 是為了求導時同後面的 2 抵消。",
         ],
+        tables: [
+          {
+            caption: "Example. Two points (1, 2) and (2, 4). m = 2. The line h = 2x fits both, so J = 0. The line h = x does not. 貼住數據的線，J 先細。",
+            headers: ["Model", "Errors", "J"],
+            rows: [
+              ["h = 2x", "0 and 0", "0"],
+              ["h = x", "2−1 = 1, 4−2 = 2", "(1² + 2²) / (2×2) = 1.25"],
+            ],
+          },
+        ],
       },
       {
         id: "gd",
@@ -319,6 +422,18 @@ export const lateLectures: Lecture[] = [
         title: "多元",
         paragraphs: [
           "多過一個輸入時 $h = θ_0 + θ_1 x_1 + … + θ_n x_n$。每個 $θ_j$ 的梯度多乘對應的 $x_j$；$θ_0$ 的 $x_0$ 當成 1。流程仍是同一條梯度下降。",
+        ],
+        tables: [
+          {
+            caption: "Example. θ0 = 1, θ1 = 2, θ2 = 0.5, and one row x1 = 3, x2 = 4. 偏置當 x0 = 1。",
+            headers: ["Term", "Product"],
+            rows: [
+              ["θ0", "1"],
+              ["θ1 x1", "2 × 3 = 6"],
+              ["θ2 x2", "0.5 × 4 = 2"],
+              ["h", "9"],
+            ],
+          },
         ],
       },
       {
@@ -409,6 +524,17 @@ export const lateLectures: Lecture[] = [
         paragraphs: [
           "μ 是平均，σ 是標準差。約 68% 的值在 μ±σ，約 95% 在 μ±2σ，約 99.7% 在 μ±3σ。區間概率是密度曲線下面的面積。",
         ],
+        tables: [
+          {
+            caption: "Example. Heights with μ = 170 cm and σ = 5 cm. 區間係曲線下面的面積。",
+            headers: ["Band", "From", "To", "About this share"],
+            rows: [
+              ["μ ± σ", "165", "175", "68%"],
+              ["μ ± 2σ", "160", "180", "95%"],
+              ["μ ± 3σ", "155", "185", "99.7%"],
+            ],
+          },
+        ],
       },
       {
         id: "plots",
@@ -420,6 +546,17 @@ export const lateLectures: Lecture[] = [
           "分位數圖：每個 xi 配一個 fi，大約 100·fi% 的數據 ≤ xi。",
           "Q-Q 圖：一組分位數對另一組分位數。",
           "散點圖：一對數當平面上一點。往右上是正相關，往右下是負相關。",
+        ],
+        tables: [
+          {
+            caption: "Example. Five numbers: 2, 4, 7, 9, 20. Median is 7, so the box sits left of the long right tail. 五個數就可以讀一張箱線圖。",
+            headers: ["Summary", "Value"],
+            rows: [
+              ["min, Q1, Q2, Q3, max", "2, 4, 7, 9, 20"],
+              ["histogram bins of width 5", "two in 0–5, two in 5–10, one in 15–20"],
+              ["scatter (2, 1) and (9, 8)", "up to the right, positive association"],
+            ],
+          },
         ],
       },
       {
@@ -455,6 +592,17 @@ export const lateLectures: Lecture[] = [
           "層次方法例如 dimensional stacking、InfoCube。",
           "文字可用 tag cloud；流動關係可用圓形遷移圖。這些要識認，不必背繪圖步驟。",
         ],
+        tables: [
+          {
+            caption: "Example. Three students, math and English. Parallel coordinates: one axis each subject, one polyline each student. 高分數學、低分英文會係一條交叉線。",
+            headers: ["Student", "Math", "English", "What the line does"],
+            rows: [
+              ["A", "90", "40", "high then low"],
+              ["B", "50", "50", "flat"],
+              ["C", "30", "95", "low then high, crosses A"],
+            ],
+          },
+        ],
       },
       {
         id: "why",
@@ -462,6 +610,18 @@ export const lateLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "把高維數據變到低維，同時留下有用的結構。用途：畫得出來、省計算同儲存、避開高維稀疏、減噪、做下一步分析之前的中間步。",
+        ],
+        tables: [
+          {
+            caption: "Example. 50 patients and 1,000 lab tests. Most columns are noise or empty. Cut to 10 components before a classifier. 人少、欄多，先降維。",
+            headers: ["Why cut", "In this table"],
+            rows: [
+              ["Draw it", "1,000 axes cannot be a scatter plot"],
+              ["Cost", "a distance uses all 1,000 columns"],
+              ["Sparsity", "two patients rarely share the same unusual tests"],
+              ["Noise", "a shaky assay should not dominate the distance"],
+            ],
+          },
         ],
       },
       {
@@ -510,6 +670,16 @@ export const lateLectures: Lecture[] = [
           "雲是遠端的資源。雲端計算指在線配置、操作同存取應用，同時提供在線的儲存、基礎設施同軟件。",
           "舊做法：機器按日常流量買，大促就崩潰；或者按峰值買，其餘 99% 時間閒置。雲的做法：峰值臨時加機器，峰值結束就收掉。這就是彈性。",
         ],
+        tables: [
+          {
+            caption: "Example. A shop needs 2 servers on a normal day and 20 for a 3-hour sale. Owning 20 all month wastes them. 峰值先加，完咗就收。",
+            headers: ["Plan", "Server-hours in a 30-day month"],
+            rows: [
+              ["Buy the peak", "20 × 24 × 30 = 14400"],
+              ["Cloud", "2 × 24 × 30 + 18 × 3 = 1494"],
+            ],
+          },
+        ],
       },
       {
         id: "hard",
@@ -522,6 +692,19 @@ export const lateLectures: Lecture[] = [
           "數據密集應用要高頻寬，成本高。",
           "可靠性同可用性：業務依賴第三方，雲本身必須穩。",
         ],
+        tables: [
+          {
+            caption: "Example. One app, five ways it hurts. 挑戰係具體嘅，唔係一句「上雲有風險」。",
+            headers: ["Challenge", "This app"],
+            rows: [
+              ["Security", "customer photos sit on someone else’s disks"],
+              ["Lock-in", "the queue API exists only on this vendor"],
+              ["Interoperability", "calling the other vendor needs a custom web service"],
+              ["Bandwidth", "training on 10 TB of images is the expensive part"],
+              ["Reliability", "if the vendor is down, the shop is down"],
+            ],
+          },
+        ],
       },
       {
         id: "virt",
@@ -531,6 +714,18 @@ export const lateLectures: Lecture[] = [
           "虛擬化把一份實體資源分給多個租戶，邏輯上隔離，各自好像擁有自己的實例。實體機是 host，虛擬機是 guest。Hypervisor 是管理虛擬機的低層程式。",
           "Type 1 直接裝在裸機，沒有宿主作業系統。投影片例子：Oracle VM、Sun xVM Server、VirtualLogic VLX。Type 2 跑在作業系統之上，模擬機器平常接觸的裝置。投影片把 VMware Workstation、Virtual PC、Virtual Server，以及 Containers、Hyper-V 放在這一頁；考試跟投影片的分類，不要改用外面的習慣分類。",
           "Utility computing 是 pay-per-use：按時間、用量或頻寬計價，用多少算多少。",
+        ],
+        tables: [
+          {
+            caption: "Example. One physical host runs two guests. They do not see each other’s disks. Bill 3 hours at 2 dollars. 隔離同計價。",
+            headers: ["Piece", "In this example"],
+            rows: [
+              ["Host", "the physical machine"],
+              ["Type 1 hypervisor", "installed on the bare metal, no host OS"],
+              ["Guest A / Guest B", "web server and database, isolated"],
+              ["Bill", "3 hours × $2 = $6"],
+            ],
+          },
         ],
       },
       {
@@ -546,6 +741,18 @@ export const lateLectures: Lecture[] = [
             ["Community", "a group of similar organisations", "shared infrastructure, managed internally or by a third party"],
           ],
         },
+        tables: [
+          {
+            caption: "Example. A hospital, not a slide definition. 邊類數據放邊種雲。",
+            headers: ["Workload", "Deployment"],
+            rows: [
+              ["patient records", "private"],
+              ["the public website", "public"],
+              ["records stay private, the site is public", "hybrid"],
+              ["three clinics share one imaging archive", "community"],
+            ],
+          },
+        ],
       },
       {
         id: "service",
@@ -576,6 +783,17 @@ export const lateLectures: Lecture[] = [
         title: "安全",
         paragraphs: [
           "重點是隔離存取：加密、控制誰能碰到哪一份數據、不要假設同一部實體機上的其他租戶可以信任。公有雲的低安全、混合雲的合規，都要連回這一節。",
+        ],
+        tables: [
+          {
+            caption: "Example. Guest A and Guest B share one host. A’s disk is encrypted, and B has no route to it. 同機唔等於可以互相讀。",
+            headers: ["Control", "Effect"],
+            rows: [
+              ["Encryption", "B cannot read A’s bytes"],
+              ["Separate virtual network", "B cannot open A’s private port"],
+              ["Do not trust the neighbour", "compromise of B is not a reason to trust B"],
+            ],
+          },
         ],
       },
     ],

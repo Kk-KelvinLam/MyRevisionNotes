@@ -21,6 +21,18 @@ export const earlyLectures: Lecture[] = [
           "Learning objectives：理解 big data 的挑戰；管理、儲存、查詢不同形態的數據；熟悉經典分析同機器學習；熟悉大規模工具；分析真實應用。",
           "課序：1 導論，2–3 經典分析，4 Hadoop/MapReduce，5 HDFS/Spark，6 神經網路，7 圖，8 儲存，9 更多分析，10 視覺化，11 雲端同 revision，12–13 project 報告。",
         ],
+        tables: [
+          {
+            caption: "Example. A paper marked 80, handed in 30 hours late, loses 40%: 80 × 0.6 = 48. After 48 hours the same paper is 0. 遲交 30 小時扣四成，80 變 48。",
+            headers: ["Hand-in", "Penalty", "Score"],
+            rows: [
+              ["on time", "none", "80"],
+              ["10 hours late", "20%", "64"],
+              ["30 hours late", "40%", "48"],
+              ["3 days late", "100%", "0"],
+            ],
+          },
+        ],
       },
       {
         id: "4v",
@@ -35,6 +47,18 @@ export const earlyLectures: Lecture[] = [
           { name: "Variety", zhName: "形態", en: "Tables, text, graphs, images, audio, and spatial data can show up together.", zh: "關聯表、文字、圖、影像、聲音、時空數據可以同時出現。" },
           { name: "Veracity", zhName: "可信度", en: "Records can be wrong, missing, or contradictory.", zh: "數據可以錯、缺、互相矛盾，唔好假設全部可信。" },
         ],
+        tables: [
+          {
+            caption: "Example. One ride-hailing city, not a slide. 叫車 App：四個 V 同時出現。",
+            headers: ["V", "What you actually see"],
+            rows: [
+              ["Volume", "200 million GPS points a day, one laptop cannot scan them"],
+              ["Velocity", "a location ping every second, the map must update now"],
+              ["Variety", "GPS, chat text, a payment table, and a driver photo"],
+              ["Veracity", "the GPS jumps 2 km inside a tunnel, so that point is wrong"],
+            ],
+          },
+        ],
       },
       {
         id: "towards",
@@ -47,6 +71,17 @@ export const earlyLectures: Lecture[] = [
         ],
         paragraphs: [
           "技術清單包括大規模並行、海量儲存、高速網絡、高效能計算、task/thread 管理、數據挖掘、檢索、機器學習、視覺化。Lec 4 之後先逐項落地。",
+        ],
+        tables: [
+          {
+            caption: "Example. A 10-hour scan on one machine. 同一份工，三條策略分別點做。",
+            headers: ["Strategy", "What changes", "Rough result"],
+            rows: [
+              ["Scale up", "replace the CPU", "maybe 6 hours, then you hit one box’s limit"],
+              ["Scale out", "10 ordinary machines", "ideal about 1 hour, plus network cost"],
+              ["Better algorithm", "index instead of a full scan", "2 hours on the original machine"],
+            ],
+          },
         ],
       },
       {
@@ -96,6 +131,17 @@ export const earlyLectures: Lecture[] = [
         paragraphs: [
           "課程列出的模型：relational、text、graph、images/videos、audio、spatial、XML、JSON。",
         ],
+        tables: [
+          {
+            caption: "Example. The same bus delay, stored three ways. 同一件事，三種結構。",
+            headers: ["Store it as", "What a row looks like"],
+            rows: [
+              ["Structured", "table (route, stop, delay_min) = (A1, Central, 4)"],
+              ["Semi-structured", "JSON {route: A1, stops: [Central, Admiralty]}"],
+              ["Unstructured", "a CCTV frame; pixels mean nothing until you extract features"],
+            ],
+          },
+        ],
       },
       {
         id: "five",
@@ -133,6 +179,19 @@ export const earlyLectures: Lecture[] = [
             zh: "用結果做決定，或者改變下一步。課程有呢個名字，冇一條公式。",
           },
         ],
+        tables: [
+          {
+            caption: "Example. One question walked through all five steps: why is bus A1 late in the rain? 一條問題走完五步。",
+            headers: ["Step", "This example"],
+            rows: [
+              ["Acquire", "collect GPS logs and store them"],
+              ["Prepare", "drop duplicate pings, extract hour and rainfall"],
+              ["Analyze", "regress delay on rainfall"],
+              ["Report", "the plot says rain adds about 4 minutes"],
+              ["Act", "dispatch one extra bus when the forecast is rain"],
+            ],
+          },
+        ],
       },
       {
         id: "learn",
@@ -144,6 +203,18 @@ export const earlyLectures: Lecture[] = [
         ],
         bullets: [
           "一般監督流程：用訓練例子學一個模型，再拿到未見過的輸入上預測。",
+        ],
+        tables: [
+          {
+            caption: "Example. Four short emails. 有標籤就係監督，冇標籤就係非監督。",
+            headers: ["Text", "If a label y exists", "What you can do"],
+            rows: [
+              ["win a free prize", "spam", "classification"],
+              ["see you at 3", "ham", "classification"],
+              ["GPA 3.6", "salary 18k", "regression, y is a number"],
+              ["win, free, prize, meet", "no labels", "cluster, or mine association rules"],
+            ],
+          },
         ],
       },
     ],
@@ -173,6 +244,18 @@ export const earlyLectures: Lecture[] = [
           "文字冇固定欄位。典型前處理：tokenization（切開 token）、去掉 stopwords、stemming（Porter stemmer 把詞幹收短）。一整批文件叫 corpus，所有保留下來的相異詞叫 vocabulary。",
           "Bag-of-words 忽略次序，只記每個詞出現次數。它是 vector space model 的一個例子：每份文件是詞彙空間裡的一點。幾何上，相似文件方向接近。",
         ],
+        tables: [
+          {
+            caption: "Example. “The hotels are running.” Drop the/are, then Porter-style stems. 次序丟掉，只留次數。",
+            headers: ["Stage", "Result"],
+            rows: [
+              ["Tokens", "the, hotels, are, running"],
+              ["Drop stopwords", "hotels, running"],
+              ["Stem", "hotel, run"],
+              ["Bag-of-words", "hotel: 1, run: 1"],
+            ],
+          },
+        ],
       },
       {
         id: "cos",
@@ -191,6 +274,15 @@ export const earlyLectures: Lecture[] = [
               ["q", "1", "1", "1", "0", "1", ""],
               ["x", "1", "1", "5", "0", "1", ""],
               ["q · x", "1", "1", "5", "0", "1", "8"],
+            ],
+          },
+          {
+            caption: "Same q and x, finished. |q| = √4 = 2, |x| = √28 ≈ 5.29, so cosine = 8 / (2 × 5.29) ≈ 0.756. The raw inner product 8 looked larger only because x is long. 長度除走之後先係夾角。",
+            headers: ["Quantity", "Value"],
+            rows: [
+              ["|q|", "2"],
+              ["|x|", "√28 ≈ 5.29"],
+              ["cosine", "≈ 0.756"],
             ],
           },
         ],
@@ -261,6 +353,17 @@ export const earlyLectures: Lecture[] = [
           { name: "Manhattan", expr: "Σ_{i=1}^{p} |x_i − y_i|", en: "Minkowski with N = 1: the sum of absolute coordinate gaps.", zh: "Minkowski 的 N = 1：座標差的絕對值之和。" },
           { name: "Euclidean", expr: "sqrt{Σ_{i=1}^{p} (x_i − y_i)^2}", en: "N = 2. Non-negative, zero from a point to itself, symmetric, and it obeys the triangle inequality.", zh: "N = 2。非負、自己到自己是 0、對稱、符合三角不等式。" },
           { name: "Centroid", expr: "(x_1 + … + x_n) / n", en: "The coordinate-wise mean of n points. k-means moves each centre to this.", zh: "n 個點的座標平均。k-means 每輪都把中心搬到這裡。" },
+        ],
+        tables: [
+          {
+            caption: "Example. A = (1, 2), B = (4, 6). 兩點計三種數。",
+            headers: ["Measure", "Arithmetic", "Value"],
+            rows: [
+              ["Manhattan", "|4−1| + |6−2|", "7"],
+              ["Euclidean", "√(3² + 4²)", "5"],
+              ["Centroid of A and B", "((1+4)/2, (2+6)/2)", "(2.5, 4)"],
+            ],
+          },
         ],
       },
       {
@@ -494,6 +597,17 @@ export const earlyLectures: Lecture[] = [
           "課堂用 10 筆 Fraud 數據：Refund（Yes/No）、Marital Status（Single/Married/Divorced）、Taxable Income（連續）、類別 Fraud（3 Yes、7 No）。樹由上而下選屬性，葉節點給類別。抽出來的 if-then 規則要跟樹的路徑。",
           "Nominal 可以一個值一枝，或分組。Ordinal 可以分段，但唔好打亂原有次序。連續屬性要揀一個門檻，變成 ≤ 同 > 兩邊。",
         ],
+        tables: [
+          {
+            caption: "Example path from the fraud split. Married was pure No, so one rule is immediate. 一條路徑就係一條 if-then。",
+            headers: ["Path", "Rule"],
+            rows: [
+              ["Marital = Married", "Fraud = No"],
+              ["Marital = Single, then a later test", "keep splitting; do not stop at the root"],
+              ["Taxable income, threshold 80k", "income ≤ 80k goes left, income > 80k goes right"],
+            ],
+          },
+        ],
       },
       {
         id: "ig",
@@ -587,6 +701,18 @@ export const earlyLectures: Lecture[] = [
           "YARN：資源同作業排程。",
           "Common：其他組件共用的工具。",
         ],
+        tables: [
+          {
+            caption: "Example. Which piece answers the question. 問邊樣嘢，就搵邊件。",
+            headers: ["Question", "Component"],
+            rows: [
+              ["Sum these keys on 20 machines", "MapReduce"],
+              ["Where are the bytes of this file stored?", "HDFS"],
+              ["Which machine has free CPU for the job?", "YARN"],
+              ["A library every component imports", "Common"],
+            ],
+          },
+        ],
       },
       {
         id: "why",
@@ -594,6 +720,16 @@ export const earlyLectures: Lecture[] = [
         paragraphs: [
           "Word count 一離開單機就碰到鎖、記憶體、失敗、工人之間點樣分工。MapReduce 把程式收成兩段純函數，中間的排序、分組、重試由框架做。Google 當年用它做大量索引類工作；這門課用它做大數據程式的基本抽象。",
           "適合的問題是可以分而治之、用鍵把相同物件送到同一部 reducer 的工作。",
+        ],
+        tables: [
+          {
+            caption: "Example. Two workers both count the word “a”. Hand-written shared memory loses a count. MapReduce does not. 自己寫鎖會丟數。",
+            headers: ["Way", "What happens", "Final count of a"],
+            rows: [
+              ["Shared counter", "both read 0, both write 1", "1, one update is lost"],
+              ["MapReduce", "each emits (a, 1); reduce sums the list", "2"],
+            ],
+          },
         ],
       },
       {
@@ -632,12 +768,36 @@ export const earlyLectures: Lecture[] = [
           title: "MapReduce sketch",
           text: "Map(key, row):\n  if gender == Male:\n    emit(year, gpa)\n\nReduce(year, gpas):\n  avg = sum(gpas) / count(gpas)\n  emit(year, avg)",
         },
+        tables: [
+          {
+            caption: "Example. Four students. The female row is dropped in map, so it never enters the 2024 average. 女學生唔會入 reducer。",
+            headers: ["Row", "Map emits", "Reduce"],
+            rows: [
+              ["2024, Male, 3.0", "(2024, 3.0)", "2024 sees 3.0 and 4.0"],
+              ["2024, Male, 4.0", "(2024, 4.0)", "avg = 7/2 = 3.5"],
+              ["2024, Female, 3.5", "nothing", "ignored"],
+              ["2025, Male, 2.0", "(2025, 2.0)", "avg = 2.0"],
+            ],
+          },
+        ],
       },
       {
         id: "limit",
         title: "限制",
         paragraphs: [
           "每輪 map 同 reduce 之間通常要落地，迭代算法（例如很多圖算法、重複的梯度下降）會很貴。它亦不是低延遲查詢引擎。表達能力被 key-value 聚合限制住，所以先有後面的 Spark。",
+        ],
+        tables: [
+          {
+            caption: "Example. k-means for 4 iterations is 4 full jobs, each writing the new centres to disk. A page that must answer in 50 ms cannot wait for that. 迭代要落碟，就唔係即時查詢。",
+            headers: ["Iteration", "Disk write between map and reduce"],
+            rows: [
+              ["1", "yes"],
+              ["2", "yes"],
+              ["3", "yes"],
+              ["4", "yes, four scans of the same points"],
+            ],
+          },
         ],
       },
     ],
@@ -665,6 +825,16 @@ export const earlyLectures: Lecture[] = [
         paragraphs: [
           "機器會壞，這是常態，不是例外。HDFS 用普通機器，把大檔切塊、複製，讓單一磁碟或單一節點壞掉時檔案仍在。",
         ],
+        tables: [
+          {
+            caption: "Example. One block, two copies. Disk 2 dies at noon. The file is still readable from disk 1. 一部機壞，檔案仲在。",
+            headers: ["Time", "Disk 1", "Disk 2", "Can you read the block?"],
+            rows: [
+              ["10:00", "copy A", "copy A", "yes"],
+              ["12:00", "copy A", "dead", "yes, from disk 1"],
+            ],
+          },
+        ],
       },
       {
         id: "block",
@@ -675,6 +845,17 @@ export const earlyLectures: Lecture[] = [
           "投影片寫的預設塊大小是 64MB（可設定）。每個塊有多個 replica，預設 replication factor = 3。",
           "三副本的 rack-aware 放法：一個在本地 rack 的某節點，一個在另一個 rack，第三個在那個遠端 rack 的另一個節點。第 4 個及以後隨機。客戶端讀最近的副本，減少跨 rack 流量。",
         ],
+        tables: [
+          {
+            caption: "Example. A 150 MB file with 64 MB blocks is three blocks: 64 + 64 + 22. Block 0’s three copies. 150MB 切三塊。",
+            headers: ["Copy", "Where"],
+            rows: [
+              ["1", "rack A, node 1 (local)"],
+              ["2", "rack B, node 4"],
+              ["3", "rack B, node 5 (same remote rack, different node)"],
+            ],
+          },
+        ],
       },
       {
         id: "roles",
@@ -684,6 +865,17 @@ export const earlyLectures: Lecture[] = [
           "NameNode 是 master，只存 metadata：檔案由哪些塊組成、塊在哪些 DataNode。它不存檔案內容。",
           "DataNode 是 slave，存塊本身，用 heartbeat 報活。心跳停了就當節點壞掉，複製引擎再補副本。",
           "Secondary NameNode 定期把 FsImage 同 EditLog 合併，再傳回 NameNode，縮短重啟時重放 EditLog 的時間。它可以提供一份副本，但不是最新狀態，亦不是即時接管的熱備。",
+        ],
+        tables: [
+          {
+            caption: "Example. The client asks “where is block 2 of /data/a?”. 問邊個，邊個答。",
+            headers: ["Who", "Answer"],
+            rows: [
+              ["NameNode", "DataNodes 4 and 9, no file bytes"],
+              ["DataNode 4", "the 64 MB itself"],
+              ["Secondary NameNode", "a checkpoint from an hour ago, not a live takeover"],
+            ],
+          },
         ],
       },
       {
@@ -754,6 +946,18 @@ export const earlyLectures: Lecture[] = [
           "一個神經元吃向量 x（常常再加一維常數 1 做偏置），參數是 θ 或 w。線性輸出 h = w · x，只能做線性可分的決定。",
           "Logistic neuron 在外面套 sigmoid：$h = 1 / (1 + e^{(−z)})$，$z = w · x$。底是 $e ≈ 2.718$。輸出落在 (0, 1)，可以當成二元分類的概率。AND、OR 可以用一條直線分開；XNOR 不行，所以要多層先可以組合出非線性。",
         ],
+        tables: [
+          {
+            caption: "Example. Bias w0 = −1, w1 = 0.5, x1 = 2, and the constant input x0 = 1. z = −1 + 0.5×2 = 0, so h = 0.5. XNOR cannot be that one line. 一層直線分唔到 XNOR。",
+            headers: ["Input", "XNOR label", "One straight cut"],
+            rows: [
+              ["(0, 0)", "1", "same side as (1, 1)"],
+              ["(0, 1)", "0", "the other side"],
+              ["(1, 0)", "0", "the other side"],
+              ["(1, 1)", "1", "no single line keeps both 1s together and both 0s out"],
+            ],
+          },
+        ],
       },
       {
         id: "multi",
@@ -762,6 +966,17 @@ export const earlyLectures: Lecture[] = [
         paragraphs: [
           "多層網絡：前一層的啟動值是下一層的輸入。多類分類時，最後一層 k 個分數 a，用 softmax 變成概率。",
           "$s_i = exp(a_i) / Σ_{j=1}^{k} exp(a_j)$。分母保證 k 個數加總是 1。如果某個 $a_i$ 遠大於其他，對應概率趨向 1。",
+        ],
+        tables: [
+          {
+            caption: "Example. Two class scores a = (0, 2). e^0 = 1, e^2 ≈ 7.389, sum ≈ 8.389. 分母係兩個 exp 加埋。",
+            headers: ["Class", "Score", "Probability"],
+            rows: [
+              ["A", "0", "1 / 8.389 ≈ 0.119"],
+              ["B", "2", "7.389 / 8.389 ≈ 0.881"],
+              ["Sum", "", "1"],
+            ],
+          },
         ],
       },
       {
@@ -809,6 +1024,19 @@ export const earlyLectures: Lecture[] = [
           "最簡單的一層：$z = w_0 + w_1 x$，$a = f(z)$，J 是 a 同 y 的 cost。更新 $w := w − α ∂J/∂w$。α 是學習率。",
           "J 是複合函數，梯度要用鏈鎖規則：先對損失對 a 的導數，再乘啟動函數對 z 的導數，再乘 z 對該權重的導數。多層時由輸出層逐層乘回去，這就是 backprop。多個訓練例子就把梯度累積或平均。",
         ],
+        tables: [
+          {
+            caption: "Example. One unit, z = 0 so a = sigmoid(0) = 0.5, label y = 1, x = 2, α = 0.1. J = ½(a−y)². 三個導數乘埋先更新 w。",
+            headers: ["Factor", "Value", "Why"],
+            rows: [
+              ["∂J/∂a", "0.5 − 1 = −0.5", "MSE without the ½ after differentiating"],
+              ["σ'(z)", "0.5 × 0.5 = 0.25", "sigmoid derivative a(1−a)"],
+              ["∂z/∂w", "2", "this weight multiplies x"],
+              ["∂J/∂w", "−0.5 × 0.25 × 2 = −0.25", "chain rule"],
+              ["new w", "0 − 0.1 × (−0.25) = 0.025", "step moves toward the label 1"],
+            ],
+          },
+        ],
       },
       {
         id: "cnn",
@@ -816,6 +1044,13 @@ export const earlyLectures: Lecture[] = [
         paragraphs: [
           "全連接用在影像上參數太多。卷積層只把每個輸出接上局部區域：一個小濾波器（課堂例子 3×3）在輸入上滑動，每步做對應位置相乘再相加。Stride 是每次滑幾多個像素。",
           "池化在每張 activation map 上獨立做，把表示變小。常用 max pooling 同 average pooling，亦可以加快訓練。",
+        ],
+        tables: [
+          {
+            caption: "Example. A 2×2 window. Max keeps the strongest pixel, average keeps the mean. 池化唔使學參數。",
+            headers: ["Window", "Max pool", "Average pool"],
+            rows: [["1  3 / 2  0", "3", "(1+3+2+0)/4 = 1.5"]],
+          },
         ],
       },
       {
@@ -827,6 +1062,18 @@ export const earlyLectures: Lecture[] = [
         cards: [
           { name: "Underfit", zhName: "欠擬合", en: "More data, or a higher-capacity model.", zh: "更多數據，或者更有容量的模型。" },
           { name: "Overfit", zhName: "過擬合", en: "Feature selection drops useless features. Regularization keeps them but shrinks the parameters.", zh: "Feature selection 丟掉沒用的特徵。Regularization 保留特徵，但把參數壓小。" },
+        ],
+        tables: [
+          {
+            caption: "Example. Discriminator scores: real photo 0.9, generated photo 0.2. 一邊想升，一邊想降。",
+            headers: ["Player", "What it wants on this step"],
+            rows: [
+              ["Discriminator", "push 0.9 toward 1 and 0.2 toward 0"],
+              ["Generator", "push its own 0.2 upward so the fake looks real"],
+              ["Underfit", "a straight line on a U-shaped cloud, training error stays high"],
+              ["Overfit", "a curve through 5 noisy points, training error 0, the next point is wrong"],
+            ],
+          },
         ],
       },
     ],
