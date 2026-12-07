@@ -16,7 +16,7 @@ export const lateLectures: Lecture[] = [
         exam: true,
         figures: ["graphkinds"],
         paragraphs: [
-          "G = (V, E)。V 是頂點，E 是邊。有向邊是有序對，無向邊是無序對。除非題目另說，課程假設簡單圖：無自環、無平行邊。",
+          "圖用點和線描述關係。人是點，朋友是線。路口是點，路是線。G = (V, E)。V 是頂點，E 是邊。有向邊是有序對，無向邊是無序對。除非題目另說，課程假設簡單圖：無自環、無平行邊。",
           "例子：路口/路段、人/朋友、電腦/連線。無向無權可以是朋友關係；有權可以是路長或頻寬。有向圖先分清入邊同出邊。",
           "應用場景課上提過：社交網、用戶–物品的二分圖（推薦）、網頁超連結、交易網、電信、航空（機場是點，航班是帶時間同票價的有向邊）、蛋白質交互。",
         ],
@@ -35,6 +35,9 @@ export const lateLectures: Lecture[] = [
         id: "rep",
         title: "鄰居、路徑、表示",
         figures: ["adjlist"],
+        paragraphs: [
+          "鄰居是有線直接相連的點。度是鄰居的數目。路徑通常不重複經過同一個點。圖可以寫成矩陣，也可以寫成每個點的鄰居清單。點少、線多時用矩陣。點多、線少時用清單，否則矩陣大部分是 0。",
+        ],
         bullets: [
           "無向圖的 degree 是鄰居數。有向圖分 in-degree 同 out-degree。",
           "Walk 可以重複頂點；path 通常不重複。",
@@ -58,6 +61,9 @@ export const lateLectures: Lecture[] = [
         title: "BFS 同 DFS",
         exam: true,
         figures: ["bfs"],
+        paragraphs: [
+          "遍歷是有系統地走遍圖上的點，而且每個點只處理一次。BFS 像水波，一層一層向外，所以在沒有權重的圖上，第一次走到某個點就是最短路。DFS 是先走到底再回頭，不保證最短。",
+        ],
         bullets: [
           "BFS 用隊列（FIFO），一層一層向外。在無權圖上，第一次抵達的距離就是最短路。",
           "DFS 用堆疊或遞歸，先走到底再回溯。它不保證最短路。",
@@ -82,7 +88,7 @@ export const lateLectures: Lecture[] = [
         exam: true,
         figures: ["pagerank", "closeness"],
         paragraphs: [
-          "Degree centrality 就是度（有向圖要講明 in 或 out）。Closeness：$C(v) = 1 / Σ_{u ≠ v} dist(v, u)$，dist 是最短路。課程例子：頂點 2 到 1,3,4,5,6,7 的距離是 1,1,2,2,1,2，所以 $C(2) = 1/9$。投影片給的是這六個距離，文字沒有邊的清單，不要自己畫一張圖再當係原圖。要交的是和：1+1+2+2+1+2 = 9。適用於連通無向圖，n > 1。",
+          "中心性是問「哪個點比較重要」。度中心性只數有幾多條線。Closeness 看去其他所有點的最短路加起來短不短。PageRank 再看連過來的那些點本身重不重要。Degree centrality 就是度（有向圖要講明 in 或 out）。Closeness：$C(v) = 1 / Σ_{u ≠ v} dist(v, u)$，dist 是最短路。課程例子：頂點 2 到 1,3,4,5,6,7 的距離是 1,1,2,2,1,2，所以 $C(2) = 1/9$。投影片給的是這六個距離，文字沒有邊的清單，不要自己畫一張圖再當係原圖。要交的是和：1+1+2+2+1+2 = 9。適用於連通無向圖，n > 1。",
           "PageRank 量全局重要性。頁可以因為很多頁指向它而高，也可以因為少數高分頁把分數集中傳給它而高。課堂例子：C 的入鏈少過 E，但 B 只指向 C，所以 C 分到 B 的大部分分數，C 可以高過 E。",
           "n 個點，初始 PR = 1/n。假設每點都有出邊。迭代：$PR'(v) = (1−d)/n + d Σ_{u → v} (PR(u) / outdeg(u))$。每一輪所有 PR 加總仍是 1；(1−d) 那一份平均分給每個點。",
           "下面用 d = 0.85 走一輪，方便對公式。三點：1→2，2→3，3→1 同 3→2。出度是 1、1、2。初始每個 1/3。(1−d)/n = 0.05。這不是投影片裡 C 同 E 那張圖。",
@@ -105,7 +111,7 @@ export const lateLectures: Lecture[] = [
         exam: true,
         figures: ["dijkstra"],
         paragraphs: [
-          "邊權要非負。",
+          "最短路是由起點到終點、邊權加起來最小的一條路。Dijkstra 只適用於邊權不是負數。它每次鎖定目前距離最小、尚未鎖定的點，再用這個點試著縮短鄰居的距離。邊權要非負。",
         ],
         bullets: [
           "dist[s] = 0，其他是無限大，parent 是 NIL。用最小優先隊列。",
@@ -132,7 +138,7 @@ export const lateLectures: Lecture[] = [
         title: "Jaccard 同 Personalized PageRank",
         figures: ["jaccard"],
         paragraphs: [
-          "Personalized PageRank 把重啟概率集中在一小組起點，用來做推薦同鏈路預測。重啟回到這些起點，而不是均勻跳到任意點。",
+          "Jaccard 只比較兩個點的鄰居有幾多重疊，所以是局部的。Personalized PageRank 則看整張圖，但重啟時不隨機跳去任意點，而是跳回你指定的那幾個起點，所以適合推薦「跟這個人有關」的點。Personalized PageRank 把重啟概率集中在一小組起點，用來做推薦同鏈路預測。重啟回到這些起點，而不是均勻跳到任意點。",
         ],
         shown: [
           { name: "Jaccard", expr: "|N(v) ∩ N(u)| / |N(v) ∪ N(u)|", en: "Local: it only compares the neighbour sets of two vertices. PageRank looks at the whole graph.", zh: "只比較兩個點的鄰居集合，所以是局部的。PageRank 先看全圖。" },
@@ -161,6 +167,9 @@ export const lateLectures: Lecture[] = [
         id: "cc",
         title: "連通分量同聚類係數",
         figures: ["components"],
+        paragraphs: [
+          "連通分量是「互相走得到」的一組點。聚類係數不是另一種分組方法，它只是一個分數：一個點的朋友之間，實際有幾多也是朋友。大綱的標題有 Community，但這裡沒有教一個找出社群的算法。",
+        ],
         bullets: [
           "無向圖的 connected component：分量內任意兩點有路徑，分量之間沒有。",
           "有向圖的 strongly connected component：沿有向邊互相可達。",
@@ -215,7 +224,7 @@ export const lateLectures: Lecture[] = [
         id: "kinds",
         title: "先分類數據，再揀儲存",
         paragraphs: [
-          "結構化：有預先模型，例如關聯表。非結構化：文字、影像、聲音；JSON/XML 仍叫半結構。動態數據經常改（交易、辦公文檔）；靜態數據寫入後很少改（醫學影像、媒體檔案庫）。",
+          "先看數據長什麼樣子，再決定用哪一種資料庫。結構化：有預先模型，例如關聯表。非結構化：文字、影像、聲音；JSON/XML 仍叫半結構。動態數據經常改（交易、辦公文檔）；靜態數據寫入後很少改（醫學影像、媒體檔案庫）。",
           "四格只是設計提示：交易系統多是動態+結構；倉儲偏靜態+結構；媒體製作偏動態+非結構；醫學影像檔案偏靜態+非結構。關聯庫擅長結構數據；NoSQL 同時應付會變的結構數據同非結構數據。",
         ],
         tables: [
@@ -235,6 +244,9 @@ export const lateLectures: Lecture[] = [
         id: "acid",
         title: "ACID",
         exam: true,
+        paragraphs: [
+          "一筆轉帳不可以只扣一邊。交易就是把幾次讀寫捆成一件事：要麼全部留下（commit），要麼全部當作沒做過（abort）。ACID 是這一件事要守的四個性質。下面用同一筆帳：A 原本 500、B 原本 200、轉 100，總和一直是 700。",
+        ],
         bullets: [
           "交易是一組讀寫，要一起 commit 或一起 abort。",
           "Atomicity：全部做完，或者全部不做。",
@@ -259,7 +271,7 @@ export const lateLectures: Lecture[] = [
         id: "scale",
         title: "橫向擴展、分片、複製、兩階段提交",
         paragraphs: [
-          "橫向擴展是加機器並行做。分片把數據切開，複製用來增加讀容量同可用性。複製之後，多個副本要一致就變難。兩階段提交用協調者先問所有人能否提交，全部答應才真正提交；有人失敗或網絡切開，就會卡住或要放棄可用性。",
+          "一部機器不夠時就加機器，這叫橫向擴展：同一件工作拆開並行做。分片是把數據切開放到不同機器。複製是同一份數據存多份，讀的人多、壞一部仍然讀得到。有了多份之後，要它們一起說「這筆帳成立」就變難。兩階段提交讓一個協調者先問每一個參與者能否提交，全部答 yes 才真正提交。有人答 no 就全部放棄。大家已經答 yes 之後，如果協調者當機，參與者會停在那裡等。這個等待叫 block，不是失聯就自動 abort。",
         ],
         pipeline: [
           { name: "Prepare", zhName: "詢問", en: "The coordinator asks every participant whether it can commit.", zh: "協調者問每一個參與者能否提交。" },
@@ -273,7 +285,7 @@ export const lateLectures: Lecture[] = [
         exam: true,
         figure: "amdahl",
         paragraphs: [
-          "80% 可並行、4 部處理器。s = 0.2。",
+          "加機器不會按機器數倍加速，因為總有一部分工作拆不開。拆不開的那一份叫 s。這道例題 80% 可以並行，所以 s = 0.2，處理器 p = 4。不可並行的 0.2 仍然要 0.2 的時間；可並行的 0.8 被 4 部分掉，變成 0.2。總時間 0.2 + 0.2 = 0.4，加速比 1/0.4 = 2.5，不是 4。處理器無限多時，可並行的部分趨近 0，加速比停在 1/s = 5。公式是 1 / (s + (1−s)/p)。",
           "這是理想、固定工作量。真實還有通訊開銷同負載不均，加速比更低。",
         ],
         tables: [
@@ -293,7 +305,7 @@ export const lateLectures: Lecture[] = [
         exam: true,
         figure: "cap",
         paragraphs: [
-          "共享數據的分散式資料庫，C、A、P 最多同時要兩個。C：大家同時見到同一份數據。A：每個請求都有回應。P：網絡被切開仍然繼續運作。",
+          "兩間店共用一個庫存。中間的網絡斷了之後，你不能同時做到「兩間店都繼續賣」和「兩間店見到的數字永遠一樣」。共享數據的分散式資料庫，C、A、P 最多同時保證兩個。C（consistency）：大家同時見到同一份數據。A（availability）：每個請求都有回應。P（partition tolerance）：網絡被切開仍然繼續運作。",
           "投影片寫 Google、Amazon 設計大規模資料庫時把 24/7 可用性放很前。Dynamo 是這一邊的例子。不是每一個 Google 系統都放棄一致。機器上千之後分割幾乎一定會發生，所以這些設計放棄嚴格一致。",
         ],
         cards: [
@@ -317,6 +329,9 @@ export const lateLectures: Lecture[] = [
         id: "base",
         title: "BASE 同四類 NoSQL",
         exam: true,
+        paragraphs: [
+          "ACID 要每一步都嚴格一致。副本很多時，這常常做不到，系統就改用 BASE：大部分時間仍然開着，副本可以暫時不一樣，稍後才追到同一個值。BASE 不是另一套提交步驟，是三句放寬了的描述。NoSQL 是配合這種放寬的資料庫，按資料的形狀分成四類，不是按「哪一類最快」來分。",
+        ],
         bullets: [
           "Basically Available：大部分時間看起來可用。",
           "Soft state：副本不必時刻寫入一致。",
@@ -342,7 +357,7 @@ export const lateLectures: Lecture[] = [
         id: "papers",
         title: "投影片點名的三篇",
         paragraphs: [
-          "考試通常問取捨，不會叫你背頁碼。若要寫參考文獻，用下面的 IEEE 格式即可。",
+          "三篇論文各答一個設計問題，不是要你背頁碼。Bigtable 答「結構化數據怎樣按欄存到很大」；Dynamo 答「寧可一直可用，容許稍後才一致」；Gilbert and Lynch 把 CAP 寫成可以證明的上限，而不只是一句口號。考試通常問取捨。若要寫參考文獻，用下面的 IEEE 格式即可。",
         ],
         bullets: [
           'F. Chang et al., "Bigtable: A distributed storage system for structured data," in Proc. 7th USENIX Symp. Operating Systems Design and Implementation, 2006, pp. 205–218.',
@@ -387,7 +402,7 @@ export const lateLectures: Lecture[] = [
         title: "一元線性回歸",
         exam: true,
         paragraphs: [
-          "監督、輸出是實數。例子：用 GPA x 估第一份人工 y。m 是訓練樣本數，n 是輸入個數；一元就是 n = 1。模型 $h(x) = θ_0 + θ_1 x$。",
+          "回歸是預測一個數字，不是一個類別。最簡單的模型是一條直線：截距 θ0，加上斜率 θ1 乘 x。這是監督式學習，因為每個訓練例子都有正確的 y。例子：用 GPA x 估第一份人工 y。m 是訓練樣本數，n 是輸入個數；一元就是 n = 1。模型 $h(x) = θ_0 + θ_1 x$。",
           "最好的直線令每點的估計貼近 y。Cost：$J = (1/(2m)) Σ_{i=1}^{m} (h(x_i) − y_i)^2$。平方令誤差非負；前面的 1/2 是為了求導時同後面的 2 抵消。這一課多除了 m。Lec 6 的 MSE 是 (1/2) 乘總和，沒有 1/m。只有 m = 1 時，兩課的一步更新先同形。",
         ],
         tables: [
@@ -406,7 +421,7 @@ export const lateLectures: Lecture[] = [
         title: "梯度下降",
         exam: true,
         paragraphs: [
-          "梯度是兩個偏導數組成的向量。更新時兩個參數要用同一輪的舊值同時改，不能先改 θ0 再拿新 θ0 去算 θ1。",
+          "直線還未貼近數據時，就看 cost J 往哪邊下降，然後 θ0 和 θ1 從同一個舊值各走一小步。梯度是 J 對這兩個參數的偏導數。例子只有一點：x = 2、y = 4、θ0 = θ1 = 0、α = 0.1、m = 1。這時 h = 0，誤差 h − y = −4。θ0 變成 0 − 0.1×(−4) = 0.4，θ1 變成 0 − 0.1×(−4)×2 = 0.8。兩步都用舊的 0。如果先把 θ0 改成 0.4，再拿 0.4 去算 θ1，就不是這一課的更新。",
           "α 是學習率，決定步長。停的條件：J 的下降小於一個小門檻（例子 0.001），或者迭代次數到達上限。",
         ],
         code: {
@@ -428,7 +443,7 @@ export const lateLectures: Lecture[] = [
         id: "multi",
         title: "多元",
         paragraphs: [
-          "多過一個輸入時 $h = θ_0 + θ_1 x_1 + … + θ_n x_n$。每個 $θ_j$ 的梯度多乘對應的 $x_j$；$θ_0$ 的 $x_0$ 當成 1。流程仍是同一條梯度下降。",
+          "一個輸入是一條直線。多一個輸入就多一個權重，仍然是把每項加起來。公式是 $h = θ_0 + θ_1 x_1 + … + θ_n x_n$。θ0 是偏置，計算時當成乘上 x0 = 1。例子：θ0 = 1、θ1 = 2、θ2 = 0.5，而 x1 = 3、x2 = 4，所以 h = 1 + 2×3 + 0.5×4 = 9。每個 $θ_j$ 的梯度多乘對應的 $x_j$。流程仍是同一條梯度下降，而且仍然要用舊值同時更新。",
         ],
         tables: [
           {
@@ -448,7 +463,7 @@ export const lateLectures: Lecture[] = [
         title: "時間序列預測流程同誤差",
         exam: true,
         paragraphs: [
-          "序列可以拆成趨勢、季節、以及剩餘的波動。預測先看圖，再選模型，再用誤差檢討。",
+          "時間序列是按時間先後記下的一串數字，例如每季銷量。預測是用已經見到的數字估下一個。序列可以拆成三樣東西：慢慢上升或下降的趨勢、每年重複的季節，以及剩下來、沒有固定形狀的波動。預測先看圖，再選模型，再用誤差檢討。",
           "Bias（mean error）= $(Σ_{t=1}^{n} (Y_t − F_t)) / n$。正負會抵消，所以偏差小不代表準。MAD 或 MAE = $(Σ_{t=1}^{n} |Y_t − F_t|) / n$，先取絕對值。",
           "三個誤差 +3、−1、−2：和是 0，所以 bias 是 0；絕對值之和是 6，MAD 是 2。偏差為 0 不代表每次都準。",
         ],
@@ -457,6 +472,9 @@ export const lateLectures: Lecture[] = [
         id: "stat",
         title: "平穩模型：naïve、MA、SES",
         exam: true,
+        paragraphs: [
+          "如果序列沒有明顯一直向上或一直向下的趨勢，下一期大概還在最近的水平附近。這時用平穩模型就夠。Naïve 直接抄上一期的實際值。移動平均抄最近幾期的平均。指數平滑用新的觀察輕輕推一下舊預測。三種都是在估一個水平，不是在估一條上升的直線。",
+        ],
         bullets: [
           "Naïve：Ft = Y_{t−1}。上一期的實際值就是今期預測。",
           "k 期移動平均：用最近 k 個實際值的平均預測下一期。課堂貨倉例子，三期：(10+12+16)/3 = 12.67，下一窗 (12+16+13)/3 = 13.67。窗愈長愈穩、愈慢反應。",
@@ -479,6 +497,9 @@ export const lateLectures: Lecture[] = [
         id: "season",
         title: "季節指數",
         exam: true,
+        paragraphs: [
+          "季節指數回答「這一季比起該年的平均，是旺還是淡」。先把該季的值除以所屬那一年的平均，得到比率，再把不同年份同一季的比率平均。下面兩年的年平均是 5 和 6。Q2 的兩個比率是 4/5 和 5/6，平均是 49/60 ≈ 0.817。Q3 是 71/60 ≈ 1.183。四個指數加起來是 4，因為一年有四季，平均比率是 1。這組數字是示範算法，不是投影片上的表。",
+        ],
         bullets: [
           "每個週期（例如一年）先算該週期的平均。",
           "該季的值除以所屬週期的平均，得到比率。",
@@ -529,7 +550,7 @@ export const lateLectures: Lecture[] = [
         title: "正態分佈當基準",
         figure: "normal",
         paragraphs: [
-          "μ 是平均，σ 是標準差。約 68% 的值在 μ±σ，約 95% 在 μ±2σ，約 99.7% 在 μ±3σ。區間概率是密度曲線下面的面積。",
+          "很多測量值會堆在平均附近，左右大致對稱，這就是正態分佈的鐘形。它只是一個參考形狀，不是每組數據都一定如此。一個區間的概率是曲線下面的面積，不是曲線有多高。μ 是平均，σ 是標準差，也就是典型離開平均有多遠。約 68% 的值在 μ±σ，約 95% 在 μ±2σ，約 99.7% 在 μ±3σ。身高例子 μ = 170 cm、σ = 5 cm：165 到 175 約佔 68%，160 到 180 約佔 95%。",
         ],
         tables: [
           {
@@ -547,6 +568,9 @@ export const lateLectures: Lecture[] = [
         id: "plots",
         title: "五種基本圖",
         exam: true,
+        paragraphs: [
+          "五張圖回答不同的問題，不要用錯。箱線圖看分散和離群。直方圖看形狀：一個峰、是否對稱、尾巴偏哪一邊。分位數圖看「有百分之幾的數據不大於這個值」。Q-Q 圖把兩組的分位數對着畫，看是否接近一條直線。散點圖看兩個變數是否一起變，以及往右上還是往右下。",
+        ],
         bullets: [
           "箱線圖：五數概括。最小值、Q1（25%）、中位數 Q2、Q3（75%）、最大值，並標出離群。投影片的 min/max 是剔除離群之後的端點。這一頁沒有給 fence 公式。",
           "直方圖：把值切成相鄰的 bin，高度是落入的次數。可看出單峰、對稱、左偏或右偏。",
@@ -571,7 +595,7 @@ export const lateLectures: Lecture[] = [
         title: "偏度同 Bowley",
         exam: true,
         paragraphs: [
-          "正偏：尾巴在右（大值那側）。負偏：尾巴在左。箱線圖的盒子同鬚可以一眼看出。",
+          "偏度看的是長尾巴在哪一邊，不是高峰在哪一邊。正偏：尾巴在右，也就是大值那側。負偏：尾巴在左。箱線圖的盒子和鬚可以一眼看出哪一邊比較長。",
         ],
         shown: [
           { name: "Bowley", expr: "(Q_3 + Q_1 − 2 Q_2) / (Q_3 − Q_1)", en: "The numerator is (Q3 − Q2) − (Q2 − Q1). A longer upper half is positive.", zh: "分子就是上半段減下半段。上半段較長就是正偏。" },
@@ -593,6 +617,9 @@ export const lateLectures: Lecture[] = [
       {
         id: "moreviz",
         title: "高維同複雜關係",
+        paragraphs: [
+          "兩個變數可以畫一張散點圖。欄位再多，一張平面圖就畫不完，所以改成每一對變數一小張，或者每個變數一條豎軸。這些圖要識得認。考試通常不會叫你背繪圖步驟。",
+        ],
         bullets: [
           "散點圖矩陣：每對變數一張小散點。",
           "平行座標：每個維度一條豎軸，一個點連成一條折線。",
@@ -616,7 +643,7 @@ export const lateLectures: Lecture[] = [
         title: "點解降維",
         exam: true,
         paragraphs: [
-          "把高維數據變到低維，同時留下有用的結構。用途：畫得出來、省計算同儲存、避開高維稀疏、減噪、做下一步分析之前的中間步。",
+          "欄位上千時你畫不出來，兩個點的距離也容易被雜訊欄拉歪。降維是把高維數據變到低維，同時留下有用的結構。用途：畫得出來、省計算同儲存、避開高維稀疏、減噪、做下一步分析之前的中間步。",
         ],
         tables: [
           {
@@ -636,7 +663,7 @@ export const lateLectures: Lecture[] = [
         title: "PCA 五步（課堂數字）",
         exam: true,
         paragraphs: [
-          "PCA 是無監督的線性降維：用線性投影，用盡量少的維度解釋變異。",
+          "PCA 找數據拉得最長的方向，把每個點投影到那條線上，兩個數字就變成一個。它是無監督的：不用標籤。它是線性的：只做加權相加，不做彎曲。目標是用盡量少的維度解釋變異，也就是點散開的程度。下面五步要按次序做：先減平均，再算共變異，再由大到細排特徵值，留下最大的那條方向，最後才投影。",
           "例子五點的 (X1, X2)：(55,160)、(59,165)、(68,170)、(70,175)、(71,178)。",
           "數據更大時，課上亦提到用 SVD 做 PCA。PLS 是另一種線性方法，會用到標籤，不要同無監督的 PCA 混成同一個算法。",
         ],
@@ -674,7 +701,7 @@ export const lateLectures: Lecture[] = [
         title: "雲在解決什麼",
         exam: true,
         paragraphs: [
-          "雲是遠端的資源。雲端計算指在線配置、操作同存取應用，同時提供在線的儲存、基礎設施同軟件。",
+          "雲是別人機房裡的機器。忙的時候多租幾部，忙完就退回。雲端計算指在線配置、操作同存取應用，同時提供在線的儲存、基礎設施同軟件。",
           "舊做法：機器按日常流量買，大促就崩潰；或者按峰值買，平日大部分時間閒置。雲的做法：峰值臨時加機器，峰值結束就收掉。這就是彈性。下面的例子大約用了峰值方案 10% 的 server-hours，不是 1%。",
         ],
         tables: [
@@ -692,6 +719,9 @@ export const lateLectures: Lecture[] = [
         id: "hard",
         title: "挑戰",
         exam: true,
+        paragraphs: [
+          "搬上雲沒有把問題取消，只是你開始依賴供應商。安全同私隱仍然要處理。各家平台語言不同，就難以搬走，這叫 vendor lock-in。要呼叫另一家的服務通常很麻煩。大量數據的頻寬很貴。供應商停機，你的服務也停。",
+        ],
         bullets: [
           "安全同私隱是最大挑戰。對策包括加密、安全硬件同安全軟件，不是「上雲就自動安全」。",
           "可移植性：理想是可以換供應商，但各家平台語言不同，vendor lock-in 仍然存在。",
@@ -718,7 +748,7 @@ export const lateLectures: Lecture[] = [
         title: "虛擬化、hypervisor、按量計費",
         exam: true,
         paragraphs: [
-          "虛擬化把一份實體資源分給多個租戶，邏輯上隔離，各自好像擁有自己的實例。實體機是 host，虛擬機是 guest。Hypervisor 是管理虛擬機的低層程式。",
+          "一部實體機可以同時跑幾個互相看不見的系統，這就是虛擬化。虛擬化把一份實體資源分給多個租戶，邏輯上隔離，各自好像擁有自己的實例。實體機是 host，虛擬機是 guest。Hypervisor 是管理虛擬機的低層程式。",
           "Type 1 直接裝在裸機，沒有宿主作業系統。投影片例子：Oracle VM、Sun xVM Server、VirtualLogic VLX。Type 2 跑在作業系統之上，模擬機器平常接觸的裝置。投影片把 VMware Workstation、Virtual PC、Virtual Server，以及 Containers、Hyper-V 放在這一頁；考試跟投影片的分類，不要改用外面的習慣分類。",
           "Utility computing 是 pay-per-use：按時間、用量或頻寬計價，用多少算多少。",
         ],
@@ -739,6 +769,9 @@ export const lateLectures: Lecture[] = [
         id: "deploy",
         title: "四種部署",
         exam: true,
+        paragraphs: [
+          "四種部署的分別是「誰可以用這些機器」，不是產品名稱。公眾可以用的是 public。只給一個機構的是 private。平常的工作放 public、關鍵數據留在 private，就是 hybrid。幾間相似的機構共用同一套機器，是 community。",
+        ],
         table: {
           headers: ["Model", "Who can use it", "Trade-off on the slide"],
           rows: [
@@ -765,6 +798,9 @@ export const lateLectures: Lecture[] = [
         id: "service",
         title: "服務模型",
         exam: true,
+        paragraphs: [
+          "服務模型的分別是「哪一層仍然由你管」。IaaS 你仍要管作業系統同應用，供應商管機器。PaaS 你主要管自己的應用，運行環境由供應商管。SaaS 你只是使用軟件。IDaaS、NaaS 同 AIaaS 是旁邊的專門服務，不要把它們背成 IaaS 上面再多三級。",
+        ],
         bullets: [
           "IaaS：機、虛擬機、虛擬儲存、VLAN、負載均衡、IP。靠伺服器虛擬化交出來，用戶好像擁有這些資源，自己管系統同應用。",
           "PaaS：提供運行環境同開發部署工具，甚至 point-and-click 讓非開發者做網頁應用。用戶主要管自己的應用。",
@@ -789,7 +825,7 @@ export const lateLectures: Lecture[] = [
         id: "sec",
         title: "安全",
         paragraphs: [
-          "重點是隔離存取：加密、控制誰能碰到哪一份數據、不要假設同一部實體機上的其他租戶可以信任。公有雲的低安全、混合雲的合規，都要連回這一節。",
+          "兩個租戶可以在同一部實體機上，但任何一方都不可以讀到另一方的數據。重點是隔離存取：加密、控制誰能碰到哪一份數據、不要假設同一部實體機上的其他租戶可以信任。公有雲的低安全、混合雲的合規，都要連回這一節。",
         ],
         tables: [
           {

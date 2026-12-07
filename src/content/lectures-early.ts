@@ -39,7 +39,7 @@ export const earlyLectures: Lecture[] = [
         title: "4V，不是 5V",
         exam: true,
         paragraphs: [
-          "這門課的特徵是四個 V。考試如果見到 Value 或 Variability，那是其他教材，不是這份大綱。",
+          "這科說的 big data，是一部普通電腦儲存不了、或者掃不完的數據。用來形容這種搞不定的，只有四個 V。考試如果見到 Value 或 Variability，那是其他教材，不是這份大綱。",
         ],
         cards: [
           { name: "Volume", zhName: "量", en: "One machine cannot store it or scan it.", zh: "單一機器放唔落、掃唔完。" },
@@ -70,7 +70,7 @@ export const earlyLectures: Lecture[] = [
           { name: "Better algorithms", zhName: "更好的算法", en: "Efficiency means faster and cheaper. Effectiveness means a more useful result.", zh: "Efficiency 是更快、更省。Effectiveness 是結果更有用。" },
         ],
         paragraphs: [
-          "技術清單包括大規模並行、海量儲存、高速網絡、高效能計算、task/thread 管理、數據挖掘、檢索、機器學習、視覺化。挖掘、機器學習、視覺化由 Lec 2、3、6、10 開始；並行同儲存由 Lec 4 起。",
+          "數據搞不定時，只有三條路：換一部更勁的機器、加多幾部普通機器、或者換一個更快更有用的算法。技術清單包括大規模並行、海量儲存、高速網絡、高效能計算、task/thread 管理、數據挖掘、檢索、機器學習、視覺化。挖掘、機器學習、視覺化由 Lec 2、3、6、10 開始；並行同儲存由 Lec 4 起。",
         ],
         tables: [
           {
@@ -89,7 +89,7 @@ export const earlyLectures: Lecture[] = [
         title: "屬性類型",
         exam: true,
         paragraphs: [
-          "定性同定量要分開。定性裡，nominal 冇有意義的次序（髮色、城市）；binary 只有兩個狀態（0/1、有/無、真/假）。定量裡，numerical 可以做算術（年齡、溫度）；ordinal 有次序但距離唔可以當數字相減（等級 A/B/C）。時間戳在投影片放在 ordinal。考試跟投影片。課程以外，時間差可以加減，通常當 interval。",
+          "每一欄先要分類，因為類型決定你可不可以排序、做加減，或者只可以當標籤。定性同定量要分開。定性裡，nominal 冇有意義的次序（髮色、城市）；binary 只有兩個狀態（0/1、有/無、真/假）。定量裡，numerical 可以做算術（年齡、溫度）；ordinal 有次序但距離唔可以當數字相減（等級 A/B/C）。時間戳在投影片放在 ordinal。考試跟投影片。課程以外，時間差可以加減，通常當 interval。",
         ],
         table: {
           headers: ["Type", "Order", "Arithmetic", "Example"],
@@ -129,7 +129,7 @@ export const earlyLectures: Lecture[] = [
           { name: "Unstructured", zhName: "非結構", en: "Pixels have no queryable meaning until feature extraction turns them into vectors.", zh: "像素冇可以直接查詢的語意，要先抽特徵變成向量。" },
         ],
         paragraphs: [
-          "課程列出的模型：relational、text、graph、images/videos、audio、spatial、XML、JSON。",
+          "模型是數據的擺法，擺法決定你可不可以直接用欄位去查。課程列出的模型：relational、text、graph、images/videos、audio、spatial、XML、JSON。",
         ],
         tables: [
           {
@@ -147,6 +147,9 @@ export const earlyLectures: Lecture[] = [
         id: "five",
         title: "五步分析流程",
         exam: true,
+        paragraphs: [
+          "任何分析都是這五步。後面每一課只是把其中一步換成具體方法。特徵是把原始輸入變成後面方法用得着的數字，例如詞的次數。縮放是免得單位很大的那一欄主宰距離。",
+        ],
         pipeline: [
           {
             name: "Acquire",
@@ -197,6 +200,9 @@ export const earlyLectures: Lecture[] = [
         id: "learn",
         title: "監督 vs 非監督",
         exam: true,
+        paragraphs: [
+          "監督是訓練時你已經知道正確答案 y。分類的 y 是標籤，回歸的 y 是數字。非監督沒有 y，你只是在找隱藏的組，或者經常一起出現的東西。",
+        ],
         cards: [
           { name: "Supervised", zhName: "監督", en: "There is a target y. Classification returns a label. Regression returns a number.", zh: "有目標 y。分類回傳離散標籤，回歸回傳實數。" },
           { name: "Unsupervised", zhName: "非監督", en: "No labels. Clustering and association rules sit here.", zh: "冇標籤。聚類、關聯規則屬這一邊。" },
@@ -241,7 +247,7 @@ export const earlyLectures: Lecture[] = [
         id: "text",
         title: "文字點樣變成數字",
         paragraphs: [
-          "文字冇固定欄位。典型前處理：tokenization（切開 token）、去掉 stopwords、stemming（Porter stemmer 把詞幹收短）。一整批文件叫 corpus，所有保留下來的相異詞叫 vocabulary。",
+          "電腦不識讀句子，所以先把句子變成一列數字。文字冇固定欄位。典型前處理：tokenization（切開 token）、去掉 stopwords、stemming（Porter stemmer 把詞幹收短）。一整批文件叫 corpus，所有保留下來的相異詞叫 vocabulary。",
           "Bag-of-words 忽略次序，只記每個詞出現次數。它是 vector space model 的一個例子：每份文件是詞彙空間裡的一點。幾何上，相似文件方向接近。",
         ],
         tables: [
@@ -263,7 +269,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         figure: "cosine",
         paragraphs: [
-          "內積是對應座標相乘再相加。長度會把內積抬高，所以長文件會看起來更相似。",
+          "兩份文件變成兩條箭嘴之後，相似是指它們差不多指向同一個方向，而不是哪條比較長。內積是對應座標相乘再相加。長度會把內積抬高，所以長文件會看起來更相似。",
           "Cosine 除以長度，量的是夾角。非負詞向量上，結果在 0 到 1。",
         ],
         tables: [
@@ -296,7 +302,7 @@ export const earlyLectures: Lecture[] = [
         title: "TF-IDF：課堂三份文件",
         exam: true,
         paragraphs: [
-          "tf(i,j) 是詞 i 在文件 j 的次數。df(i) 是包含詞 i 的文件數。$idf(i) = log_2(N / df(i))$，N = 3。權重 $w = tf × idf$。詞要喺呢份文件密、喺其他文件稀，權重先高。",
+          "tf 是這個詞在這份文件出現幾次。idf 懲罰幾乎每份文件都有的詞，因為那些詞幫你分辨不了文件。tf(i,j) 是詞 i 在文件 j 的次數。df(i) 是包含詞 i 的文件數。$idf(i) = log_2(N / df(i))$，N = 3。權重 $w = tf × idf$。詞要喺呢份文件密、喺其他文件稀，權重先高。",
           "三個 cosine 是 query 維持原始次數 (1, 1, 1, 0, 1)，文件先乘 TF-IDF。hotel 的 idf 是 0，所以 Doc 1 的權重是 0.585 × (1, 1, 0, 0, 1)。query 本身不是 0.585。0.585 在 cosine 裡會消掉，剩下 $√3 / 2 ≈ 0.866$。Doc 2 只剩 quiet 同 nice，cosine 是 $1/√2 ≈ 0.707$。Doc 3 只在 cheap 同 query 重疊，約 0.173。若把 query 也寫成全是 0.585，cosine 會變成 1，那就錯。",
         ],
         tables: [
@@ -346,7 +352,7 @@ export const earlyLectures: Lecture[] = [
         title: "數值距離同 centroid",
         exam: true,
         paragraphs: [
-          "距離同相似度方向相反。每個維度可以再乘權重 wi。",
+          "相似度愈高愈似。距離相反：數字愈大，兩點愈遠。每個維度可以再乘權重 wi。",
         ],
         shown: [
           { name: "Minkowski", expr: "(Σ_{i=1}^{p} |x_i − y_i|^N)^{1/N}", en: "N = 1 is Manhattan. N = 2 is Euclidean.", zh: "N = 1 是 Manhattan。N = 2 是 Euclidean。" },
@@ -372,7 +378,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         figure: "kmeans",
         paragraphs: [
-          "分割法：n 個點分成 k 堆，每點剛好屬於一堆，每堆用 centroid 代表（MacQueen 1967 這一支）。",
+          "你先講想分幾堆。算法重複兩步：每點交給最近的中心，再把中心搬到那堆點的平均，直到中心幾乎不動。分割法：n 個點分成 k 堆，每點剛好屬於一堆，每堆用 centroid 代表（MacQueen 1967 這一支）。",
         ],
         pipeline: [
           { name: "Choose", zhName: "選定", en: "Pick k and initialise k centres.", zh: "選 k，並初始化 k 個中心。" },
@@ -409,7 +415,7 @@ export const earlyLectures: Lecture[] = [
         title: "DBSCAN",
         exam: true,
         paragraphs: [
-          "密度法：鄰域夠密就繼續長大，簇形可以不規則。不夠密的點是 noise。參數是 Eps 同 MinPts。",
+          "今次你不用預先講分幾堆。哪裡的點夠密，就長成一堆；太疏的點是噪音。密度法：鄰域夠密就繼續長大，簇形可以不規則。不夠密的點是 noise。參數是 Eps 同 MinPts。",
         ],
         cards: [
           { name: "Core", zhName: "核心", en: "At least MinPts points lie inside the Eps-neighbourhood.", zh: "Eps 鄰域內的點數達到 MinPts。" },
@@ -439,7 +445,7 @@ export const earlyLectures: Lecture[] = [
         title: "凝聚式層次聚類",
         exam: true,
         paragraphs: [
-          "由下而上：每個點自己一簇，重複合併最近的兩簇，直到剩一簇。過程就是 dendrogram。簇與簇的距離有四種常見定義。",
+          "一開始每個點自己一堆。每一步把最近的兩堆合併，直到剩下一堆。不同的「近」會合併出不同的樹。由下而上：每個點自己一簇，重複合併最近的兩簇，直到剩一簇。過程就是 dendrogram。簇與簇的距離有四種常見定義。",
         ],
         table: {
           headers: ["Linkage", "Distance between two clusters"],
@@ -492,7 +498,7 @@ export const earlyLectures: Lecture[] = [
         title: "關聯規則",
         exam: true,
         paragraphs: [
-          "規則寫成 X ⇒ Y。X 是 antecedent，Y 是 consequent。兩者都要非空，而且不相交。一條規則的 support 就是 itemset X ∪ Y 的 support，所以同一 itemset 拆出來的規則 support 一樣，confidence 可以不同。",
+          "規則是「有了 X 的人，很多也有 Y」。Support 是這組東西有幾常見。Confidence 是已經有 X 的人裡面，有幾多也有 Y。規則寫成 X ⇒ Y。X 是 antecedent，Y 是 consequent。兩者都要非空，而且不相交。一條規則的 support 就是 itemset X ∪ Y 的 support，所以同一 itemset 拆出來的規則 support 一樣，confidence 可以不同。",
           "考試要你做的是：給定交易表、min_sup、min_conf，找出所有達標的規則。暴力列舉所有 itemset 是指數級，所以先用 Apriori 只留下頻繁集，再由頻繁集產生規則。",
         ],
         shown: [
@@ -528,7 +534,7 @@ export const earlyLectures: Lecture[] = [
         title: "兩步挖掘同 Apriori",
         exam: true,
         paragraphs: [
-          "下面用 4 筆交易把整條 Mining Association Rules 走一次。min support count = 2（即 support ≥ 2/4），min confidence = 0.6。這是把課堂步驟算完的例子，不是投影片那張表。",
+          "全部商品組合多到數不完。Apriori 的想法是：一個組合本身不夠常見，任何包含它的更大組合都不用再數。下面用 4 筆交易把整條 Mining Association Rules 走一次。min support count = 2（即 support ≥ 2/4），min confidence = 0.6。這是把課堂步驟算完的例子，不是投影片那張表。",
         ],
         pipeline: [
           { name: "L1", zhName: "單項", en: "Count every item. Keep those whose count is at least min_sup. That set is L1.", zh: "數每個單項。次數達 min_sup 的留下，就是 L1。" },
@@ -594,7 +600,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         figure: "tree",
         paragraphs: [
-          "課堂用 10 筆 Fraud 數據：Refund（Yes/No）、Marital Status（Single/Married/Divorced）、Taxable Income（連續）、類別 Fraud（3 Yes、7 No）。樹由上而下選屬性，葉節點給類別。抽出來的 if-then 規則要跟樹的路徑。",
+          "決策樹是一連串是非題。答完一條就去下一條，直到得出類別。課堂用 10 筆 Fraud 數據：Refund（Yes/No）、Marital Status（Single/Married/Divorced）、Taxable Income（連續）、類別 Fraud（3 Yes、7 No）。樹由上而下選屬性，葉節點給類別。抽出來的 if-then 規則要跟樹的路徑。",
           "Nominal 可以一個值一枝，或分組。Ordinal 可以分段，但唔好打亂原有次序。連續屬性要揀一個門檻，變成 ≤ 同 > 兩邊。",
         ],
         tables: [
@@ -614,7 +620,7 @@ export const earlyLectures: Lecture[] = [
         title: "Entropy 同 information gain",
         exam: true,
         paragraphs: [
-          "Entropy 量不純度：$H = − Σ_{i=1}^{k} p_i log_2(p_i)$。全部同一類則 H = 0。10 筆裡 3 Yes、7 No：$−(0.3 log_2 0.3 + 0.7 log_2 0.7) ≈ −(0.3·(−1.737) + 0.7·(−0.515)) ≈ 0.881$。",
+          "Entropy 量這一堆有幾混。全部同一類就是 0，一半一半就最高。Information gain 是分完之後，混雜下降了幾多。下降最多的問題就放在樹的最上面。Entropy 量不純度：$H = − Σ_{i=1}^{k} p_i log_2(p_i)$。全部同一類則 H = 0。10 筆裡 3 Yes、7 No：$−(0.3 log_2 0.3 + 0.7 log_2 0.7) ≈ −(0.3·(−1.737) + 0.7·(−0.515)) ≈ 0.881$。",
           "$IG(A) = H(parent) − Σ_{c} (|c| / |parent|) H(c)$。愈大表示分完愈純。根節點揀 Marital Status。",
         ],
         tables: [
@@ -643,7 +649,7 @@ export const earlyLectures: Lecture[] = [
         title: "kNN 同三種方法的取捨",
         exam: true,
         paragraphs: [
-          "kNN 是懶惰學習：不先建模型，預測時用距離（Minkowski 家族，包括 Euclidean、Manhattan）搵 k 個最近鄰，用多數類別做決定。",
+          "kNN 不先背一個公式。新的一點來了，就看離它最近的 k 個舊點多數是哪一類。kNN 是懶惰學習：不先建模型，預測時用距離（Minkowski 家族，包括 Euclidean、Manhattan）搵 k 個最近鄰，用多數類別做決定。",
         ],
         bullets: [
           "決策樹：容易解釋，而且可以並行計算。",
@@ -693,7 +699,7 @@ export const earlyLectures: Lecture[] = [
         title: "Hadoop 在解決兩件事",
         exam: true,
         paragraphs: [
-          "Hadoop 是 Apache 的開源分散式基礎設施，目標是處理同儲存超大數據。兩條主線：點樣分散處理，點樣分散儲存。",
+          "Hadoop 是一組程式，讓很多部普通電腦一起做一件大工作。它要答兩條問題：工作點分，檔案點放。Hadoop 是 Apache 的開源分散式基礎設施，目標是處理同儲存超大數據。兩條主線：點樣分散處理，點樣分散儲存。",
         ],
         bullets: [
           "MapReduce：並行處理。",
@@ -718,7 +724,7 @@ export const earlyLectures: Lecture[] = [
         id: "why",
         title: "點解唔好自己寫並行",
         paragraphs: [
-          "Word count 一離開單機就碰到鎖、記憶體、失敗、工人之間點樣分工。MapReduce 把程式收成兩段純函數，中間的排序、分組、重試由框架做。Google 當年用它做大量索引類工作；這門課用它做大數據程式的基本抽象。",
+          "自己寫並行，很容易兩個人同時改同一個數，結果少計一次。MapReduce 不准你自己管鎖。你只寫兩段函數，框架負責把相同的 key 送去同一處。Word count 一離開單機就碰到鎖、記憶體、失敗、工人之間點樣分工。MapReduce 把程式收成兩段純函數，中間的排序、分組、重試由框架做。Google 當年用它做大量索引類工作；這門課用它做大數據程式的基本抽象。",
           "適合的問題是可以分而治之、用鍵把相同物件送到同一部 reducer 的工作。",
         ],
         tables: [
@@ -736,6 +742,9 @@ export const earlyLectures: Lecture[] = [
         id: "model",
         title: "Map、Shuffle、Reduce",
         exam: true,
+        paragraphs: [
+          "把工作想成三步。Map 每人讀自己的一份，寫下 (關鍵字, 數值)。Shuffle 把相同關鍵字搬到一起。Reduce 只看見一個關鍵字和它的一列數值，然後把它們總結。",
+        ],
         pipeline: [
           { name: "Map", zhName: "映射", en: "Read one split and emit zero or more (key, value) pairs. Mappers ignore each other.", zh: "讀一份輸入，吐出零個或多個 (key, value)。Mapper 之間互不理會。" },
           { name: "Shuffle", zhName: "洗牌", en: "Group by key. Values that share a key become one list for one reducer.", zh: "按 key 分組。相同 key 的 value 變成一個列表，送到同一個 reducer。" },
@@ -762,7 +771,7 @@ export const earlyLectures: Lecture[] = [
         title: "課堂 SQL：男性按年份的平均 GPA",
         exam: true,
         paragraphs: [
-          "表 Student(id, name, year, gpa, gender)，10TB。查詢是 SELECT year, AVG(gpa) FROM Student WHERE gender = 'Male' GROUP BY year。過濾放在 map，聚合放在 reduce。",
+          "這條 SQL 是用來練習 MapReduce 怎麼對應 WHERE 同 GROUP BY，不是叫你在考試寫 SQL。表 Student(id, name, year, gpa, gender)，10TB。查詢是 SELECT year, AVG(gpa) FROM Student WHERE gender = 'Male' GROUP BY year。過濾放在 map，聚合放在 reduce。",
         ],
         code: {
           title: "MapReduce sketch",
@@ -785,7 +794,7 @@ export const earlyLectures: Lecture[] = [
         id: "limit",
         title: "限制",
         paragraphs: [
-          "每輪 map 同 reduce 之間通常要落地，迭代算法（例如很多圖算法、重複的梯度下降）會很貴。它亦不是低延遲查詢引擎。表達能力被 key-value 聚合限制住，所以先有後面的 Spark。",
+          "MapReduce 適合「掃一次、總結一次」。如果同一個數據要反覆掃很多輪，每輪都要寫碟，就會很慢，也不適合要立刻回答的查詢。每輪 map 同 reduce 之間通常要落地，迭代算法（例如很多圖算法、重複的梯度下降）會很貴。它亦不是低延遲查詢引擎。表達能力被 key-value 聚合限制住，所以先有後面的 Spark。",
         ],
         tables: [
           {
@@ -823,7 +832,7 @@ export const earlyLectures: Lecture[] = [
         id: "whyhdfs",
         title: "儲存點解要分散",
         paragraphs: [
-          "機器會壞，這是常態，不是例外。HDFS 用普通機器，把大檔切塊、複製，讓單一磁碟或單一節點壞掉時檔案仍在。",
+          "一部電腦的硬碟會壞。檔案若只有一份，壞了就沒有了。HDFS 把大檔切成固定大小的塊，每塊複製幾份，放在不同的機器。機器會壞，這是常態，不是例外。HDFS 用普通機器，把大檔切塊、複製，讓單一磁碟或單一節點壞掉時檔案仍在。",
         ],
         tables: [
           {
@@ -842,7 +851,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         figure: "hdfs",
         paragraphs: [
-          "投影片寫的預設塊大小是 64MB（可設定）。每個塊有多個 replica，預設 replication factor = 3。",
+          "塊是檔案被切開之後的一片。這科的預設是 64MB，不是你在別處見到的 128MB。每一塊預設有 3 個副本，而且故意不要放在同一個機架，免得整個機架停電就三份一起沒有。投影片寫的預設塊大小是 64MB（可設定）。每個塊有多個 replica，預設 replication factor = 3。",
           "三副本的 rack-aware 放法：一個在本地 rack 的某節點，一個在另一個 rack，第三個在那個遠端 rack 的另一個節點。第 4 個及以後隨機。客戶端讀最近的副本，減少跨 rack 流量。",
         ],
         tables: [
@@ -861,6 +870,9 @@ export const earlyLectures: Lecture[] = [
         id: "roles",
         title: "NameNode、DataNode、Secondary NameNode",
         exam: true,
+        paragraphs: [
+          "NameNode 像目錄，只知道「這個檔由哪些塊組成、塊在哪幾部機」。它不存放檔案內容。DataNode 才存放那些塊。Secondary NameNode 只是定期幫目錄做備份整理，不是壞了就立刻接手的替補。",
+        ],
         bullets: [
           "NameNode 是 master，只存 metadata：檔案由哪些塊組成、塊在哪些 DataNode。它不存檔案內容。",
           "DataNode 是 slave，存塊本身，用 heartbeat 報活。心跳停了就當節點壞掉，複製引擎再補副本。",
@@ -896,7 +908,7 @@ export const earlyLectures: Lecture[] = [
         title: "Spark：RDD、窄轉換、寬轉換、action",
         exam: true,
         paragraphs: [
-          "Spark 把資料留在記憶體，迭代工作不用每步寫回磁碟。記憶體不夠時，一個分割仍然可以 spill 到碟，唔好讀成永不落碟。RDD 不可變、分散、有分割。失敗時用 lineage 重算，而不是每步複製結果。",
+          "Spark 是為了「同一份數據要算很多輪」。它盡量把數據留在記憶體，不用每輪都寫回磁碟。記憶體不夠仍然可以寫一部分到碟。RDD 是一份不可改、已經切開、分散在多部機的數據。丟了一片就按配方重算，而不是事先複製每一步的結果。Spark 把資料留在記憶體，迭代工作不用每步寫回磁碟。記憶體不夠時，一個分割仍然可以 spill 到碟，唔好讀成永不落碟。RDD 不可變、分散、有分割。失敗時用 lineage 重算，而不是每步複製結果。",
           "Action 先觸發 DAG：count、collect、take/show、saveAsTextFile。DataFrame 是帶欄位的更高層 API。",
         ],
         cards: [
@@ -943,7 +955,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         figures: ["sigmoid", "xnor"],
         paragraphs: [
-          "一個神經元吃向量 x（常常再加一維常數 1 做偏置），參數是 θ 或 w。線性輸出 h = w · x，只能做線性可分的決定。",
+          "一個神經元是一個很小的計算單位：把輸入乘上權重，加起來，再決定輸出。線性版本的輸出是一條直線，所以只分得開一條直線分得開的類別。一個神經元吃向量 x（常常再加一維常數 1 做偏置），參數是 θ 或 w。線性輸出 h = w · x，只能做線性可分的決定。",
           "Logistic neuron 在外面套 sigmoid：$h = 1 / (1 + e^{(−z)})$，$z = w · x$。底是 $e ≈ 2.718$。輸出落在 (0, 1)，可以當成二元分類的概率。AND、OR 可以用一條直線分開；XNOR 不行，所以要多層先可以組合出非線性。",
         ],
         tables: [
@@ -965,7 +977,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         figures: ["softmax"],
         paragraphs: [
-          "多層網絡：前一層的啟動值是下一層的輸入。多類分類時，最後一層 k 個分數 a，用 softmax 變成概率。",
+          "一層不夠時就疊多層。前一層的輸出變成下一層的輸入，這樣就可以組合出彎曲的決定。多過兩個類別時，最後一層先給每個類別一個分數，再用 softmax 把分數變成加起來等於 1 的概率。多層網絡：前一層的啟動值是下一層的輸入。多類分類時，最後一層 k 個分數 a，用 softmax 變成概率。",
           "$s_i = exp(a_i) / Σ_{j=1}^{k} exp(a_j)$。分母保證 k 個數加總是 1。如果某個 $a_i$ 遠大於其他，對應概率趨向 1。",
         ],
         tables: [
@@ -985,6 +997,9 @@ export const earlyLectures: Lecture[] = [
         title: "兩種 cost",
         exam: true,
         figures: ["costs"],
+        paragraphs: [
+          "Cost 是「預測離正確答案有幾遠」。訓練就是改權重，令這個數變小。MSE 直接量數字差了幾多。Cross-entropy 用在分類：正確那一類的概率愈低，損失愈大。這裡的 log 是自然對數 ln，不是 entropy 的 log₂。",
+        ],
         bullets: [
           "MSE：$L = (1/2) Σ_{i=1}^{m} (h_i − y_i)^2$。預測愈貼近標籤，損失愈小。分類也可以用。",
           "Cross-entropy：$L = − Σ_{i=1}^{k} y_i ln(h_i)$。one-hot 標籤只有一維是 1，所以就是 −ln(正確類的概率)。正確類概率愈低，損失愈大。底是自然對數，不是 entropy 那個 log₂。−ln(0.8) ≈ 0.223；−log₂(0.8) ≈ 0.322。",
@@ -1024,7 +1039,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         figures: ["chain"],
         paragraphs: [
-          "最簡單的一層：$z = w_0 + w_1 x$，$a = f(z)$，J 是 a 同 y 的 cost。更新 $w := w − α ∂J/∂w$。α 是學習率。",
+          "你知道 cost 要變小，但權重有很多個。梯度告訴你每個權重應該加一點還是減一點。學習率 α 是每次改多大幅度。反向傳播只是用鏈鎖規則，由輸出一層一層乘回去。最簡單的一層：$z = w_0 + w_1 x$，$a = f(z)$，J 是 a 同 y 的 cost。更新 $w := w − α ∂J/∂w$。α 是學習率。",
           "J 是複合函數，梯度要用鏈鎖規則：先對損失對 a 的導數，再乘啟動函數對 z 的導數，再乘 z 對該權重的導數。多層時由輸出層逐層乘回去，這就是 backprop。多個訓練例子就把梯度累積或平均。",
         ],
         tables: [
@@ -1046,7 +1061,7 @@ export const earlyLectures: Lecture[] = [
         title: "影像：卷積同池化",
         figures: ["pool"],
         paragraphs: [
-          "全連接用在影像上參數太多。卷積層只把每個輸出接上局部區域：一個小濾波器（課堂例子 3×3）在輸入上滑動，每步做對應位置相乘再相加。Stride 是每次滑幾多個像素。",
+          "影像如果每個像素都連到每一個輸出，權重會多到不切實際。卷積只用一個小窗口在畫面上滑，每一步做乘法再相加。池化再把一小格收成一個數，畫面變小，計算也變少。全連接用在影像上參數太多。卷積層只把每個輸出接上局部區域：一個小濾波器（課堂例子 3×3）在輸入上滑動，每步做對應位置相乘再相加。Stride 是每次滑幾多個像素。",
           "池化在每張 activation map 上獨立做，把表示變小。常用 max pooling 同 average pooling，亦可以加快訓練。",
         ],
         tables: [
@@ -1062,7 +1077,7 @@ export const earlyLectures: Lecture[] = [
         title: "GAN 同擬合",
         figures: ["ganfight"],
         paragraphs: [
-          "GAN 是一個 min-max 博弈：generator 製造樣本，discriminator 分辨真假。平衡用 Nash equilibrium 理解。GPT 同 diffusion 在附近幾頁，是其他生成模型，不是 GAN，亦不是計算題。",
+          "GAN 是兩個人對著幹。一個人製造假樣本，另一個人分辨真假。製造的人想騙過分辨的人，分辨的人想識破。GAN 是一個 min-max 博弈：generator 製造樣本，discriminator 分辨真假。平衡用 Nash equilibrium 理解。GPT 同 diffusion 在附近幾頁，是其他生成模型，不是 GAN，亦不是計算題。",
         ],
         cards: [
           { name: "Underfit", zhName: "欠擬合", en: "The slide lists more data, or a higher-capacity model. Outside this course, more data is more often the remedy for high variance. In the exam, follow the slide.", zh: "投影片寫更多數據，或者更有容量的模型。課程以外，更多數據較常用來處理高 variance。考試跟投影片。" },

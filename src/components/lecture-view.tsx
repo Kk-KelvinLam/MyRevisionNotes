@@ -316,12 +316,12 @@ export function LectureView({ lecture }: { lecture: Lecture }) {
                 {parallel ? (
                   <p lang="zh-Hant" className="mt-1 text-[0.95rem] leading-[1.7] text-muted">{section.title}</p>
                 ) : null}
+                <GlossBlocks en={side?.paragraphs} zh={section.paragraphs} />
+                {section.cards ? <Cards items={section.cards} parallel={parallel} /> : null}
+                {section.pipeline ? <Pipeline steps={section.pipeline} parallel={parallel} /> : null}
                 {(section.figures ?? (section.figure ? [section.figure] : [])).map((id) => (
                   <SectionFigure key={id} id={id} />
                 ))}
-                {section.cards ? <Cards items={section.cards} parallel={parallel} /> : null}
-                {section.pipeline ? <Pipeline steps={section.pipeline} parallel={parallel} /> : null}
-                <GlossBlocks en={side?.paragraphs} zh={section.paragraphs} />
                 {section.shown ? <Shown items={section.shown} /> : null}
                 <GlossList en={side?.bullets} zh={section.bullets} />
                 {[...(section.tables ?? []), ...(section.table ? [section.table] : [])].map((item) => (
