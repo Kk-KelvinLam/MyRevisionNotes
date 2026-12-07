@@ -941,7 +941,7 @@ export const earlyLectures: Lecture[] = [
         id: "neuron",
         title: "線性神經元同 logistic neuron",
         exam: true,
-        figure: "sigmoid",
+        figures: ["sigmoid", "xnor"],
         paragraphs: [
           "一個神經元吃向量 x（常常再加一維常數 1 做偏置），參數是 θ 或 w。線性輸出 h = w · x，只能做線性可分的決定。",
           "Logistic neuron 在外面套 sigmoid：$h = 1 / (1 + e^{(−z)})$，$z = w · x$。底是 $e ≈ 2.718$。輸出落在 (0, 1)，可以當成二元分類的概率。AND、OR 可以用一條直線分開；XNOR 不行，所以要多層先可以組合出非線性。",
@@ -963,6 +963,7 @@ export const earlyLectures: Lecture[] = [
         id: "multi",
         title: "多層同 softmax",
         exam: true,
+        figures: ["softmax"],
         paragraphs: [
           "多層網絡：前一層的啟動值是下一層的輸入。多類分類時，最後一層 k 個分數 a，用 softmax 變成概率。",
           "$s_i = exp(a_i) / Σ_{j=1}^{k} exp(a_j)$。分母保證 k 個數加總是 1。如果某個 $a_i$ 遠大於其他，對應概率趨向 1。",
@@ -983,6 +984,7 @@ export const earlyLectures: Lecture[] = [
         id: "loss",
         title: "兩種 cost",
         exam: true,
+        figures: ["costs"],
         bullets: [
           "MSE：$L = (1/2) Σ_{i=1}^{m} (h_i − y_i)^2$。預測愈貼近標籤，損失愈小。分類也可以用。",
           "Cross-entropy：$L = − Σ_{i=1}^{k} y_i ln(h_i)$。one-hot 標籤只有一維是 1，所以就是 −ln(正確類的概率)。正確類概率愈低，損失愈大。底是自然對數，不是 entropy 那個 log₂。−ln(0.8) ≈ 0.223；−log₂(0.8) ≈ 0.322。",
@@ -1020,6 +1022,7 @@ export const earlyLectures: Lecture[] = [
         id: "bp",
         title: "梯度下降同反向傳播",
         exam: true,
+        figures: ["chain"],
         paragraphs: [
           "最簡單的一層：$z = w_0 + w_1 x$，$a = f(z)$，J 是 a 同 y 的 cost。更新 $w := w − α ∂J/∂w$。α 是學習率。",
           "J 是複合函數，梯度要用鏈鎖規則：先對損失對 a 的導數，再乘啟動函數對 z 的導數，再乘 z 對該權重的導數。多層時由輸出層逐層乘回去，這就是 backprop。多個訓練例子就把梯度累積或平均。",
@@ -1041,6 +1044,7 @@ export const earlyLectures: Lecture[] = [
       {
         id: "cnn",
         title: "影像：卷積同池化",
+        figures: ["pool"],
         paragraphs: [
           "全連接用在影像上參數太多。卷積層只把每個輸出接上局部區域：一個小濾波器（課堂例子 3×3）在輸入上滑動，每步做對應位置相乘再相加。Stride 是每次滑幾多個像素。",
           "池化在每張 activation map 上獨立做，把表示變小。常用 max pooling 同 average pooling，亦可以加快訓練。",
@@ -1056,6 +1060,7 @@ export const earlyLectures: Lecture[] = [
       {
         id: "gan",
         title: "GAN 同擬合",
+        figures: ["ganfight"],
         paragraphs: [
           "GAN 是一個 min-max 博弈：generator 製造樣本，discriminator 分辨真假。平衡用 Nash equilibrium 理解。GPT 同 diffusion 在附近幾頁，是其他生成模型，不是 GAN，亦不是計算題。",
         ],

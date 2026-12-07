@@ -14,6 +14,7 @@ export const lateLectures: Lecture[] = [
         id: "model",
         title: "圖模型",
         exam: true,
+        figures: ["graphkinds"],
         paragraphs: [
           "G = (V, E)。V 是頂點，E 是邊。有向邊是有序對，無向邊是無序對。除非題目另說，課程假設簡單圖：無自環、無平行邊。",
           "例子：路口/路段、人/朋友、電腦/連線。無向無權可以是朋友關係；有權可以是路長或頻寬。有向圖先分清入邊同出邊。",
@@ -33,6 +34,7 @@ export const lateLectures: Lecture[] = [
       {
         id: "rep",
         title: "鄰居、路徑、表示",
+        figures: ["adjlist"],
         bullets: [
           "無向圖的 degree 是鄰居數。有向圖分 in-degree 同 out-degree。",
           "Walk 可以重複頂點；path 通常不重複。",
@@ -55,6 +57,7 @@ export const lateLectures: Lecture[] = [
         id: "trav",
         title: "BFS 同 DFS",
         exam: true,
+        figures: ["bfs"],
         bullets: [
           "BFS 用隊列（FIFO），一層一層向外。在無權圖上，第一次抵達的距離就是最短路。",
           "DFS 用堆疊或遞歸，先走到底再回溯。它不保證最短路。",
@@ -77,7 +80,7 @@ export const lateLectures: Lecture[] = [
         id: "cent",
         title: "中心性同 PageRank",
         exam: true,
-        figure: "pagerank",
+        figures: ["pagerank", "closeness"],
         paragraphs: [
           "Degree centrality 就是度（有向圖要講明 in 或 out）。Closeness：$C(v) = 1 / Σ_{u ≠ v} dist(v, u)$，dist 是最短路。課程例子：頂點 2 到 1,3,4,5,6,7 的距離是 1,1,2,2,1,2，所以 $C(2) = 1/9$。投影片給的是這六個距離，文字沒有邊的清單，不要自己畫一張圖再當係原圖。要交的是和：1+1+2+2+1+2 = 9。適用於連通無向圖，n > 1。",
           "PageRank 量全局重要性。頁可以因為很多頁指向它而高，也可以因為少數高分頁把分數集中傳給它而高。課堂例子：C 的入鏈少過 E，但 B 只指向 C，所以 C 分到 B 的大部分分數，C 可以高過 E。",
@@ -100,6 +103,7 @@ export const lateLectures: Lecture[] = [
         id: "short",
         title: "Dijkstra",
         exam: true,
+        figures: ["dijkstra"],
         paragraphs: [
           "邊權要非負。",
         ],
@@ -126,6 +130,7 @@ export const lateLectures: Lecture[] = [
       {
         id: "sim",
         title: "Jaccard 同 Personalized PageRank",
+        figures: ["jaccard"],
         paragraphs: [
           "Personalized PageRank 把重啟概率集中在一小組起點，用來做推薦同鏈路預測。重啟回到這些起點，而不是均勻跳到任意點。",
         ],
@@ -155,6 +160,7 @@ export const lateLectures: Lecture[] = [
       {
         id: "cc",
         title: "連通分量同聚類係數",
+        figures: ["components"],
         bullets: [
           "無向圖的 connected component：分量內任意兩點有路徑，分量之間沒有。",
           "有向圖的 strongly connected component：沿有向邊互相可達。",

@@ -3,9 +3,9 @@ import { useGlossMode } from "@/lib/gloss-mode";
 
 const stroke = "currentColor";
 
-function Frame({ children, label }: { children: ReactNode; label: string }) {
+function Frame({ children, label, height = 150 }: { children: ReactNode; label: string; height?: number }) {
   return (
-    <svg viewBox="0 0 320 150" role="img" aria-label={label} className="h-auto w-full max-w-lg text-ink">
+    <svg viewBox={`0 0 320 ${height}`} role="img" aria-label={label} className="h-auto w-full max-w-lg text-ink">
       {children}
     </svg>
   );
@@ -159,6 +159,274 @@ const figures: Record<string, { en: string; zh: string; node: React.ReactNode }>
         <path d="M210 24 L248 84" fill="none" stroke={stroke} strokeWidth="1.5" />
         <text x="40" y="140" fontSize="12">B → C only</text>
         <text x="180" y="140" fontSize="12">several → E</text>
+      </Frame>
+    ),
+  },
+  xnor: {
+    en: "Filled points are class 1, open points are class 0. No single straight line keeps both 1s on one side.",
+    zh: "實心是類別 1，空心是類別 0。沒有一條直線可以把它們分開。",
+    node: (
+      <Frame label="XNOR cannot be cut by one straight line" height={168}>
+        <line x1="70" y1="132" x2="250" y2="132" stroke={stroke} strokeWidth="1" />
+        <line x1="70" y1="132" x2="70" y2="28" stroke={stroke} strokeWidth="1" />
+        <circle cx="70" cy="132" r="8" fill="var(--color-accent)" />
+        <circle cx="220" cy="132" r="8" fill="none" stroke={stroke} strokeWidth="2" />
+        <circle cx="70" cy="40" r="8" fill="none" stroke={stroke} strokeWidth="2" />
+        <circle cx="220" cy="40" r="8" fill="var(--color-accent)" />
+        <text x="84" y="128" fontSize="12">1</text>
+        <text x="204" y="128" fontSize="12">0</text>
+        <text x="84" y="36" fontSize="12">0</text>
+        <text x="204" y="36" fontSize="12">1</text>
+        <text x="28" y="148" fontSize="12">(0,0)</text>
+        <text x="200" y="148" fontSize="12">(1,0)</text>
+        <line x1="48" y1="88" x2="248" y2="88" stroke="var(--color-stamp)" strokeDasharray="4 3" />
+        <text x="168" y="82" fontSize="12" fill="var(--color-stamp)">no line works</text>
+      </Frame>
+    ),
+  },
+  softmax: {
+    en: "Scores 0 and 2 become probabilities about 0.119 and 0.881. This 0.881 is not σ(2) and not the fraud entropy.",
+    zh: "分數 0 同 2 變成約 0.119 同 0.881。這個 0.881 不是 σ(2)，也不是詐騙那題的 entropy。",
+    node: (
+      <Frame label="Softmax of scores 0 and 2" height={160}>
+        <text x="48" y="22" fontSize="12">score 0</text>
+        <text x="168" y="22" fontSize="12">score 2</text>
+        <rect x="56" y="118" width="36" height="8" fill="var(--color-line)" />
+        <rect x="176" y="36" width="36" height="90" fill="var(--color-accent)" />
+        <text x="44" y="148" fontSize="12">0.119</text>
+        <text x="168" y="148" fontSize="12">0.881</text>
+        <text x="230" y="88" fontSize="12">sum 1</text>
+      </Frame>
+    ),
+  },
+  costs: {
+    en: "One-hot y is (1, 0). Prediction 0.8 on the right class gives −ln(0.8) ≈ 0.223. log₂ would be about 0.322.",
+    zh: "one-hot 的 y 是 (1, 0)。正確類概率 0.8 時，−ln(0.8) ≈ 0.223。若用 log₂ 約是 0.322。",
+    node: (
+      <Frame label="Cross-entropy of probability 0.8" height={160}>
+        <text x="36" y="24" fontSize="12">y</text>
+        <rect x="36" y="36" width="28" height="70" fill="var(--color-ink)" />
+        <rect x="72" y="96" width="28" height="10" fill="var(--color-line)" />
+        <text x="36" y="122" fontSize="12">1</text>
+        <text x="76" y="122" fontSize="12">0</text>
+        <text x="150" y="24" fontSize="12">h</text>
+        <rect x="150" y="50" width="28" height="56" fill="var(--color-accent)" />
+        <rect x="186" y="92" width="28" height="14" fill="var(--color-stamp)" />
+        <text x="146" y="122" fontSize="12">0.8</text>
+        <text x="186" y="122" fontSize="12">0.2</text>
+        <text x="36" y="148" fontSize="13">−ln(0.8) ≈ 0.223</text>
+      </Frame>
+    ),
+  },
+  chain: {
+    en: "Three factors multiply: −0.5 × 0.25 × 2 = −0.25. With α = 0.1 the weight moves from 0 to 0.025.",
+    zh: "三個因數相乘：−0.5 × 0.25 × 2 = −0.25。α = 0.1 時，權重由 0 變成 0.025。",
+    node: (
+      <Frame label="One backpropagation step" height={150}>
+        <rect x="12" y="36" width="88" height="44" rx="6" fill="none" stroke={stroke} />
+        <rect x="116" y="36" width="88" height="44" rx="6" fill="none" stroke="var(--color-accent)" />
+        <rect x="220" y="36" width="88" height="44" rx="6" fill="none" stroke={stroke} />
+        <text x="28" y="54" fontSize="12">a − y</text>
+        <text x="36" y="70" fontSize="12">−0.5</text>
+        <text x="136" y="54" fontSize="12">σ'(z)</text>
+        <text x="140" y="70" fontSize="12">0.25</text>
+        <text x="244" y="54" fontSize="12">x</text>
+        <text x="248" y="70" fontSize="12">2</text>
+        <text x="104" y="62" fontSize="14">×</text>
+        <text x="208" y="62" fontSize="14">×</text>
+        <text x="16" y="118" fontSize="13">product −0.25</text>
+        <text x="160" y="118" fontSize="13">w := 0.025</text>
+      </Frame>
+    ),
+  },
+  pool: {
+    en: "The 2×2 window 1, 3, 2, 0. Max pooling keeps 3. Average pooling keeps 1.5. No weights are learned.",
+    zh: "2×2 窗口是 1、3、2、0。Max pooling 留下 3，average pooling 留下 1.5。這裡沒有要學的權重。",
+    node: (
+      <Frame label="Max and average pooling" height={150}>
+        <rect x="28" y="28" width="36" height="36" fill="none" stroke={stroke} />
+        <rect x="64" y="28" width="36" height="36" fill="var(--color-accent)" />
+        <rect x="28" y="64" width="36" height="36" fill="none" stroke={stroke} />
+        <rect x="64" y="64" width="36" height="36" fill="none" stroke={stroke} />
+        <text x="40" y="51" fontSize="14">1</text>
+        <text x="76" y="51" fontSize="14" fill="var(--color-accent-fg)">3</text>
+        <text x="40" y="87" fontSize="14">2</text>
+        <text x="76" y="87" fontSize="14">0</text>
+        <path d="M112 64 L150 48" fill="none" stroke={stroke} />
+        <path d="M112 64 L150 96" fill="none" stroke={stroke} />
+        <text x="158" y="52" fontSize="14">max 3</text>
+        <text x="158" y="104" fontSize="14">avg 1.5</text>
+      </Frame>
+    ),
+  },
+  ganfight: {
+    en: "The discriminator wants the real score 0.9 up and the fake score 0.2 down. The generator wants 0.2 up. GPT and diffusion are not this picture.",
+    zh: "Discriminator 想把真圖的 0.9 推高、假圖的 0.2 推低。Generator 想把 0.2 推高。GPT 同 diffusion 不是這張圖。",
+    node: (
+      <Frame label="GAN scores on one real and one fake sample" height={160}>
+        <rect x="24" y="28" width="120" height="64" rx="8" fill="none" stroke={stroke} />
+        <rect x="176" y="28" width="120" height="64" rx="8" fill="none" stroke="var(--color-stamp)" />
+        <text x="60" y="52" fontSize="13">real</text>
+        <text x="60" y="74" fontSize="16">0.9</text>
+        <text x="210" y="52" fontSize="13">fake</text>
+        <text x="210" y="74" fontSize="16">0.2</text>
+        <text x="24" y="120" fontSize="12">D: 0.9 → 1, 0.2 → 0</text>
+        <text x="24" y="142" fontSize="12">G: push 0.2 upward</text>
+      </Frame>
+    ),
+  },
+  graphkinds: {
+    en: "Friendship has no arrow. A flight does. Same idea, two edge types.",
+    zh: "朋友關係沒有箭頭。航班有。同一種想法，兩種邊。",
+    node: (
+      <Frame label="Undirected friendship and a directed flight" height={160}>
+        <circle cx="36" cy="70" r="14" fill="var(--color-ink)" />
+        <circle cx="96" cy="70" r="14" fill="var(--color-ink)" />
+        <circle cx="66" cy="28" r="14" fill="var(--color-ink)" />
+        <line x1="48" y1="62" x2="84" y2="62" stroke={stroke} strokeWidth="1.5" />
+        <line x1="46" y1="60" x2="60" y2="40" stroke={stroke} strokeWidth="1.5" />
+        <line x1="86" y1="60" x2="74" y2="40" stroke={stroke} strokeWidth="1.5" />
+        <text x="30" y="74" fontSize="11" fill="var(--color-paper)">A</text>
+        <text x="90" y="74" fontSize="11" fill="var(--color-paper)">B</text>
+        <text x="60" y="32" fontSize="11" fill="var(--color-paper)">C</text>
+        <text x="28" y="120" fontSize="12">undirected</text>
+        <circle cx="190" cy="70" r="16" fill="var(--color-accent)" />
+        <circle cx="276" cy="70" r="16" fill="var(--color-accent)" />
+        <path d="M208 70 L254 70" stroke={stroke} strokeWidth="1.5" />
+        <path d="M246 64 L258 70 L246 76" fill="none" stroke={stroke} strokeWidth="1.5" />
+        <text x="174" y="108" fontSize="12">HKG</text>
+        <text x="262" y="108" fontSize="12">TPE</text>
+        <text x="174" y="132" fontSize="12">directed</text>
+      </Frame>
+    ),
+  },
+  adjlist: {
+    en: "Ann–Bo–Cy. The matrix and the list store the same graph. Bo’s degree is 2.",
+    zh: "Ann–Bo–Cy。矩陣同鄰接表記的是同一張圖。Bo 的度是 2。",
+    node: (
+      <Frame label="Adjacency matrix and adjacency list" height={160}>
+        <circle cx="28" cy="36" r="12" fill="var(--color-ink)" />
+        <circle cx="78" cy="36" r="12" fill="var(--color-accent)" />
+        <circle cx="128" cy="36" r="12" fill="var(--color-ink)" />
+        <line x1="40" y1="36" x2="66" y2="36" stroke={stroke} />
+        <line x1="90" y1="36" x2="116" y2="36" stroke={stroke} />
+        <text x="22" y="40" fontSize="11" fill="var(--color-paper)">A</text>
+        <text x="72" y="40" fontSize="11" fill="var(--color-accent-fg)">B</text>
+        <text x="122" y="40" fontSize="11" fill="var(--color-paper)">C</text>
+        <text x="170" y="28" fontSize="12">A B C</text>
+        <text x="156" y="48" fontSize="12">A 0 1 0</text>
+        <text x="156" y="66" fontSize="12">B 1 0 1</text>
+        <text x="156" y="84" fontSize="12">C 0 1 0</text>
+        <text x="16" y="110" fontSize="12">list: A:[B]  B:[A,C]  C:[B]</text>
+        <text x="16" y="136" fontSize="12">degree(B) = 2</text>
+      </Frame>
+    ),
+  },
+  bfs: {
+    en: "BFS from A uses a queue. The first visit fixes the distance: B and C are 1, D is 2.",
+    zh: "由 A 做 BFS，用隊列。第一次到達就定距離：B 同 C 是 1，D 是 2。",
+    node: (
+      <Frame label="BFS layers from A" height={170}>
+        <circle cx="160" cy="28" r="14" fill="var(--color-accent)" />
+        <circle cx="80" cy="84" r="14" fill="var(--color-ink)" />
+        <circle cx="240" cy="84" r="14" fill="var(--color-ink)" />
+        <circle cx="80" cy="140" r="14" fill="var(--color-stamp)" />
+        <line x1="150" y1="40" x2="90" y2="72" stroke={stroke} />
+        <line x1="170" y1="40" x2="230" y2="72" stroke={stroke} />
+        <line x1="80" y1="98" x2="80" y2="126" stroke={stroke} />
+        <text x="154" y="32" fontSize="12" fill="var(--color-accent-fg)">A</text>
+        <text x="74" y="88" fontSize="12" fill="var(--color-paper)">B</text>
+        <text x="234" y="88" fontSize="12" fill="var(--color-paper)">C</text>
+        <text x="74" y="144" fontSize="12" fill="var(--color-paper)">D</text>
+        <text x="148" y="18" fontSize="11">dist 0</text>
+        <text x="48" y="78" fontSize="12">1</text>
+        <text x="248" y="78" fontSize="12">1</text>
+        <text x="96" y="124" fontSize="12">2</text>
+      </Frame>
+    ),
+  },
+  closeness: {
+    en: "The slide gives the six distances. Add them: 1+1+2+2+1+2 = 9, so C(2) = 1/9. The edge list is not printed.",
+    zh: "投影片給了這六個距離。加起來是 9，所以 C(2) = 1/9。邊的清單沒有印出來。",
+    node: (
+      <Frame label="Closeness distances from vertex 2" height={150}>
+        <circle cx="160" cy="78" r="18" fill="var(--color-accent)" />
+        <text x="154" y="83" fontSize="14" fill="var(--color-accent-fg)">2</text>
+        <text x="20" y="36" fontSize="13">1</text>
+        <text x="70" y="28" fontSize="13">1</text>
+        <text x="150" y="28" fontSize="13">2</text>
+        <text x="230" y="28" fontSize="13">2</text>
+        <text x="270" y="70" fontSize="13">1</text>
+        <text x="230" y="124" fontSize="13">2</text>
+        <text x="70" y="140" fontSize="13">sum = 9</text>
+        <text x="150" y="140" fontSize="13">C = 1/9</text>
+      </Frame>
+    ),
+  },
+  dijkstra: {
+    en: "Non-negative weights. After A, B, C, D are extracted, the distances are 0, 1, 2, 3. The direct edge of 4 is not used.",
+    zh: "邊權非負。抽出 A、B、C、D 之後，距離是 0、1、2、3。那條權重 4 的直接邊沒有被用。",
+    node: (
+      <Frame label="Dijkstra on four vertices" height={160}>
+        <circle cx="40" cy="90" r="14" fill="var(--color-accent)" />
+        <circle cx="130" cy="36" r="14" fill="var(--color-ink)" />
+        <circle cx="210" cy="90" r="14" fill="var(--color-ink)" />
+        <circle cx="280" cy="36" r="14" fill="var(--color-stamp)" />
+        <path d="M54 82 L116 46" stroke={stroke} />
+        <path d="M54 96 L196 96" stroke={stroke} />
+        <path d="M144 46 L196 82" stroke={stroke} />
+        <path d="M224 82 L266 48" stroke={stroke} />
+        <text x="34" y="94" fontSize="12" fill="var(--color-accent-fg)">A</text>
+        <text x="124" y="40" fontSize="12" fill="var(--color-paper)">B</text>
+        <text x="204" y="94" fontSize="12" fill="var(--color-paper)">C</text>
+        <text x="274" y="40" fontSize="12" fill="var(--color-paper)">D</text>
+        <text x="78" y="58" fontSize="12">1</text>
+        <text x="110" y="112" fontSize="12">4</text>
+        <text x="164" y="58" fontSize="12">1</text>
+        <text x="240" y="58" fontSize="12">1</text>
+        <text x="16" y="140" fontSize="12">dist 0, 1, 2, 3</text>
+      </Frame>
+    ),
+  },
+  jaccard: {
+    en: "Intersection {b, c} has size 2. Union {a, b, c, d} has size 4. Jaccard is 0.5.",
+    zh: "交集 {b, c} 有 2 個。聯集 {a, b, c, d} 有 4 個。Jaccard 是 0.5。",
+    node: (
+      <Frame label="Jaccard of two neighbour sets" height={160}>
+        <ellipse cx="120" cy="70" rx="78" ry="48" fill="none" stroke="var(--color-accent)" strokeWidth="2" />
+        <ellipse cx="200" cy="70" rx="78" ry="48" fill="none" stroke="var(--color-stamp)" strokeWidth="2" />
+        <text x="70" y="74" fontSize="14">a</text>
+        <text x="148" y="64" fontSize="14">b</text>
+        <text x="148" y="86" fontSize="14">c</text>
+        <text x="230" y="74" fontSize="14">d</text>
+        <text x="70" y="140" fontSize="13">|∩| = 2, |∪| = 4, J = 0.5</text>
+      </Frame>
+    ),
+  },
+  components: {
+    en: "Ann–Bo and Cy–Di are two components. With k = 4 neighbours and 3 edges among them, the coefficient is 3/6 = 0.5.",
+    zh: "Ann–Bo 同 Cy–Di 是兩個分量。k = 4 個鄰居、鄰居之間 3 條邊，係數是 3/6 = 0.5。",
+    node: (
+      <Frame label="Two components and a local clustering coefficient" height={160}>
+        <circle cx="28" cy="40" r="10" fill="var(--color-ink)" />
+        <circle cx="78" cy="40" r="10" fill="var(--color-ink)" />
+        <line x1="38" y1="40" x2="68" y2="40" stroke={stroke} />
+        <text x="22" y="64" fontSize="11">Ann</text>
+        <text x="70" y="64" fontSize="11">Bo</text>
+        <circle cx="140" cy="40" r="10" fill="var(--color-stamp)" />
+        <circle cx="190" cy="40" r="10" fill="var(--color-stamp)" />
+        <line x1="150" y1="40" x2="180" y2="40" stroke={stroke} />
+        <text x="136" y="64" fontSize="11">Cy</text>
+        <text x="184" y="64" fontSize="11">Di</text>
+        <circle cx="250" cy="108" r="8" fill="var(--color-accent)" />
+        <circle cx="226" cy="78" r="6" fill="var(--color-ink)" />
+        <circle cx="274" cy="78" r="6" fill="var(--color-ink)" />
+        <circle cx="226" cy="136" r="6" fill="var(--color-ink)" />
+        <circle cx="274" cy="136" r="6" fill="var(--color-ink)" />
+        <line x1="226" y1="84" x2="274" y2="84" stroke={stroke} />
+        <line x1="274" y1="84" x2="274" y2="130" stroke={stroke} />
+        <line x1="226" y1="84" x2="226" y2="130" stroke={stroke} />
+        <text x="214" y="154" fontSize="11">3/6 = 0.5</text>
       </Frame>
     ),
   },

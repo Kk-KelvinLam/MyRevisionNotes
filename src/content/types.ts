@@ -33,6 +33,7 @@ export type Section = {
   pipeline?: PipelineStep[];
   cards?: PipelineStep[];
   figure?: string;
+  figures?: string[];
   table?: DataTable;
   tables?: DataTable[];
   shown?: ShownFormula[];
