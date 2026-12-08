@@ -185,8 +185,8 @@ const figures: Record<string, { en: string; zh: string; node: React.ReactNode }>
     ),
   },
   softmax: {
-    en: "Scores 0 and 2 become probabilities about 0.119 and 0.881. This 0.881 is not σ(2) and not the fraud entropy.",
-    zh: "分數 0 同 2 變成約 0.119 同 0.881。這個 0.881 不是 σ(2)，也不是詐騙那題的 entropy。",
+    en: "Scores 0 and 2. The larger probability equals σ(2) ≈ 0.881. That number is not the fraud entropy.",
+    zh: "分數 0 同 2。較大的概率等於 σ(2) ≈ 0.881。這個數不是詐騙那題的 entropy。",
     node: (
       <Frame label="Softmax of scores 0 and 2" height={160}>
         <text x="48" y="22" fontSize="12">score 0</text>
