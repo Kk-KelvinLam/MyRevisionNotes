@@ -271,6 +271,7 @@ export const earlyLectures: Lecture[] = [
         paragraphs: [
           "兩份文件變成兩條箭嘴之後，相似是指它們差不多指向同一個方向，而不是哪條比較長。內積是對應座標相乘再相加。長度會把內積抬高，所以長文件會看起來更相似。",
           "Cosine 除以長度，量的是夾角。非負詞向量上，結果在 0 到 1。",
+          "投影片的練習用同一條 query (1, 1, 1, 0, 1)，再算尚未乘 TF-IDF 的 Document 2 (1, 0, 1, 0, 1) 和 Document 3 (0, 1, 2, 1, 0)。Doc 2 的內積是 1+0+1+0+1 = 3，長度是 √3，cosine = 3/(2√3) = √3/2 ≈ 0.866。Doc 3 的內積是 0+1+2+0+0 = 3，長度是 √6，cosine = 3/(2√6) ≈ 0.612。原始次數下 Doc 2 的 0.866 高過 Doc 1 的 0.756。乘完 TF-IDF 之後排名反過來，Doc 1 先變成 0.866。兩題不要用同一組答案。",
         ],
         tables: [
           {
@@ -289,6 +290,15 @@ export const earlyLectures: Lecture[] = [
               ["|q|", "2"],
               ["|x|", "√28 ≈ 5.29"],
               ["cosine", "≈ 0.756"],
+            ],
+          },
+          {
+            caption: "Slide exercise, still raw counts, not TF-IDF. Query (1, 1, 1, 0, 1), |q| = 2. Doc 2 ranks above Doc 1 until IDF is applied.",
+            headers: ["Document", "Vector", "Dot", "Length", "Cosine"],
+            rows: [
+              ["1", "(1, 1, 5, 0, 1)", "8", "√28 ≈ 5.29", "8/(2×5.29) ≈ 0.756"],
+              ["2", "(1, 0, 1, 0, 1)", "3", "√3 ≈ 1.732", "3/(2√3) ≈ 0.866"],
+              ["3", "(0, 1, 2, 1, 0)", "3", "√6 ≈ 2.449", "3/(2√6) ≈ 0.612"],
             ],
           },
         ],
@@ -353,6 +363,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "相似度愈高愈似。距離相反：數字愈大，兩點愈遠。每個維度可以再乘權重 wi。",
+          "投影片的 centroid 練習是三個三維向量，不是上面那兩個二維點。x1 = (2, 6, 1)，x2 = (3, 9, 4)，x3 = (8, 3, 7)。每一維自己平均：(2+3+8)/3 = 13/3 ≈ 4.333，(6+9+3)/3 = 6，(1+4+7)/3 = 4。中心是 (13/3, 6, 4)。它不必等於資料庫裡任何一個點。",
         ],
         shown: [
           { name: "Minkowski", expr: "(Σ_{i=1}^{p} |x_i − y_i|^N)^{1/N}", en: "N = 1 is Manhattan. N = 2 is Euclidean.", zh: "N = 1 是 Manhattan。N = 2 是 Euclidean。" },
@@ -368,6 +379,15 @@ export const earlyLectures: Lecture[] = [
               ["Manhattan", "|4−1| + |6−2|", "7"],
               ["Euclidean", "√(3² + 4²)", "5"],
               ["Centroid of A and B", "((1+4)/2, (2+6)/2)", "(2.5, 4)"],
+            ],
+          },
+          {
+            caption: "Slide exercise. Three vectors, one mean per coordinate. The centre is not one of the three points.",
+            headers: ["Coordinate", "Sum", "Divide by 3"],
+            rows: [
+              ["first", "2+3+8 = 13", "13/3 ≈ 4.333"],
+              ["second", "6+9+3 = 18", "6"],
+              ["third", "1+4+7 = 12", "4"],
             ],
           },
         ],
@@ -416,6 +436,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "今次你不用預先講分幾堆。哪裡的點夠密，就長成一堆；太疏的點是噪音。密度法：鄰域夠密就繼續長大，簇形可以不規則。不夠密的點是 noise。參數是 Eps 同 MinPts。",
+          "投影片另有一題。點的座標在圖上，沒有印成數字表，但處理結果印了出來。MinPts = 4，Eps = 2。次序是先處理 z，再開 y，然後 r、s、p、t，最後 u。結果只有一簇 {z, y, r, s, p, t}。Core 是 y 和 s。Border 是 z、r、p、t。Outlier 只有 u。下面直線上的 0、1、1.2、8 是另一組，用來自己數鄰域，不是這張圖。",
         ],
         cards: [
           { name: "Core", zhName: "核心", en: "At least MinPts points lie inside the Eps-neighbourhood.", zh: "Eps 鄰域內的點數達到 MinPts。" },
@@ -438,6 +459,16 @@ export const earlyLectures: Lecture[] = [
               ["8", "8 only", "1", "outlier"],
             ],
           },
+          {
+            caption: "Slide result, MinPts = 4 and Eps = 2. The picture is not printed as coordinates. These are the labels the slide writes down.",
+            headers: ["Role", "Points"],
+            rows: [
+              ["Cluster", "{z, y, r, s, p, t}"],
+              ["Core", "y, s"],
+              ["Border", "z, r, p, t"],
+              ["Outlier", "u"],
+            ],
+          },
         ],
       },
       {
@@ -446,6 +477,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "一開始每個點自己一堆。每一步把最近的兩堆合併，直到剩下一堆。不同的「近」會合併出不同的樹。由下而上：每個點自己一簇，重複合併最近的兩簇，直到剩一簇。過程就是 dendrogram。簇與簇的距離有四種常見定義。",
+          "投影片的 single-link 有六點：p1 (0.40, 0.53)，p2 (0.22, 0.38)，p3 (0.35, 0.32)，p4 (0.26, 0.19)，p5 (0.08, 0.41)，p6 (0.45, 0.30)。距離矩陣最小的一格是 C3 對 C6，0.11，先合併。下一步最小是 C2 對 C5，0.14。然後 {C3,C6} 對 {C2,C5} 是 0.15。C4 再以 0.15 加入那一堆。最後 C1 以 0.22 併入。下面 A、B、C、D 是另一組，用來對四種 linkage，不是這六點。",
         ],
         table: {
           headers: ["Linkage", "Distance between two clusters"],
@@ -467,6 +499,17 @@ export const earlyLectures: Lecture[] = [
               ["Centroid", "4", "centres are 0.5 and 4.5"],
             ],
           },
+          {
+            caption: "Slide single-link on six points. Each height is the nearest cross-pair at that step. 0.11 is C3–C6. The A–B / C–D table above is a different example.",
+            headers: ["Step", "Merge", "Height"],
+            rows: [
+              ["1", "C3 with C6", "0.11"],
+              ["2", "C2 with C5", "0.14"],
+              ["3", "{C3,C6} with {C2,C5}", "0.15"],
+              ["4", "C4 into that cluster", "0.15"],
+              ["5", "C1 last", "0.22"],
+            ],
+          },
         ],
       },
     ],
@@ -482,6 +525,7 @@ export const earlyLectures: Lecture[] = [
       "idf 的底是 2，因為 $log_2(3/2) ≈ 0.585$、$log_2(3) ≈ 1.585$，同投影片數字對得上。",
       "hotel 的 idf 是 0，tf 再大權重都是 0。",
       "Single link 容易拉成鍊，complete link 偏向緊湊的簇。",
+      "原始次數的 cosine，Doc 2 ≈ 0.866 高過 Doc 1 ≈ 0.756。TF-IDF 之後 Doc 1 才變成最高的 0.866。",
     ],
   },
   {
@@ -535,6 +579,7 @@ export const earlyLectures: Lecture[] = [
         exam: true,
         paragraphs: [
           "全部商品組合多到數不完。Apriori 的想法是：一個組合本身不夠常見，任何包含它的更大組合都不用再數。下面用 4 筆交易把整條 Mining Association Rules 走一次。min support count = 2（即 support ≥ 2/4），min confidence = 0.6。這是把課堂步驟算完的例子，不是投影片那張表。",
+          "投影片自己那張表用項目 1 到 5，最小次數也是 2，所以 min support = 2/4 = 0.5。單項次數：{1} 是 2，{2} 是 3，{3} 是 3，{4} 是 1，{5} 是 3。{4} 不夠，以後任何包含 4 的組合都不用數。兩項裡夠 2 次的是 {1,3}、{2,3}、{2,5}、{3,5}。{1,2} 和 {1,5} 只有 1 次，丟掉。三項裡投影片數到的是 {2,3,5}，次數 2。另一題：若頻繁二項只有 {AB}、{AD}、{BF}、{BD}、{DF}，{ADF} 不能頻繁，因為 {AF} 不在那張表。頻繁集的每個子集都必須頻繁。",
         ],
         pipeline: [
           { name: "L1", zhName: "單項", en: "Count every item. Keep those whose count is at least min_sup. That set is L1.", zh: "數每個單項。次數達 min_sup 的留下，就是 L1。" },
@@ -590,6 +635,16 @@ export const earlyLectures: Lecture[] = [
               ["b ⇒ a", "2/3 ≈ 0.67", "yes"],
               ["a ⇒ c", "2/3 ≈ 0.67", "yes"],
               ["c ⇒ a", "2/2 = 1", "yes"],
+            ],
+          },
+          {
+            caption: "Slide Apriori counts. Items 1 to 5, minimum count 2, so minimum support is 2/4 = 0.5. {4} dies at the first pass.",
+            headers: ["Itemset", "Count", "Keep"],
+            rows: [
+              ["{1}, {2}, {3}, {4}, {5}", "2, 3, 3, 1, 3", "drop {4}"],
+              ["{1,2}, {1,3}, {1,5}", "1, 2, 1", "keep only {1,3}"],
+              ["{2,3}, {2,5}, {3,5}", "2, 3, 2", "keep all three"],
+              ["{2,3,5}", "2", "the 3-itemset the slide counts"],
             ],
           },
         ],

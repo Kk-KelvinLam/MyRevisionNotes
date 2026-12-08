@@ -68,6 +68,7 @@ export const earlyGloss: Record<string, Gloss> = {
       "The IDF base is 2, because $log_2(3/2) ≈ 0.585$ and $log_2(3) ≈ 1.585$ match the slide.",
       "The IDF of hotel is 0, so a large tf still gives weight 0.",
       "Single-link tends to form chains. Complete-link prefers compact clusters.",
+      "On raw counts, Document 2’s cosine ≈ 0.866 beats Document 1’s ≈ 0.756. After TF-IDF, Document 1 is the highest, at 0.866.",
     ],
     sections: {
       text: {
@@ -82,6 +83,7 @@ export const earlyGloss: Record<string, Gloss> = {
         paragraphs: [
           "Once two documents are arrows, similar means they point nearly the same way, not that one arrow is longer. The inner product multiplies matching coordinates and sums them. Length inflates it, so a long document looks more similar.",
           "Cosine divides by the lengths, so it measures the angle. On non-negative term vectors it falls between 0 and 1.",
+          "The slide’s exercise keeps the same query (1, 1, 1, 0, 1) and asks for Document 2 (1, 0, 1, 0, 1) and Document 3 (0, 1, 2, 1, 0) before TF-IDF. Document 2 has dot product 1+0+1+0+1 = 3 and length √3, so the cosine is 3/(2√3) = √3/2 ≈ 0.866. Document 3 has dot product 3 and length √6, so the cosine is 3/(2√6) ≈ 0.612. On raw counts, Document 2’s 0.866 beats Document 1’s 0.756. After TF-IDF the ranking flips and Document 1 becomes 0.866. Do not reuse one answer for both questions.",
         ],
         bullets: [
           "$|x| = sqrt{x_1^2 + … + x_p^2}$",
@@ -99,6 +101,7 @@ export const earlyGloss: Record<string, Gloss> = {
         title: "Numeric distance and the centroid",
         paragraphs: [
           "A larger similarity means more alike. Distance runs the other way: a larger number means the points are farther apart. A weight wi can scale each dimension.",
+          "The slide’s centroid exercise is three vectors in three dimensions, not the two points above. x1 = (2, 6, 1), x2 = (3, 9, 4), x3 = (8, 3, 7). Average each coordinate: (2+3+8)/3 = 13/3 ≈ 4.333, (6+9+3)/3 = 6, (1+4+7)/3 = 4. The centre is (13/3, 6, 4). It does not have to equal any of the three points.",
         ],
       },
       kmeans: {
@@ -114,6 +117,7 @@ export const earlyGloss: Record<string, Gloss> = {
         title: "DBSCAN",
         paragraphs: [
           "This time you do not choose the number of groups. Where points are dense enough, a cluster grows. A point that is too sparse is noise. A density method: a cluster keeps growing while the neighbourhood is dense, so the shape need not be round. Points that never get dense enough are noise. The parameters are Eps and MinPts.",
+          "The slide has a second exercise. The coordinates are drawn, not printed as a number table, but the result is printed. MinPts = 4 and Eps = 2. The order is z, then y, then r, s, p, t, and finally u. One cluster remains: {z, y, r, s, p, t}. The cores are y and s. The border points are z, r, p, and t. The only outlier is u. The line 0, 1, 1.2, 8 below is a different example, so you can count a neighbourhood yourself. It is not that picture.",
         ],
         bullets: [
           "Pick an unprocessed point p and find its Eps-neighbourhood.",
@@ -125,6 +129,7 @@ export const earlyGloss: Record<string, Gloss> = {
         title: "Agglomerative hierarchical clustering",
         paragraphs: [
           "Each point starts as its own group. Each step merges the two closest groups until one group remains. A different meaning of “close” builds a different tree. Bottom-up: each point starts as its own cluster. Repeatedly merge the closest pair until one cluster remains. The record of merges is the dendrogram. Four common definitions of “closest” are below.",
+          "The slide’s single-link example has six points: p1 (0.40, 0.53), p2 (0.22, 0.38), p3 (0.35, 0.32), p4 (0.26, 0.19), p5 (0.08, 0.41), p6 (0.45, 0.30). The smallest cell is C3 against C6, 0.11, so that pair merges first. Next is C2 against C5 at 0.14. Then {C3,C6} against {C2,C5} is 0.15. C4 joins that cluster at 0.15. C1 joins last at 0.22. The A, B, C, D example compares the four linkages. It is not these six points.",
         ],
       },
     },
@@ -150,6 +155,7 @@ export const earlyGloss: Record<string, Gloss> = {
         title: "Two-step mining and Apriori",
         paragraphs: [
           "There are too many item combinations to count them all. Apriori’s idea is that if a combination is not common enough, you need not count any larger combination that contains it. The four transactions below run the whole mining procedure once. The minimum support count is 2 (support at least 2/4) and the minimum confidence is 0.6. This is the lecture procedure with numbers filled in, not the slide’s table.",
+          "The slide’s own table uses items 1 to 5, and the minimum count is also 2, so the minimum support is 2/4 = 0.5. The single-item counts are {1}: 2, {2}: 3, {3}: 3, {4}: 1, {5}: 3. {4} fails, so nothing that contains 4 is counted later. The pairs that reach 2 are {1,3}, {2,3}, {2,5}, and {3,5}. {1,2} and {1,5} occur once and are dropped. The 3-itemset the slide counts is {2,3,5}, with count 2. A separate question: if the only frequent pairs are {AB}, {AD}, {BF}, {BD}, and {DF}, then {ADF} cannot be frequent, because {AF} is not in that list. Every subset of a frequent itemset must itself be frequent.",
         ],
       },
       tree: {

@@ -22,6 +22,8 @@ export const lateGloss: Record<string, Gloss> = {
         title: "Neighbours, paths, representation",
         paragraphs: [
           "A neighbour is a vertex joined by an edge. Degree is how many neighbours a vertex has. A path usually does not repeat a vertex. A graph can be written as a matrix or as a list of neighbours for each vertex. Use a matrix when there are few vertices and many edges. Use a list when there are many vertices and few edges, or the matrix is mostly zeros.",
+          "On the slide’s undirected example, vertex 2 has neighbours {1, 3, 4}, so its degree is 3. If the same vertex is directed, the only in-neighbour is {1}, so the in-degree is 1, and the out-neighbours are {3, 4}, so the out-degree is 2. A walk may repeat a vertex: 1–2–4–2–3 has length 4. A path does not: 1–2–3 has length 2, and it is a shortest path from 1 to 3. The directed path 1→2→4 has length 2 and is a shortest path from 1 to 4. There is no path from 4 back to 1.",
+          "The weighted four-vertex graph prints 0 on the diagonal, and 0 also means no edge. The printed weights are 1–2 = 1.2, 1–3 = 4.3, 2–3 = 0.8, and 3–4 = 2.6. The adjacency list is the same numbers written as “who follows this vertex, and with what weight”. Vertex 1’s list is 2 (1.2) and 3 (4.3). Vertex 4’s list is only 3 (2.6).",
         ],
         bullets: [
           "In an undirected graph, degree is the number of neighbours. A directed graph splits in-degree and out-degree.",
@@ -35,6 +37,7 @@ export const lateGloss: Record<string, Gloss> = {
         title: "BFS and DFS",
         paragraphs: [
           "A traversal visits the vertices in a systematic order and handles each vertex once. BFS moves outward one layer at a time, like a ripple, so on a graph with no weights the first time you reach a vertex is a shortest path. DFS goes to the end of a branch before it turns back, and it does not guarantee a shortest path.",
+          "The slide runs BFS from vertex 1. By distance: distance 0 is 1; distance 1 is 2 and 7; distance 2 is 3 and 6; distance 3 is 4 and 5. In dequeue order, the queues printed on the slide are 2, 7; then 7, 3, 6; then 3, 6; then 6, 4; then 4, 5. One DFS order from 1 is 1, 2, 3, 4, 6, 5, 7. The slide says the same graph can produce different DFS trees, so that order is not the only answer. The A, B, C, D trace below is a different small graph.",
         ],
         bullets: [
           "BFS uses a queue (FIFO) and moves outward one layer at a time. On an unweighted graph, the first time a node is reached is a shortest path.",
@@ -48,7 +51,8 @@ export const lateGloss: Record<string, Gloss> = {
           "Centrality asks which vertex matters more. Degree centrality only counts edges. Closeness asks whether the shortest paths to everyone else add up to a small number. PageRank also asks whether the vertices that point here are themselves important. Degree centrality is the degree (say in or out on a directed graph). Closeness is $C(v) = 1 / Σ_{u ≠ v} dist(v, u)$, where dist is shortest-path distance. In the example, vertex 2’s distances to 1, 3, 4, 5, 6, 7 are 1, 1, 2, 2, 1, 2, so $C(2) = 1/9$. The slide states those six distances and does not print the edge list, so do not invent a drawing and treat it as the original. The sum you need is 1+1+2+2+1+2 = 9. This form is for a connected undirected graph with n > 1.",
           "PageRank measures global importance. A page can rank high because many pages point to it, or because a few high-rank pages send it a large share. In the lecture example, C has fewer in-links than E, but B points only to C, so C receives most of B’s rank and can outrank E.",
           "With n nodes, start from PR = 1/n. Assume every node has an out-edge. The update is $PR'(v) = (1−d)/n + d Σ_{u → v} (PR(u) / outdeg(u))$. Each round the scores still sum to 1. The (1−d) mass is shared evenly.",
-          "One iteration below uses d = 0.85 so the formula can be checked. Three vertices: 1→2, 2→3, and 3→1 together with 3→2. Out-degrees are 1, 1, and 2. Each score starts at 1/3. (1−d)/n = 0.05. This is not the slide’s picture of C and E.",
+          "One iteration below uses d = 0.85 so the formula can be checked. Three vertices: 1→2, 2→3, and 3→1 together with 3→2. Out-degrees are 1, 1, and 2. Each score starts at 1/3. (1−d)/n = 0.05. This is not the slide’s picture of C and E, and it is not the n = 4 example below.",
+          "The slide’s iteration has 4 vertices and d = 0.8. Everyone starts at 1/4. (1−d)/n = 0.2/4 = 0.05. The fractions in the update tell you who points here and what that vertex’s out-degree is. v1 receives only a vertex of out-degree 3, which is v3. v2 receives v1 (out-degree 2) and v3 (out-degree 3). v3 receives v1 (out-degree 2) and v4 (out-degree 1). v4 receives v2 (out-degree 1) and v3 (out-degree 3). Iteration 1 is printed as 1.4/12, 2.6/12, 4.2/12, and 3.8/12. Those four add to 12/12 = 1. Iteration 2 substitutes those scores again and gets 1.72/12, 2.28/12, 4.2/12, and 3.8/12.",
         ],
       },
       short: {
@@ -73,6 +77,7 @@ export const lateGloss: Record<string, Gloss> = {
         title: "Components and clustering coefficient",
         paragraphs: [
           "A connected component is a group of vertices that can reach one another. The clustering coefficient is not another way to form groups. It is a score: among a vertex’s friends, how many are also friends with each other. The outline title says Community, but this lecture does not teach an algorithm that finds communities.",
+          "The slide’s undirected example is vertex 2: k = 4 neighbours and m = 2 edges among them. C(2) = 2×2 / (4×3) = 4/12 = 1/3. The directed version does not multiply by 2, and the denominator is still k(k−1), so C(2) = 2 / (4×3) = 1/6. The 3-edge example with C = 0.5 below is a separate method, not this question. The slide’s component exercise prints the answers: the strong components are {1,2}, {3}, {4,5,8}, {6}, and {7}. Ignoring direction, the weak components are {1,2,3,6,7} and {4,5,8}.",
         ],
         bullets: [
           "An undirected connected component: every pair inside it has a path, and nothing leaves the component.",
@@ -202,6 +207,7 @@ export const lateGloss: Record<string, Gloss> = {
         title: "Stationary models: naïve, MA, SES",
         paragraphs: [
           "If the series has no strong upward or downward trend, the next value stays near the recent level. A stationary model is enough. Naïve copies the previous actual. A moving average copies the mean of the last few actuals. Exponential smoothing nudges the old forecast a little toward the new observation. All three estimate a level, not a rising straight line.",
+          "The slide’s shed sales are 10, 12, 16, 13, 17, 19, 15, 20, 22, 19, 21, 19. The first three-period mean is (10+12+16)/3 = 12.67. The weighted example uses 0.222, 0.593, and 0.185, which add to 1. The forecast for month 4 is 10×0.222 + 12×0.593 + 16×0.185 = 2.22 + 7.116 + 2.96 = 12.296. The slide writes the forecast for period t from the previous period: F_t = α Y_{t−1} + (1−α) F_{t−1}, which is the old forecast plus α times the previous error. With α = 0.1, start from a forecast of 10: 10 + 0.1×(10−10) = 10, then 10 + 0.1×(12−10) = 10.2, then 10.2 + 0.1×(16−10.2) = 10.78. The same line continues, and after the November actual 21 the slide prints 15.322. A separate fit uses α = 0.419. Its next forecast is 19.574, with MAD 2.608, MSE 9.841, and MAPE 14.70%. The row Y = 10, old forecast 8, α = 0.2, result 8.4 is only a one-step check. It is not this sales table.",
         ],
         bullets: [
           "Naïve: Ft = Y_{t−1}. Last period’s actual value is this period’s forecast.",
@@ -214,6 +220,7 @@ export const lateGloss: Record<string, Gloss> = {
         title: "Seasonal index",
         paragraphs: [
           "A seasonal index answers whether this quarter is busy or quiet compared with that year’s own average. Divide the quarter’s value by the mean of its year, then average those ratios across years. Below, the year means are 5 and 6. Q2’s ratios are 4/5 and 5/6, and their average is 49/60 ≈ 0.817. Q3 is 71/60 ≈ 1.183. The four indexes sum to 4, because a year has four quarters and the average ratio is 1. These numbers show the method. They are not a table from the slides.",
+          "The slide’s table is 2016: 54, 32, 43, 34, and 2017: 43, 23, 41, 38. The year means are (54+32+43+34)/4 = 163/4 = 40.75 and (43+23+41+38)/4 = 145/4 = 36.25. Q1’s ratios are 54/40.75 ≈ 1.325 and 43/36.25 ≈ 1.186, and the average is ≈ 1.256. Q2 is 32/40.75 ≈ 0.785 and 23/36.25 ≈ 0.635, average ≈ 0.710. Q3 is 43/40.75 ≈ 1.055 and 41/36.25 ≈ 1.131, average ≈ 1.093. Q4 is 34/40.75 ≈ 0.834 and 38/36.25 ≈ 1.048, average ≈ 0.941. The slide rounds each ratio first, then averages. Deseasonalising divides the raw value by the index: 54/1.256 ≈ 43, 32/0.710 ≈ 45, 43/1.093 ≈ 39, 34/0.941 ≈ 36. The same indexes turn 2017 into about 34, 32, 38, and 40.",
         ],
         bullets: [
           "For each cycle (for example a year), compute that cycle’s mean.",
@@ -237,6 +244,7 @@ export const lateGloss: Record<string, Gloss> = {
         title: "The normal distribution as a baseline",
         paragraphs: [
           "Many measurements pile up near the average and are roughly symmetric. That bell shape is the normal distribution. It is only a reference shape, not a shape every dataset has. The probability of an interval is the area under the curve, not how tall the curve is. μ is the mean and σ is the standard deviation, a typical distance from the mean. About 68% of the values lie in μ±σ, about 95% in μ±2σ, and about 99.7% in μ±3σ. For heights with μ = 170 cm and σ = 5 cm, about 68% lie from 165 to 175, and about 95% from 160 to 180.",
+          "The height of the curve is the density. The slide writes φ(x) = 1 / (σ √(2π)) times e to the power −(x−μ)²/(2σ²). A larger σ makes the peak shorter, because the area under the whole curve still has to stay near 1. The exam uses the three areas above. Do not compute φ(x) as a decimal and call that the probability of an interval.",
         ],
       },
       plots: {
@@ -274,14 +282,18 @@ export const lateGloss: Record<string, Gloss> = {
         title: "Why reduce dimensions",
         paragraphs: [
           "With a thousand columns you cannot draw the data, and a distance is easily pulled around by noisy columns. Move high-dimensional data to a lower dimension while keeping useful structure. Uses: you can plot it, you save computation and storage, you avoid high-dimensional sparsity, you reduce noise, and you prepare a later analysis.",
+          "The slide uses multiplications to show how expensive the columns are. 50,000 documents and a dictionary of 10,000 words give a TF-IDF matrix of 50,000 × 10,000 = 500,000,000 numbers. At 4 bytes each, storage is 2,000,000,000 bytes. One read per number is 500 million reads. A 1920×1080 image has 2,073,600 pixels. The adjacency matrix of n vertices is n×n, and only m of those entries are nonzero.",
         ],
       },
       pca: {
         title: "Five PCA steps, with the lecture numbers",
         paragraphs: [
           "PCA looks for the direction in which the points are most spread out, then projects every point onto that line, so two numbers become one. It is unsupervised: there are no labels. It is linear: only weighted sums, no curves. The goal is to explain the variance, which is how spread out the points are, with as few dimensions as possible. The five steps below must stay in order: subtract the mean, compute the covariance, order the eigenvalues from large to small, keep the direction of the largest one, then project.",
+          "The slide first teaches variance with heights 160, 165, 170, 175, and 178. The sum is 848 and the mean is 848/5 = 169.6. The deviations are −9.6, −4.6, 0.4, 5.4, and 8.4. The sum of squares is 92.16 + 21.16 + 0.16 + 29.16 + 70.56 = 213.2. The sample variance divides by n−1 = 4, so 213.2/4 = 53.3. If all five ages are 21, every deviation is 0 and the variance is 0. The 53.3 reappears as the bottom-right entry of the covariance matrix, but age is not the (X1, X2) example below.",
+          "Eigenvalues are practised on a 2×2 matrix with no data. A = [[0, 1], [−2, −3]]. λ1 = −1, because A times (1, −1) is (−1, 1), which is −1 times (1, −1). (1/2, −1/2) is the same direction. λ2 = −2: A times (1, −2) is (−2, 4), which is −2 times (1, −2).",
+          "On the PCA data, the characteristic equation is solved first. The slide numbers the smaller root λ1 ≈ 1.74, with unit vector about (−0.714, 0.700), and the larger root λ2 ≈ 102.86, with unit vector about (0.700, 0.714). Principal components are then reordered by size. The first principal component is the larger root, λ2, not the small root that the slide numbered λ1. S is the sample covariance, divided by n−1 = 4. Dividing by n produces different eigenvalues.",
           "The five points (X1, X2) are (55, 160), (59, 165), (68, 170), (70, 175), (71, 178).",
-          "For larger data the lecture also mentions SVD for PCA. PLS is another linear method and it uses labels. Do not treat it as the same algorithm as unsupervised PCA.",
+          "For larger data the lecture uses SVD for PCA. The slide’s example is an image covariance of 32768×32768. That is 32768² = 1,073,741,824 entries, which the slide calls over a billion, so finding eigenvectors directly is slow. Mean-centre the data into a matrix X, then factor X = U × A × Vᵀ. The columns of V are ordered from the largest component to the smallest, and the first k columns are the k principal components. PLS is another linear method and it uses labels. Do not treat it as the same algorithm as unsupervised PCA.",
         ],
       },
     },
