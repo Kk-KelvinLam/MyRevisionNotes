@@ -371,6 +371,9 @@ const ANCHOR =
   /Σ|∑|√|²|³|₂|[θΘσαβγλμπ∂φω]|(?<![A-Za-z])(?:x|y|w|z|h|a)\d(?!\d)|[A-Za-z]_[A-Za-z0-9{]|\^(?:\{|\d)|(?:\d|\))\s*\/\s*(?:\d|\()|[A-Za-z0-9]\s*\/\s*\(|\|[^|\s][^|]*\|/g;
 
 function worthMath(span: string) {
+  const trimmed = span.trim();
+  if (/^[()]*0\/1[()]*$/.test(trimmed) || /^[()]*24\/7[()]*$/.test(trimmed)) return false;
+  if (/^[\d\s/]+$/.test(trimmed) && /\d \d/.test(trimmed)) return false;
   if (/[_^√²³₂/|]/.test(span)) return true;
   if ((/Σ|∑/.test(span) && span.trim().length > 1) || /[=≠≤≥≈]/.test(span)) return true;
   if (/[θΘσαβγλμπ∂φ]/.test(span) && /\(/.test(span)) return true;
@@ -378,14 +381,27 @@ function worthMath(span: string) {
   return false;
 }
 
+function readMathDollars(text: string, index: number) {
+  if (text[index] !== "$") return null;
+  const close = text.indexOf("$", index + 1);
+  if (close <= index + 1) return null;
+  const inner = text.slice(index + 1, close);
+  if (!inner || inner.includes("\n")) return null;
+  const startsWithDigit = /\d/.test(inner[0] ?? "");
+  // "$2 = $6" is money. A real formula such as "$1/2$" is not followed by another digit.
+  if (startsWithDigit && /\d/.test(text[close + 1] ?? "")) return null;
+  if (startsWithDigit && !/[/^_Σ∑√≈≠≤≥()·×+\-=]/.test(inner) && !/[A-Za-zθΘσαβγλμπ∂φω]/.test(inner)) return null;
+  if (/^\d+(?:\.\d+)?$/.test(inner.trim())) return null;
+  return { close, inner };
+}
+
 function dollarRanges(text: string) {
   const ranges: Array<[number, number]> = [];
   for (let index = 0; index < text.length; index++) {
-    if (text[index] !== "$" || /\d/.test(text[index + 1] ?? "")) continue;
-    const close = text.indexOf("$", index + 1);
-    if (close < 0) break;
-    ranges.push([index, close + 1]);
-    index = close;
+    const math = readMathDollars(text, index);
+    if (!math) continue;
+    ranges.push([index, math.close + 1]);
+    index = math.close;
   }
   return ranges;
 }
@@ -399,12 +415,13 @@ function expandSpan(text: string, from: number, to: number) {
   while (end < text.length && end - start < 280) {
     const char = text[end];
     if (!char || isCjk(char) || char === "$" || char === "\n" || "。！？；、：".includes(char)) break;
-    if (char === "," && depth === 0) break;
+    if (char === "," && depth === 0 && !(/\d/.test(text[end - 1] ?? "") && /\d/.test(text[end + 1] ?? ""))) break;
     if (char === "." && !(/[0-9]/.test(text[end - 1] ?? "") && /[0-9]/.test(text[end + 1] ?? ""))) break;
     if (char === ":" && text[end + 1] !== "=") break;
     if (char === ";") break;
+    if (char === ")" && depth === 0) break;
     if (char === "(") depth += 1;
-    if (char === ")") depth = Math.max(0, depth - 1);
+    if (char === ")") depth -= 1;
     if (char === " ") {
       const rest = text.slice(end + 1);
       if (!rest || isCjk(rest[0]) || rest[0] === "$") break;
@@ -429,7 +446,7 @@ function expandSpan(text: string, from: number, to: number) {
   while (start > 0 && end - start < 280) {
     const char = text[start - 1];
     if (!char || isCjk(char) || char === "$" || char === "\n" || "。！？；、".includes(char)) break;
-    if (char === "," && depth === 0) break;
+    if (char === "," && depth === 0 && !(/\d/.test(text[start - 2] ?? "") && /\d/.test(text[start] ?? ""))) break;
     if (char === "." && !(/[0-9]/.test(text[start - 2] ?? "") && /[0-9]/.test(text[start] ?? ""))) break;
     if (char === ":" && text[start] !== "=") break;
     if (char === ";") break;
@@ -492,15 +509,13 @@ function splitMathDollars(text: string) {
   const parts: Array<{ math: boolean; expr: string }> = [];
   let buf = "";
   for (let index = 0; index < text.length; index++) {
-    if (text[index] === "$" && !/\d/.test(text[index + 1] ?? "")) {
-      const close = text.indexOf("$", index + 1);
-      if (close > index) {
-        if (buf) parts.push({ math: false, expr: buf });
-        parts.push({ math: true, expr: text.slice(index + 1, close) });
-        buf = "";
-        index = close;
-        continue;
-      }
+    const math = readMathDollars(text, index);
+    if (math) {
+      if (buf) parts.push({ math: false, expr: buf });
+      parts.push({ math: true, expr: math.inner });
+      buf = "";
+      index = math.close;
+      continue;
     }
     buf += text[index];
   }
