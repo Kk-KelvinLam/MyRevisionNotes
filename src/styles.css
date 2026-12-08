@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
 
 @theme {
   --font-sans: "Noto Sans TC", "Segoe UI", sans-serif;
@@ -48,8 +49,33 @@
   td {
     overflow-wrap: break-word;
   }
-  pre {
-    overflow-wrap: anywhere;
+  article,
+  article section,
+  article p,
+  article li,
+  article div,
+  article dd,
+  article figcaption,
+  article td {
+    min-width: 0;
+  }
+  p:has(.katex),
+  li:has(.katex),
+  td:has(.katex),
+  figcaption:has(.katex),
+  dd:has(.katex) {
+    line-height: 2.45;
+    overflow-x: auto;
+  }
+  .katex {
+    color: inherit;
+    line-height: normal;
+    font-size: 1.08em;
+  }
+  .katex-display {
+    margin: 0.35em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

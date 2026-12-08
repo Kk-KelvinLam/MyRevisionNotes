@@ -60,9 +60,9 @@ function Shown({ items }: { items: ShownFormula[] }) {
           <div className="mt-2 overflow-x-auto py-2">
             <FormulaMath expr={item.expr} />
           </div>
-          <p lang="en" className="mt-2 max-w-[68ch] text-[1.0625rem] leading-[1.75]">{item.en}</p>
+          <p lang="en" className="mt-2 max-w-[68ch] text-[1.0625rem] leading-[1.75]"><MathText text={item.en} /></p>
           {mode === "parallel" ? (
-            <p lang="zh-Hant" className="mt-1 max-w-[68ch] border-l-2 border-line pl-3 text-[0.95rem] leading-[1.8] text-muted">{item.zh}</p>
+            <p lang="zh-Hant" className="mt-1 max-w-[68ch] border-l-2 border-line pl-3 text-[0.95rem] leading-[1.8] text-muted"><MathText text={item.zh} /></p>
           ) : null}
         </div>
       ))}
@@ -104,7 +104,7 @@ function DataTableView({ table }: { table: DataTable }) {
             <tr>
               {table.headers.map((header) => (
                 <th key={header} className="border-b border-line px-3 py-2 font-semibold whitespace-nowrap">
-                  {header}
+                  <MathText text={header} />
                 </th>
               ))}
             </tr>
@@ -113,8 +113,8 @@ function DataTableView({ table }: { table: DataTable }) {
             {table.rows.map((row) => (
               <tr key={row.join("|")}>
                 {row.map((cell, cellIndex) => (
-                  <td key={`${cellIndex}-${cell}`} className="border-b border-line px-3 py-2.5 align-top tabular-nums">
-                    {cell}
+                  <td key={`${cellIndex}-${cell}`} className="border-b border-line px-3 py-2.5 align-top">
+                    <MathText text={cell} />
                   </td>
                 ))}
               </tr>

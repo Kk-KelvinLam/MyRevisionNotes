@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MathText } from "@/components/formula-math";
 import { useGlossMode } from "@/lib/gloss-mode";
 
 const stroke = "currentColor";
@@ -440,9 +441,9 @@ export function SectionFigure({ id }: { id: string }) {
     <figure className="mt-5 max-w-lg">
       <div className="rounded-lg border border-line bg-paper px-2 py-2">{fig.node}</div>
       <figcaption className="mt-2 text-sm leading-relaxed text-muted">
-        <span lang="en">{fig.en}</span>
+        <span lang="en"><MathText text={fig.en} /></span>
         {mode === "parallel" ? (
-          <span lang="zh-Hant" className="mt-1 block leading-[1.75]">{fig.zh}</span>
+          <span lang="zh-Hant" className="mt-1 block leading-[1.75]"><MathText text={fig.zh} /></span>
         ) : null}
       </figcaption>
     </figure>

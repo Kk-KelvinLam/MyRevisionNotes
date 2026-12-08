@@ -46,7 +46,7 @@ function SheetPage() {
               {lecture.formulas.map((formula) => (
                 <li key={formula.name} className="overflow-x-auto py-2">
                   <span className="mb-1 block text-xs font-semibold tracking-wide text-accent">{formula.name}</span>
-                  <FormulaMath expr={formula.expr} inline />
+                  <FormulaMath expr={formula.expr} />
                 </li>
               ))}
             </ul>
