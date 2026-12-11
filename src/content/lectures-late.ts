@@ -618,6 +618,7 @@ export const lateLectures: Lecture[] = [
         id: "plots",
         title: "五種基本圖",
         exam: true,
+        figures: ["boxplot", "histshape", "samebox", "quantileplot", "qqplot", "scattercorr"],
         paragraphs: [
           "五張圖回答不同的問題，不要用錯。箱線圖看分散和離群。直方圖看形狀：一個峰、是否對稱、尾巴偏哪一邊。分位數圖看「有百分之幾的數據不大於這個值」。Q-Q 圖把兩組的分位數對着畫，看是否接近一條直線。散點圖看兩個變數是否一起變，以及往右上還是往右下。",
         ],
@@ -644,6 +645,7 @@ export const lateLectures: Lecture[] = [
         id: "skew",
         title: "偏度同 Bowley",
         exam: true,
+        figure: "skewboxes",
         paragraphs: [
           "偏度看的是長尾巴在哪一邊，不是高峰在哪一邊。正偏：尾巴在右，也就是大值那側。負偏：尾巴在左。箱線圖的盒子和鬚可以一眼看出哪一邊比較長。",
         ],
@@ -667,6 +669,7 @@ export const lateLectures: Lecture[] = [
       {
         id: "moreviz",
         title: "高維同複雜關係",
+        figures: ["parallel", "scattermatrix", "pixels", "stacking"],
         paragraphs: [
           "兩個變數可以畫一張散點圖。欄位再多，一張平面圖就畫不完，所以改成每一對變數一小張，或者每個變數一條豎軸。這些圖要識得認。考試通常不會叫你背繪圖步驟。",
         ],
@@ -692,6 +695,7 @@ export const lateLectures: Lecture[] = [
         id: "why",
         title: "點解降維",
         exam: true,
+        figure: "widematrix",
         paragraphs: [
           "欄位上千時你畫不出來，兩個點的距離也容易被雜訊欄拉歪。降維是把高維數據變到低維，同時留下有用的結構。用途：畫得出來、省計算同儲存、避開高維稀疏、減噪、做下一步分析之前的中間步。",
           "投影片用乘法說明欄位有多貴。50000 份文件、字典 10000 個詞，TF-IDF 是 50000 × 10000 = 500,000,000 個數。每個實數 4 bytes，就要 2,000,000,000 bytes。每個數讀一次，就是 5 億次讀取。一張 1920×1080 的圖有 2,073,600 個像素。n 個點的鄰接矩陣是 n×n，其中只有 m 個位置非零。",
@@ -713,6 +717,7 @@ export const lateLectures: Lecture[] = [
         id: "pca",
         title: "PCA 五步（課堂數字）",
         exam: true,
+        figures: ["heightvar", "pcapoints"],
         paragraphs: [
           "PCA 找數據拉得最長的方向，把每個點投影到那條線上，兩個數字就變成一個。它是無監督的：不用標籤。它是線性的：只做加權相加，不做彎曲。目標是用盡量少的維度解釋變異，也就是點散開的程度。下面五步要按次序做：先減平均，再算共變異，再由大到細排特徵值，留下最大的那條方向，最後才投影。",
           "投影片先用身高 160、165、170、175、178 教變異。和是 848，平均是 848/5 = 169.6。離差是 −9.6、−4.6、0.4、5.4、8.4。平方和是 92.16 + 21.16 + 0.16 + 29.16 + 70.56 = 213.2。樣本變異除以 n−1 = 4，所以 213.2/4 = 53.3。五個年齡若都是 21，離差全是 0，變異是 0。53.3 會再出現在共變異矩陣的右下角，但年齡不是下面那組 (X1, X2)。",
