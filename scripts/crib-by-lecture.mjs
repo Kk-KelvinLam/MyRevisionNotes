@@ -228,6 +228,11 @@ const html = `<!DOCTYPE html>
         <p><b>TF-IDF query</b> stays raw. Weighting the query as well makes every cosine 1. That reading is wrong.</p>
         <p><b>Bias 0 is not accuracy.</b> Errors +3, −1, −2 sum to 0, so bias is 0. The absolute sum is 6, so MAD is 2. A series is a trend, a repeating season, and an irregular leftover. Naïve, moving average, and SES estimate a level. They do not fit a rising line.</p>
       </article>
+      <article>
+        <h2>10 · Determinant</h2>
+        <p><b>Formula.</b> For ${eq("[[a,b],[c,d]]")}, ${eq("\\det=ad-bc")}. Eigenvalues solve ${eq("\\det(A-\\lambda I)=0")}, which for 2×2 is ${eq("\\lambda^2-(a+d)\\lambda+(ad-bc)=0")}.</p>
+        <p><b>Example.</b> Drill matrix [[0, 1], [−2, −3]]. Then det(A−λI) = (−λ)(−3−λ) − (1)(−2) = λ² + 3λ + 2 = 0, so λ = −1 or −2. On the covariance, λ² − 104.6λ + 178.9875 = 0. Roots stay ≈ 1.74 and 102.86. The first component is the larger root.</p>
+      </article>
     </div>
   </div>
   <div class="foot"><span>Exam sheet. Slide numbers are unlabelled. A worked example says so.</span><span>Side B · lectures 7–11</span></div>
