@@ -19,11 +19,11 @@ function PracticePage() {
       <h1 lang="en" className="font-display text-[clamp(1.85rem,1.2rem+2vw,2.5rem)] leading-[1.1]">Practice</h1>
       {parallel ? <p lang="zh-Hant" className="text-sm leading-[1.75] text-muted">練習台</p> : null}
       <p lang="en" className="mt-2 max-w-2xl">
-        A new set in the same three sections as the sample paper. The task in each question is the one in the paper. The documents, tables, and numbers are different. An answer follows the paper’s own working, and nothing is added.
+        The three sections follow the sample paper’s format, not its questions. Section 1 is multiple-select across the course: every correct option, or the mark is zero. Sections 2 and 3 use new numbers.
       </p>
       {parallel ? (
         <p lang="zh-Hant" className="mt-1 max-w-2xl text-[0.95rem] leading-[1.75] text-muted">
-          新的一套，三個 section 同 sample paper。每題考的還是卷上那一題，文件、表同數字換了。答案只跟卷的做法，不加卷上沒有的內容。
+          三種題型參考 sample paper，但不是同一題。第一組是全課的多選，要選齊。第二、三組用新數字。
         </p>
       ) : null}
       <div className="no-print mt-5 flex flex-wrap gap-2">
@@ -53,13 +53,13 @@ function PracticePage() {
         {tab === "s2" ? (
           <Worked
             items={shortAnswers}
-            note="Section 2 of the sample paper. Give the description or the calculation the question asks for. The working is the paper’s working."
+            note="Short answers. Some ask for a definition, some for a short calculation. The numbers are not the ones in the lectures or in the sample paper."
           />
         ) : null}
         {tab === "s3" ? (
           <Worked
             items={comprehensive}
-            note="Section 3 of the sample paper. Two parts share one setting. Round each activation to the nearest integer before the next layer, as the paper does."
+            note="Two parts share one setting. Show both parts. Round a sigmoid to the nearest integer before the next layer uses it."
           />
         ) : null}
         {tab === "calc" ? <Calculators /> : null}
