@@ -67,9 +67,18 @@ export type QuizItem = {
   lecture: string;
   prompt: string;
   options: string[];
-  answer: number;
+  answers: number[];
   why: string;
   whyZh: string;
+};
+
+export type WorkedItem = {
+  id: string;
+  lecture: string;
+  title: string;
+  prompt: string;
+  steps: string;
+  stepsZh: string;
 };
 
 export type GlossSection = {

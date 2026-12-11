@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MathText } from "@/components/formula-math";
 import { Shell } from "@/components/shell";
-import { quiz } from "@/content/quiz";
+import { quiz, worked } from "@/content/quiz";
 import { useGlossMode } from "@/lib/gloss-mode";
 import { loadProgress, saveProgress } from "@/lib/progress";
 import { cn } from "@/lib/cn";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 export const Route = createFileRoute("/practice")({ component: PracticePage });
 
 function PracticePage() {
-  const [tab, setTab] = useState<"calc" | "quiz">("calc");
+  const [tab, setTab] = useState<"calc" | "quiz" | "worked">("quiz");
   const { mode } = useGlossMode();
   const parallel = mode === "parallel";
   return (
@@ -19,18 +19,19 @@ function PracticePage() {
       <h1 lang="en" className="font-display text-[clamp(1.85rem,1.2rem+2vw,2.5rem)] leading-[1.1]">Practice</h1>
       {parallel ? <p lang="zh-Hant" className="text-sm leading-[1.75] text-muted">練習台</p> : null}
       <p lang="en" className="mt-2 max-w-2xl">
-        Calculators follow the lecture formulae. Questions are in English. A Chinese note sits under each explanation when EN + 中 is on.
+        Calculators follow the lecture formulae, but they open on new numbers. Select-all questions match the sample paper: every correct option, no partial marks. The worked questions use fresh numbers, not the tables in the lectures.
       </p>
       {parallel ? (
         <p lang="zh-Hant" className="mt-1 max-w-2xl text-[0.95rem] leading-[1.75] text-muted">
-          計算跟課堂公式。選擇題是英文。開住 EN + 中 時，解釋下面附中文。
+          計算機跟課堂公式，但預設是新數字。選擇題跟 sample paper：要選齊所有正確選項，沒有部分分。計算題用新例子，不是課堂那幾張表。
         </p>
       ) : null}
       <div className="no-print mt-5 flex gap-2">
         {(
           [
+            ["quiz", "Select all"],
+            ["worked", "Worked"],
             ["calc", "Calculators"],
-            ["quiz", "MCQ"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -46,7 +47,9 @@ function PracticePage() {
           </button>
         ))}
       </div>
-      <div className="mt-6">{tab === "calc" ? <Calculators /> : <Quiz />}</div>
+      <div className="mt-6">
+        {tab === "calc" ? <Calculators /> : tab === "worked" ? <Worked /> : <Quiz />}
+      </div>
     </Shell>
   );
 }
@@ -124,8 +127,8 @@ function Calculators() {
 }
 
 function VectorLab() {
-  const [a, setA] = useState("1, 1, 5, 0, 1");
-  const [b, setB] = useState("1, 1, 1, 0, 1");
+  const [a, setA] = useState("2, 0, 1");
+  const [b, setB] = useState("1, 3, 0");
   const result = useMemo(() => {
     const va = parseNums(a);
     const vb = parseNums(b);
@@ -154,15 +157,15 @@ function VectorLab() {
   );
 }
 
-const TERMS = ["quiet", "cheap", "hotel", "noise", "nice"];
+const TERMS = ["bus", "rain", "late", "seat"];
 
 function TfidfLab() {
   const [tf, setTf] = useState([
-    [1, 1, 5, 0, 1],
-    [1, 0, 1, 0, 1],
-    [0, 1, 2, 1, 0],
+    [2, 1, 0, 1],
+    [0, 2, 1, 0],
+    [1, 0, 1, 2],
   ]);
-  const [query, setQuery] = useState([1, 1, 1, 0, 1]);
+  const [query, setQuery] = useState([1, 1, 0, 1]);
 
   const model = useMemo(() => {
     const n = tf.length;
@@ -181,7 +184,7 @@ function TfidfLab() {
   return (
     <Panel title="TF-IDF, three documents" zh="三份文件">
       <p className="text-sm leading-[2.2] text-muted">
-        <MathText text="$idf = log_2(N / df)$. The default is the lecture matrix. Changing a tf recomputes immediately." />
+        <MathText text="$idf = log_2(N / df)$. The default counts are a new example, not the lecture’s hotel table. Edit a cell and the weights update." />
       </p>
       <div className="min-w-0 max-w-full overflow-x-auto">
         <table className="w-full text-sm tabular-nums">
@@ -246,9 +249,9 @@ function TfidfLab() {
 
 function AssociationLab() {
   const { mode } = useGlossMode();
-  const [raw, setRaw] = useState("A,B,C\nA,C\nA,D\nB,E,F");
-  const [left, setLeft] = useState("A");
-  const [right, setRight] = useState("C");
+  const [raw, setRaw] = useState("p,q\np,q,r\nq,r\np,s");
+  const [left, setLeft] = useState("p,q");
+  const [right, setRight] = useState("r");
   const result = useMemo(() => {
     const tx = raw
       .split("\n")
@@ -316,10 +319,10 @@ function entropy(yes: number, no: number) {
 }
 
 function GainLab() {
-  const [parent, setParent] = useState({ yes: 3, no: 7 });
+  const [parent, setParent] = useState({ yes: 4, no: 4 });
   const [kids, setKids] = useState([
-    { name: "Yes", yes: 0, no: 3 },
-    { name: "No", yes: 3, no: 4 },
+    { name: "Red", yes: 3, no: 1 },
+    { name: "Blue", yes: 1, no: 3 },
   ]);
 
   const parentH = entropy(parent.yes, parent.no);
@@ -405,7 +408,7 @@ function GainLab() {
 
 function GradientLab() {
   const { mode } = useGlossMode();
-  const [rows, setRows] = useState("1,2\n2,4\n3,5");
+  const [rows, setRows] = useState("1,3\n2,2\n4,6");
   const [theta0, setTheta0] = useState("0");
   const [theta1, setTheta1] = useState("0");
   const [alpha, setAlpha] = useState("0.1");
@@ -468,8 +471,8 @@ function GradientLab() {
 }
 
 function AmdahlLab() {
-  const [serial, setSerial] = useState("0.2");
-  const [processors, setProcessors] = useState("4");
+  const [serial, setSerial] = useState("0.1");
+  const [processors, setProcessors] = useState("5");
   const s = Number(serial);
   const p = Number(processors);
   const speed = s >= 0 && s <= 1 && p > 0 ? 1 / (s + (1 - s) / p) : NaN;
@@ -488,7 +491,7 @@ function AmdahlLab() {
 }
 
 function ForecastLab() {
-  const [series, setSeries] = useState("10, 12, 16, 13, 17, 19");
+  const [series, setSeries] = useState("8, 11, 9, 14, 12");
   const [window, setWindow] = useState("3");
   const values = parseNums(series);
   const k = Number(window);
@@ -541,22 +544,40 @@ function BowleyLab() {
   );
 }
 
+function sameAnswers(picked: number[] | undefined, answers: number[]) {
+  if (!picked || picked.length !== answers.length) return false;
+  const left = [...picked].sort((a, b) => a - b);
+  const right = [...answers].sort((a, b) => a - b);
+  return left.every((value, index) => value === right[index]);
+}
+
 function Quiz() {
-  const [picked, setPicked] = useState<Record<string, number>>({});
+  const [picked, setPicked] = useState<Record<string, number[]>>({});
   const [submitted, setSubmitted] = useState(false);
   const [best, setBest] = useState(0);
   const { mode } = useGlossMode();
   const parallel = mode === "parallel";
 
   useEffect(() => {
-    setBest(loadProgress().quizBest);
+    const stored = loadProgress().quizBest;
+    setBest(stored > quiz.length ? 0 : stored);
   }, []);
 
-  const score = quiz.reduce((sum, item) => sum + (picked[item.id] === item.answer ? 1 : 0), 0);
+  const score = quiz.reduce((sum, item) => sum + (sameAnswers(picked[item.id], item.answers) ? 1 : 0), 0);
+  const ready = quiz.every((item) => (picked[item.id]?.length ?? 0) > 0);
+
+  function toggle(id: string, optionIndex: number) {
+    const current = picked[id] ?? [];
+    const next = current.includes(optionIndex)
+      ? current.filter((value) => value !== optionIndex)
+      : [...current, optionIndex];
+    setPicked({ ...picked, [id]: next });
+  }
 
   function finish() {
     const current = loadProgress();
-    const nextBest = Math.max(current.quizBest, score);
+    const prior = current.quizBest > quiz.length ? 0 : current.quizBest;
+    const nextBest = Math.max(prior, score);
     saveProgress({ ...current, quizBest: nextBest, quizAttempts: current.quizAttempts + 1 });
     setBest(nextBest);
     setSubmitted(true);
@@ -565,46 +586,50 @@ function Quiz() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted">
-        {quiz.length} questions · best {best}/{quiz.length}
-        {submitted ? ` · this try ${score}/${quiz.length}` : ""}
+        {quiz.length} questions. Tick every correct option. A question scores only if the set matches. Best {best}/{quiz.length}
+        {submitted ? `. This try ${score}/${quiz.length}` : ""}
       </p>
       {quiz.map((item, index) => {
-        const choice = picked[item.id];
+        const choice = picked[item.id] ?? [];
+        const letters = item.answers.map((optionIndex) => "ABCD"[optionIndex]).join("");
         return (
           <fieldset key={item.id} className="rounded-lg border border-line bg-card p-4">
             <legend className="px-1 text-sm font-semibold">
               {index + 1}. Lec {item.lecture}
             </legend>
-            <p className="mt-2">{item.prompt}</p>
+            <p className="mt-2 leading-[2.2]"><MathText text={item.prompt} /></p>
             <div className="mt-3 space-y-2">
               {item.options.map((option, optionIndex) => {
-                const show = submitted && choice !== undefined;
-                const correct = optionIndex === item.answer;
-                const selected = choice === optionIndex;
+                const selected = choice.includes(optionIndex);
+                const correct = item.answers.includes(optionIndex);
                 return (
                   <label
                     key={option}
                     className={cn(
-                      "flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2",
-                      show && correct && "border-accent bg-paper",
-                      show && selected && !correct && "border-stamp",
-                      !show && "border-line",
+                      "flex min-h-11 items-start gap-3 rounded-lg border px-3 py-2",
+                      submitted && correct && "border-accent bg-paper",
+                      submitted && selected && !correct && "border-stamp",
+                      !submitted && "border-line",
                     )}
                   >
                     <input
-                      type="radio"
-                      name={item.id}
+                      type="checkbox"
+                      className="mt-1"
                       checked={selected}
-                      onChange={() => setPicked({ ...picked, [item.id]: optionIndex })}
+                      onChange={() => toggle(item.id, optionIndex)}
                       disabled={submitted}
                     />
-                    <span><MathText text={option} /></span>
+                    <span className="leading-[2.2]">
+                      <span className="mr-2 font-semibold">{"ABCD"[optionIndex]}.</span>
+                      <MathText text={option} />
+                    </span>
                   </label>
                 );
               })}
             </div>
-            {submitted && choice !== undefined ? (
+            {submitted ? (
               <div className="mt-3 space-y-2 text-sm">
+                <p className="font-semibold">Answer {letters}</p>
                 <p lang="en" className="leading-[2.2]"><MathText text={item.why} /></p>
                 {parallel ? (
                   <p lang="zh-Hant" className="text-[0.95rem] leading-[1.75] text-muted"><MathText text={item.whyZh} /></p>
@@ -618,7 +643,7 @@ function Quiz() {
         <button
           type="button"
           onClick={finish}
-          disabled={Object.keys(picked).length < quiz.length}
+          disabled={!ready}
           className="min-h-11 rounded-lg bg-accent px-4 font-semibold text-accent-fg disabled:opacity-50"
         >
           Check answers
@@ -635,6 +660,42 @@ function Quiz() {
           Try again
         </button>
       )}
+    </div>
+  );
+}
+
+function Worked() {
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const { mode } = useGlossMode();
+  const parallel = mode === "parallel";
+  return (
+    <div className="space-y-4">
+      <p className="max-w-2xl text-sm text-muted">
+        Same shape as the sample paper’s short answers: show the steps, then the result. None of these tables is copied from a lecture.
+      </p>
+      {worked.map((item, index) => (
+        <article key={item.id} className="rounded-lg border border-line bg-card p-4">
+          <p className="text-sm font-semibold">
+            {index + 1}. Lec {item.lecture} · {item.title}
+          </p>
+          <p className="mt-2 leading-[2.2]"><MathText text={item.prompt} /></p>
+          <button
+            type="button"
+            className="mt-3 min-h-11 rounded-lg border border-line px-3 text-sm font-semibold"
+            onClick={() => setOpen({ ...open, [item.id]: !open[item.id] })}
+          >
+            {open[item.id] ? "Hide steps" : "Show steps"}
+          </button>
+          {open[item.id] ? (
+            <div className="mt-3 space-y-2 text-sm">
+              <p lang="en" className="leading-[2.2]"><MathText text={item.steps} /></p>
+              {parallel ? (
+                <p lang="zh-Hant" className="text-[0.95rem] leading-[1.75] text-muted"><MathText text={item.stepsZh} /></p>
+              ) : null}
+            </div>
+          ) : null}
+        </article>
+      ))}
     </div>
   );
 }
