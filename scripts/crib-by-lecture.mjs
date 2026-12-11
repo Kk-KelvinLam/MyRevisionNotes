@@ -146,11 +146,15 @@ const html = `<!DOCTYPE html>
         <h2>6 · The derivative with no neuron</h2>
         <p><b>Formula.</b> ${eq("\\tfrac{d}{dx}\\big[\\tfrac12(x-5)^2\\big]=x-5")}.</p>
         <p><b>Example.</b> At x = 7 the slope is 2. Step to 7.1 and the function rises by 0.205, and 0.205 / 0.1 ≈ 2.05. The slope and the rise-over-run are the same idea.</p>
-        <p><b>Concept.</b> Bias is a wrong shape, such as forcing a straight line. Variance is a model that changes a lot when the training rows change a little. Underfit on the slide is met with more data or a more powerful model. Overfit is met with feature selection or regularization. Do not swap those two remedies.</p>
+      </article>
+      <article>
+        <h2>6 · The slide’s graph</h2>
+        <p><b>Forward.</b> ${eq("w_0,\\,w_1,\\,x_1 \\xrightarrow{g} z \\xrightarrow{f} a \\xrightarrow{L} J")}, and ${eq("y")} also enters ${eq("L")}. ${eq("g")} is the sum: ${eq("z=w_0+w_1 x_1")}. ${eq("f")} is the activation: ${eq("a=\\sigma(z)")}. ${eq("L")} is the cost of ${eq("a")} and ${eq("y")}.</p>
+        <p><b>Backward.</b> ${eq("\\partial J/\\partial w_1=(\\partial J/\\partial a)(\\partial a/\\partial z)(\\partial z/\\partial w_1)")}. Multiply. Do not add. ${eq("\\partial z/\\partial w_1=x_1")}, ${eq("\\partial z/\\partial w_0=1")}. For ${eq("\\tfrac12(a-y)^2")}, ${eq("\\partial J/\\partial a=a-y")}. Sigmoid: ${eq("\\partial a/\\partial z=a(1-a)")}. Two layers: reuse ${eq("\\partial J/\\partial z")} from the output. The slide calls that “avoid repeated calculation”.</p>
       </article>
       <article>
         <h2>5 · Read the nearest copy</h2>
-        <p><b>Example.</b> A 150MB file with 64MB blocks is three blocks: 64 + 64 + 22. Ask the NameNode where the block is. The bytes come from the nearest DataNode. They do not pass through the NameNode. If that node fails, read another replica. A slow task can be started again on another node. You do not write the lock.</p>
+        <p><b>Example.</b> A 150MB file, 64MB blocks: 64 + 64 + 22. Bytes come from the nearest DataNode, not through the NameNode. If it fails, read another replica. A slow task is rerun. You do not write the lock.</p>
       </article>
     </div>
   </div>

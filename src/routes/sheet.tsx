@@ -26,7 +26,7 @@ function SheetPage() {
           ) : null}
         </div>
         <a
-          href="/COMP5434-by-lecture.pdf?v=5"
+          href="/COMP5434-by-lecture.pdf?v=6"
           className="no-print inline-flex min-h-11 items-center rounded-lg border border-line bg-card px-4 font-semibold"
         >
           By-lecture PDF
