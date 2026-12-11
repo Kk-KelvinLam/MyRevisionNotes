@@ -112,6 +112,10 @@ const html = `<!DOCTYPE html>
         <p class="warn">Lecture 10’s variance divides by n−1. This z-score divides by n. Use the divisor the question names.</p>
         <p><b>Concept.</b> A tree is easy to read and can be grown in parallel. kNN looks at a few neighbours only, so noise and outliers move the vote. Naïve Bayes still runs when the table is small, and it is fast. The cost is the independence assumption.</p>
       </article>
+      <article>
+        <h2>2 · One k-means step</h2>
+        <p><b>Example.</b> Worked, not a slide figure. Centres start at (1, 1) and (7, 6). Euclidean. A (1, 1) and B (2, 1) stay with the first centre. C (6, 5) and D (7, 6) go to the second. New centres: (1.5, 1) and (6.5, 5.5). Stop when the centres barely move. You must give k first. The first centres change the result. The clusters come out roughly round and similar in size.</p>
+      </article>
     </div>
     <div>
       ${lec(
@@ -143,6 +147,10 @@ const html = `<!DOCTYPE html>
         <p><b>Formula.</b> ${eq("\\tfrac{d}{dx}\\big[\\tfrac12(x-5)^2\\big]=x-5")}.</p>
         <p><b>Example.</b> At x = 7 the slope is 2. Step to 7.1 and the function rises by 0.205, and 0.205 / 0.1 ≈ 2.05. The slope and the rise-over-run are the same idea.</p>
         <p><b>Concept.</b> Bias is a wrong shape, such as forcing a straight line. Variance is a model that changes a lot when the training rows change a little. Underfit on the slide is met with more data or a more powerful model. Overfit is met with feature selection or regularization. Do not swap those two remedies.</p>
+      </article>
+      <article>
+        <h2>5 · Read the nearest copy</h2>
+        <p><b>Example.</b> A 150MB file with 64MB blocks is three blocks: 64 + 64 + 22. Ask the NameNode where the block is. The bytes come from the nearest DataNode. They do not pass through the NameNode. If that node fails, read another replica. A slow task can be started again on another node. You do not write the lock.</p>
       </article>
     </div>
   </div>
@@ -180,6 +188,10 @@ const html = `<!DOCTYPE html>
         "Bill by time, volume, or bandwidth.",
         "<span class=\"warn\">On the slide, Type 1 is Oracle VM, Sun xVM, VirtualLogic VLX. The Type 2 list includes containers, Microsoft Hyper-V, VMware Fusion, Virtual Server, Windows Virtual PC, and VMware Workstation.</span> Outside this course Hyper-V is usually Type 1, and a container is not a hypervisor. In the exam, follow the slide. IDaaS: SSO is one credential for several internal systems. Disable the account on the authentication server when the person leaves. OpenID uses one external account on many sites. NaaS hands you routing, a virtual network, and bandwidth. The provider maintains them. The largest challenge is security and privacy. Encryption stops the other guest reading your bytes. A separate virtual network stops it opening your port. Do not trust the neighbour because it shares the host. Vendor lock-in is an API that exists only on this vendor. Interoperability means calling the other vendor through a complicated web service. Bandwidth is the expensive part of moving a large training set. If the vendor is down, you are down. A worked bill, not a slide table: owning the peak is 20×24×30 = 14400 server-hours. The cloud plan is 2×24×30 + 18×3 = 1494, about 10%, not 1%. Three hours at 2 dollars is 6 dollars.",
       )}
+      <article>
+        <h2>7 · Jaccard, restart, Dijkstra</h2>
+        <p><b>Example.</b> N(u) = {a, b, c}, N(v) = {b, c, d}. Intersection 2, union 4, Jaccard = 0.5. Ordinary PageRank spreads the restart over every vertex. Personalized PageRank sends that whole restart back to the source you named. Dijkstra, worked and not a slide figure: A→B 1, A→C 4, B→C 1, C→D 1. From A the final distances are 0, 1, 2, 3. A distance is final when that vertex is extracted. A negative edge: do not use Dijkstra.</p>
+      </article>
     </div>
     <div>
       ${lec(
@@ -207,6 +219,7 @@ const html = `<!DOCTYPE html>
         <p><b>s and the first PC.</b> s is the serial fraction, not the parallel fraction. The first component is the large eigenvalue, which the slide numbers λ2.</p>
         <p><b>Heartbeat</b> detects a failed node. It does not detect load imbalance. Load balance cuts running time. The Secondary NameNode checkpoints. It is not a hot standby.</p>
         <p><b>TF-IDF query</b> stays raw. Weighting the query as well makes every cosine 1. That reading is wrong.</p>
+        <p><b>Bias 0 is not accuracy.</b> Errors +3, −1, −2 sum to 0, so bias is 0. The absolute sum is 6, so MAD is 2. A series is a trend, a repeating season, and an irregular leftover. Naïve, moving average, and SES estimate a level. They do not fit a rising line.</p>
       </article>
     </div>
   </div>
