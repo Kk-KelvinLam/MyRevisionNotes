@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MathText } from "@/components/formula-math";
 import { Shell } from "@/components/shell";
-import { quiz, worked } from "@/content/quiz";
+import { comprehensive, quiz, shortAnswers } from "@/content/quiz";
 import { useGlossMode } from "@/lib/gloss-mode";
 import { loadProgress, saveProgress } from "@/lib/progress";
 import { cn } from "@/lib/cn";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 export const Route = createFileRoute("/practice")({ component: PracticePage });
 
 function PracticePage() {
-  const [tab, setTab] = useState<"calc" | "quiz" | "worked">("quiz");
+  const [tab, setTab] = useState<"calc" | "s1" | "s2" | "s3">("s1");
   const { mode } = useGlossMode();
   const parallel = mode === "parallel";
   return (
@@ -19,18 +19,19 @@ function PracticePage() {
       <h1 lang="en" className="font-display text-[clamp(1.85rem,1.2rem+2vw,2.5rem)] leading-[1.1]">Practice</h1>
       {parallel ? <p lang="zh-Hant" className="text-sm leading-[1.75] text-muted">練習台</p> : null}
       <p lang="en" className="mt-2 max-w-2xl">
-        Calculators follow the lecture formulae, but they open on new numbers. Select-all questions match the sample paper: every correct option, no partial marks. The worked questions use fresh numbers, not the tables in the lectures.
+        A new set in the same three sections as the sample paper. The task in each question is the one in the paper. The documents, tables, and numbers are different. An answer follows the paper’s own working, and nothing is added.
       </p>
       {parallel ? (
         <p lang="zh-Hant" className="mt-1 max-w-2xl text-[0.95rem] leading-[1.75] text-muted">
-          計算機跟課堂公式，但預設是新數字。選擇題跟 sample paper：要選齊所有正確選項，沒有部分分。計算題用新例子，不是課堂那幾張表。
+          新的一套，三個 section 同 sample paper。每題考的還是卷上那一題，文件、表同數字換了。答案只跟卷的做法，不加卷上沒有的內容。
         </p>
       ) : null}
-      <div className="no-print mt-5 flex gap-2">
+      <div className="no-print mt-5 flex flex-wrap gap-2">
         {(
           [
-            ["quiz", "Select all"],
-            ["worked", "Worked"],
+            ["s1", "1 · Select"],
+            ["s2", "2 · Short"],
+            ["s3", "3 · Calculation"],
             ["calc", "Calculators"],
           ] as const
         ).map(([id, label]) => (
@@ -48,7 +49,20 @@ function PracticePage() {
         ))}
       </div>
       <div className="mt-6">
-        {tab === "calc" ? <Calculators /> : tab === "worked" ? <Worked /> : <Quiz />}
+        {tab === "s1" ? <Quiz /> : null}
+        {tab === "s2" ? (
+          <Worked
+            items={shortAnswers}
+            note="Section 2 of the sample paper. Give the description or the calculation the question asks for. The working is the paper’s working."
+          />
+        ) : null}
+        {tab === "s3" ? (
+          <Worked
+            items={comprehensive}
+            note="Section 3 of the sample paper. Two parts share one setting. Round each activation to the nearest integer before the next layer, as the paper does."
+          />
+        ) : null}
+        {tab === "calc" ? <Calculators /> : null}
       </div>
     </Shell>
   );
@@ -586,7 +600,7 @@ function Quiz() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted">
-        {quiz.length} questions. Tick every correct option. A question scores only if the set matches. Best {best}/{quiz.length}
+        {quiz.length} questions. One or more options can be correct. The question scores only when every correct option is ticked and no wrong option is ticked. Best {best}/{quiz.length}
         {submitted ? `. This try ${score}/${quiz.length}` : ""}
       </p>
       {quiz.map((item, index) => {
@@ -595,7 +609,7 @@ function Quiz() {
         return (
           <fieldset key={item.id} className="rounded-lg border border-line bg-card p-4">
             <legend className="px-1 text-sm font-semibold">
-              {index + 1}. Lec {item.lecture}
+              {index + 1}. Multiple-select
             </legend>
             <p className="mt-2 leading-[2.2]"><MathText text={item.prompt} /></p>
             <div className="mt-3 space-y-2">
@@ -664,19 +678,17 @@ function Quiz() {
   );
 }
 
-function Worked() {
+function Worked({ items, note }: { items: typeof shortAnswers; note: string }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const { mode } = useGlossMode();
   const parallel = mode === "parallel";
   return (
     <div className="space-y-4">
-      <p className="max-w-2xl text-sm text-muted">
-        Same shape as the sample paper’s short answers: show the steps, then the result. None of these tables is copied from a lecture.
-      </p>
-      {worked.map((item, index) => (
+      <p className="max-w-2xl text-sm text-muted">{note}</p>
+      {items.map((item, index) => (
         <article key={item.id} className="rounded-lg border border-line bg-card p-4">
           <p className="text-sm font-semibold">
-            {index + 1}. Lec {item.lecture} · {item.title}
+            {index + 1}. {item.title}
           </p>
           <p className="mt-2 leading-[2.2]"><MathText text={item.prompt} /></p>
           <button

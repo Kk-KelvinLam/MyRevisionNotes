@@ -4,318 +4,177 @@ export const quiz: QuizItem[] = [
   {
     id: "s1",
     lecture: "1",
-    prompt: "Which statements about feature scaling are TRUE?",
+    prompt: "Which of the following about feature scaling is/are TRUE?",
     options: [
-      "Normalization rescales values into a similar range, for example [0, 1].",
-      "Scaling to a range, as on the salary slide, can leave a negative result.",
-      "Log scaling is meant for values that vary over a wide or exponential range.",
-      "Clipping sets a minimum and a maximum so an outlier does not dominate.",
+      "Normalization rescales values so that they lie in a similar range.",
+      "Scaling to a range does not produce negative results.",
+      "Log scaling is a poor method when the values cover a wide range.",
+      "Clipping avoids outliers by fixing a minimum and a maximum.",
     ],
-    answers: [0, 2, 3],
-    why: "The slide’s scaled salaries are 0, 0.333, and 1, so that range method does not produce negatives. Log scaling is exactly for a wide range. Clipping is the min/max cut.",
-    whyZh: "投影片把薪金縮到 0、0.333、1，這種 range 方法不會得出負數。Log scaling 就是為闊範圍而設。Clipping 是用最小同最大值切走離群。",
+    answers: [0, 1, 3],
+    why: "Answer ABD. Log scaling is used to process data that varies over a wide range, so C is false. The paper refers this point to the Week 1 slides.",
+    whyZh: "答案 ABD。Log scaling 是用來處理變化範圍很大的數據，所以 C 不對。卷上這點叫你看 Week 1 的投影片。",
   },
   {
     id: "s2",
     lecture: "1",
-    prompt: "A timestamp on these slides is which attribute type?",
-    options: ["Nominal", "Binary", "Ordinal", "Numerical, because you may subtract two times"],
-    answers: [2],
-    why: "The slide treats a timestamp as ordinal: there is an order, but the gap is not an arithmetic distance you may average.",
-    whyZh: "投影片把 timestamp 當 ordinal：有次序，但間距不是可以拿來平均的算術距離。",
+    prompt: "Which of the following about overfitting and underfitting is/are FALSE?",
+    options: [
+      "Deleting some columns is a way to fix underfitting.",
+      "With overfitting, test error falls at first and then rises as the model becomes more complex.",
+      "Underfitting means the trained model does not fit the data well enough.",
+      "A more complex model is a way to fix overfitting.",
+    ],
+    answers: [0, 3],
+    why: "Answer AD. The paper says underfitting means the training data is not sufficient, so deleting columns removes still more data and A is false. Overfitting means the model is already too complex, so a more complex model does not fix it and D is false.",
+    whyZh: "答案 AD。卷上寫 underfitting 是訓練數據不夠，刪欄會再減少數據，所以 A 錯。Overfitting 是模型已經太複雜，不能再用更複雜的模型去解，所以 D 錯。",
   },
   {
     id: "s3",
-    lecture: "6",
-    prompt: "Which statements about underfitting and overfitting are FALSE?",
+    lecture: "2",
+    prompt: "Which of the following about TF-IDF is/are TRUE?",
     options: [
-      "Deleting columns is a way to fix underfitting.",
-      "Underfitting means the trained model does not fit the data well enough.",
-      "Overfitting is fixed by switching to a more complex model.",
-      "The slide’s remedies for overfitting are feature selection or regularization.",
+      "TF of a word is how many times it occurs in the whole collection.",
+      "TF-IDF states how important a word is in one document and in the collection.",
+      "A small IDF means the word is not rare in the collection.",
+      "TF-IDF is the best weighting for the words in a collection.",
     ],
-    answers: [0, 2],
-    why: "Underfitting on the slide is fixed by more data or a more powerful model. Deleting columns makes the fit worse, and a more complex model makes overfitting worse.",
-    whyZh: "投影片對 underfitting 的做法是更多數據，或者更強的模型。刪欄會更欠擬合；更複雜的模型會加重 overfitting。",
+    answers: [1, 2],
+    why: "Answer BC. The paper says TF is the importance of a word in a document, not in the collection, and a count inside one document is only one way to calculate it, so A is false. TF-IDF is one way to build a document vector, not the only way, so D is false.",
+    whyZh: "答案 BC。卷上寫 TF 是一個詞在一份文件裡的重要程度，不是在整個文集裡，而且文件內的次數只是其中一種計法，所以 A 錯。TF-IDF 只是產生文件向量的其中一種方法，所以 D 錯。",
   },
   {
     id: "s4",
-    lecture: "2",
-    prompt: "Which statements about TF-IDF are TRUE?",
+    lecture: "3",
+    prompt: "Which of the following statements is/are TRUE?",
     options: [
-      "TF is about one document. It is not the count of the word across the whole collection.",
-      "If idf = $log_2(N / df)$ and the word is in every document, IDF is 0.",
-      "A small IDF means the word is rare.",
-      "TF-IDF is the only acceptable way to weight words.",
+      "One training set can produce only one decision tree.",
+      "kNN is very sensitive to k.",
+      "Naïve Bayes cannot classify more than two classes.",
+      "kNN is only for two classes.",
     ],
-    answers: [0, 1],
-    why: "A small IDF means df is close to N, so the word is common. TF-IDF is one weighting, not the only one. The count inside one document is only one way to write TF.",
-    whyZh: "IDF 小表示 df 接近 N，詞很常見。TF-IDF 只是其中一種加權。TF 也可以有別的計法，而且是對一份文件，不是對全庫。",
+    answers: [1],
+    why: "Answer B. The paper says one training set can produce more than one decision tree, so A is false. Naïve Bayes can handle more than two classes, so C is false. kNN can also handle more than two classes, by majority vote, so D is false.",
+    whyZh: "答案 B。卷上寫同一組訓練數據可以做出多過一棵決策樹，所以 A 錯。Naïve Bayes 可以做多類，所以 C 錯。kNN 也可以做多類，用多數票，所以 D 錯。",
   },
   {
     id: "s5",
-    lecture: "3",
-    prompt: "Which statements are TRUE?",
+    lecture: "5",
+    prompt: "Which of the following is/are FALSE?",
     options: [
-      "One training table can produce more than one decision tree.",
-      "kNN is sensitive to the choice of k.",
-      "Naïve Bayes cannot handle more than two classes.",
-      "kNN can handle more than two classes, by a majority vote.",
+      "The NameNode is the master that keeps HDFS metadata.",
+      "DataNodes store the data blocks.",
+      "The machines in one cluster may have different specifications.",
+      "Hadoop uses the heartbeat to find load imbalance.",
     ],
-    answers: [0, 1, 3],
-    why: "Several trees can fit one table. Both naïve Bayes and kNN are multi-class methods. kNN’s vote is why k matters.",
-    whyZh: "同一張表可以長出多過一棵樹。Naïve Bayes 同 kNN 都做得多類。kNN 靠多數票，所以 k 很影響結果。",
+    answers: [3],
+    why: "Answer D. The paper says Hadoop uses the heartbeat to detect the failure of a node, so D is false.",
+    whyZh: "答案 D。卷上寫 Hadoop 用 heartbeat 發現節點失效，所以 D 錯。",
   },
   {
     id: "s6",
-    lecture: "3",
-    prompt: "Which statements about association rules are TRUE?",
-    options: [
-      "confidence(X ⇒ Y) uses count(X) as the denominator.",
-      "support uses |D| as the denominator.",
-      "If one pair is infrequent, a larger set that contains that pair can be pruned before it is counted.",
-      "Every rule from one frequent itemset has the same confidence.",
-    ],
-    answers: [0, 1, 2],
-    why: "Rules from one itemset share support, count(I)/|D|, and differ in confidence, count(I)/count(left side).",
-    whyZh: "同一個頻繁項集出來的規則，support 都是 count(I)/|D|，confidence 跟左邊變，是 count(I)/count(左邊)。",
-  },
-  {
-    id: "s7",
-    lecture: "5",
-    prompt: "Which statements are FALSE?",
-    options: [
-      "The NameNode manages HDFS metadata.",
-      "DataNodes store the blocks.",
-      "A heartbeat is how Hadoop notices that a node has failed.",
-      "A heartbeat is how Hadoop detects load imbalance.",
-    ],
-    answers: [3],
-    why: "Heartbeat detects failure, not load imbalance. On these slides the block size is 64MB and the replication factor is 3.",
-    whyZh: "Heartbeat 用來發現節點失效，不是用來發現負載不均。這份投影片的 block 是 64MB，副本數是 3。",
-  },
-  {
-    id: "s8",
     lecture: "4",
-    prompt: "Which statements are FALSE?",
+    prompt: "Which of the following is/are FALSE?",
     options: [
-      "The JobTracker is the master that hands out tasks.",
-      "A TaskTracker runs map and reduce.",
-      "Load balance is there to reduce the risk of a system failure.",
-      "A heartbeat is a failure detector.",
+      "The JobTracker is the master that hands tasks out.",
+      "A TaskTracker runs Map and Reduce.",
+      "Load balance is there to lower the chance that the system fails.",
+      "The heartbeat is how a failure is detected.",
     ],
     answers: [2],
-    why: "Load balance is about finishing the job sooner, not about surviving a crash. Failure detection is the heartbeat.",
-    whyZh: "Load balance 是為了縮短整體運行時間，不是為了降低當機風險。發現失效的是 heartbeat。",
-  },
-  {
-    id: "s9",
-    lecture: "5",
-    prompt: "Which statements about Spark are TRUE?",
-    options: [
-      "map and filter are narrow transformations.",
-      "groupByKey is a wide transformation.",
-      "count is a transformation, so calling it does not run the job.",
-      "In a narrow transformation, one input partition contributes to only one output partition.",
-    ],
-    answers: [0, 1, 3],
-    why: "count, collect, and save are actions. A wide transformation sends one input partition to several output partitions, which is the shuffle.",
-    whyZh: "count、collect、save 是 action。Wide transformation 把一個輸入分區送到多個輸出分區，也就是 shuffle。",
-  },
-  {
-    id: "s10",
-    lecture: "6",
-    prompt: "Which statements are TRUE?",
-    options: [
-      "A sigmoid output lies in (0, 1).",
-      "The larger softmax entry of the scores (0, 2) is a different number from σ(2).",
-      "XNOR is not linearly separable.",
-      "On the slide, underfitting is fixed only by deleting features.",
-    ],
-    answers: [0, 2],
-    why: "$e^2 / (1 + e^2)$ is exactly σ(2), about 0.881. That is not the fraud entropy, which is also about 0.881 but uses $log_2$. Underfitting on the slide is more data, or a more powerful model.",
-    whyZh: "$e^2 / (1 + e^2)$ 就等於 σ(2)，約 0.881。這不是欺詐那題的 entropy，雖然那個也約 0.881，但用的是 $log_2$。投影片對 underfitting 是更多數據，或者更強的模型。",
-  },
-  {
-    id: "s11",
-    lecture: "7",
-    prompt: "Which statements are TRUE?",
-    options: [
-      "An unweighted shortest path is computed by BFS.",
-      "Dijkstra may be run on a negative edge weight.",
-      "Closeness of a vertex is 1 divided by the sum of its distances to the others.",
-      "In 2PC, a participant that cannot be reached is an automatic abort.",
-    ],
-    answers: [0, 2],
-    why: "Dijkstra needs non-negative weights. After a participant has voted yes, a lost coordinator can block the others. A missing vote is not by itself an abort.",
-    whyZh: "Dijkstra 不能用於負權。參與者投了 yes 之後，協調者失聯可以令其他人堵住。聯絡不上並不自動等於 abort。",
-  },
-  {
-    id: "s12",
-    lecture: "8",
-    prompt: "Which statements are TRUE?",
-    options: [
-      "Once a partition has happened, a system can still guarantee both consistency and availability.",
-      "CAP’s C is agreement between replicas. It is not ACID’s C.",
-      "Eventual consistency allows a delay. It does not mean the copies never agree.",
-      "The slide says every Google system is AP.",
-    ],
-    answers: [1, 2],
-    why: "The slide says Google and Amazon designed large systems with 24/7 availability as a goal, naming Dynamo. It does not say every Google system is AP.",
-    whyZh: "投影片說 Google 同 Amazon 把 24/7 可用性當重點來設計大型庫，並點名 Dynamo。不是說每一個 Google 系統都是 AP。",
-  },
-  {
-    id: "s13",
-    lecture: "9",
-    prompt: "Which statements are TRUE?",
-    options: [
-      "Lecture 9’s cost J divides by 2m. Lecture 6’s MSE does not divide by m.",
-      "The slide’s simple exponential smoothing uses the previous actual: $F_t = α Y_{t−1} + (1 − α) F_{t−1}$.",
-      "Accuracy should be read from the bias, because positive and negative errors cancel.",
-      "θ0 and θ1 must be updated together from the old values.",
-    ],
-    answers: [0, 1, 3],
-    why: "Bias can cancel. Accuracy on the slide is MAD. The two parameters of one gradient step share the same old θ.",
-    whyZh: "Bias 會正負抵消。投影片的準確度看 MAD。同一步的 θ0 同 θ1 要用同一組舊值。",
-  },
-  {
-    id: "s14",
-    lecture: "10",
-    prompt: "Which statements are TRUE?",
-    options: [
-      "The first principal component is the eigenvector of the largest eigenvalue.",
-      "Positive skew means the peak sits on the right.",
-      "On the slide, a boxplot’s min and max already leave outliers off the whisker.",
-      "PLS is unsupervised PCA under another name.",
-    ],
-    answers: [0, 2],
-    why: "Positive skew is a long tail on the large-value side, the right, not a peak on the right. PLS uses labels. PCA does not.",
-    whyZh: "正偏是大值那邊、也就是右邊的長尾，不是高峰在右邊。PLS 用標籤。PCA 不用。",
-  },
-  {
-    id: "s15",
-    lecture: "11",
-    prompt: "Which statements are TRUE on these slides?",
-    options: [
-      "A hypervisor manages virtual machines.",
-      "A Type 2 hypervisor runs on the host operating system.",
-      "The slide lists Hyper-V and containers with the Type 1 hypervisors.",
-      "With IaaS you still manage the guest operating system. With SaaS you do not.",
-    ],
-    answers: [0, 1, 3],
-    why: "The slide’s Type 1 examples are Oracle VM, Sun xVM, and VirtualLogic VLX. Hyper-V and containers are on the Type 2 page. Follow the slide in the exam.",
-    whyZh: "投影片的 Type 1 例子是 Oracle VM、Sun xVM、VirtualLogic VLX。Hyper-V 同 containers 寫在 Type 2 那頁。考試跟投影片。",
+    why: "Answer C. The paper says load balance is there to reduce the overall running time of a task, so C is false.",
+    whyZh: "答案 C。卷上寫 load balance 是為了縮短一個任務的整體運行時間，所以 C 錯。",
   },
 ];
 
-export const worked: WorkedItem[] = [
+export const shortAnswers: WorkedItem[] = [
   {
-    id: "w1",
-    lecture: "4",
+    id: "a1",
+    title: "Hypervisor",
+    prompt:
+      "What does a hypervisor do in virtualization? What is the difference between a Type-1 hypervisor and a Type-2 hypervisor?",
+    steps:
+      "A hypervisor is software that manages virtual machines. The difference given in the sample answer is that a Type-2 hypervisor must run on the operating system of the host machine.",
+    stepsZh:
+      "Hypervisor 是管理虛擬機的軟件。Sample 的答案只寫了一個分別：Type-2 hypervisor 必須跑在 host 機器的操作系統之上。",
+  },
+  {
+    id: "a2",
+    title: "Velocity",
+    prompt: "In the big-data V’s, what does velocity mean?",
+    steps: "Velocity is the speed of data generation in big data.",
+    stepsZh: "Velocity 是大數據裡數據產生的速度。",
+  },
+  {
+    id: "a3",
+    title: "Two kinds of Spark transformation",
+    prompt:
+      "By the number of output partitions, Spark transformations fall into two types. Name them and state the difference.",
+    steps:
+      "Narrow transformation and wide transformation. The difference is the number of output partitions. In a narrow transformation, each input partition contributes to one output partition. In a wide transformation, each input partition contributes to multiple output partitions.",
+    stepsZh:
+      "Narrow transformation 同 wide transformation。分別是輸出分區的數目。Narrow：每個輸入分區只貢獻一個輸出分區。Wide：每個輸入分區貢獻多個輸出分區。",
+  },
+  {
+    id: "a4",
     title: "MapReduce word count",
     prompt:
-      "Three notes. Count each word with one mapper per note and one reducer per distinct word. D1: tea milk tea bread. D2: milk milk bread. D3: tea bread bread water. Write each mapper’s output, each reducer’s input, and each reducer’s output.",
+      "Count the distinct words with MapReduce. There are enough mappers and reducers. Note 1: tea milk tea bread. Note 2: milk milk bread. Note 3: tea bread bread water. Give each mapper’s output, each reducer’s input, and each reducer’s output.",
     steps:
-      "Mapper 1 emits (tea, 1), (milk, 1), (tea, 1), (bread, 1). Mapper 2 emits (milk, 1), (milk, 1), (bread, 1). Mapper 3 emits (tea, 1), (bread, 1), (bread, 1), (water, 1). Shuffle groups by key. Tea was emitted three times, so the tea reducer outputs (tea, 3). Milk three times, (milk, 3). Bread four times, (bread, 4). Water once, (water, 1).",
+      "Mapper 1: (tea, 1), (milk, 1), (tea, 1), (bread, 1). Mapper 2: (milk, 1), (milk, 1), (bread, 1). Mapper 3: (tea, 1), (bread, 1), (bread, 1), (water, 1). Reducer tea receives (tea, 1), (tea, 1), (tea, 1) and outputs (tea, 3). Reducer milk receives three (milk, 1) and outputs (milk, 3). Reducer bread receives four (bread, 1) and outputs (bread, 4). Reducer water receives (water, 1) and outputs (water, 1).",
     stepsZh:
-      "Mapper 1：(tea, 1)、(milk, 1)、(tea, 1)、(bread, 1)。Mapper 2：(milk, 1)、(milk, 1)、(bread, 1)。Mapper 3：(tea, 1)、(bread, 1)、(bread, 1)、(water, 1)。按 key 歸併後，tea 三個 1，輸出 (tea, 3)；milk 三個 1，(milk, 3)；bread 四個 1，(bread, 4)；water 一個 1，(water, 1)。",
+      "Mapper 1：(tea, 1)、(milk, 1)、(tea, 1)、(bread, 1)。Mapper 2：(milk, 1)、(milk, 1)、(bread, 1)。Mapper 3：(tea, 1)、(bread, 1)、(bread, 1)、(water, 1)。Reducer tea 收到三個 (tea, 1)，輸出 (tea, 3)。milk 三個，輸出 (milk, 3)。bread 四個，輸出 (bread, 4)。water 一個，輸出 (water, 1)。",
   },
   {
-    id: "w2",
-    lecture: "3",
-    title: "Apriori on a new basket",
+    id: "a5",
+    title: "Two attributes, one picture",
     prompt:
-      "Four baskets: {p, q}, {p, q, r}, {q, r}, {p, s}. Minimum count is 2, so minsup = 2/4 = 0.5. List the frequent pairs, and say why {p, q, r} is not counted.",
+      "Each row is one person, with hours of exercise in a week and resting heart rate. We want to see whether those two attributes are correlated. Name one visualization and say why it helps.",
     steps:
-      "Singles: p in 3, q in 3, r in 2, s in 1. Drop {s}. Pairs from the remaining items: {p, q} in baskets 1 and 2, count 2; {p, r} only in basket 2, count 1; {q, r} in baskets 2 and 3, count 2. Keep {p, q} and {q, r}. Drop {p, r}. The candidate {p, q, r} contains {p, r}, which is not frequent, so Apriori prunes it and does not count it.",
-    stepsZh:
-      "單項：p 三次、q 三次、r 兩次、s 一次，丟掉 {s}。配對：{p, q} 兩次、{p, r} 一次、{q, r} 兩次。留下 {p, q} 同 {q, r}。{p, q, r} 包含不頻繁的 {p, r}，所以剪掉，不用再數。",
+      "A scatter plot. The sample’s reason is that one point shows two attributes of one record, and the trend of the points shows the correlation.",
+    stepsZh: "用 scatter plot。卷上的理由是：一個點畫出一條記錄的兩個屬性，所有點的走勢可以看出相關。",
   },
   {
-    id: "w3",
-    lecture: "3",
-    title: "kNN with Manhattan distance",
+    id: "a6",
+    title: "PCA with the given vectors",
     prompt:
-      "Predict q = [2, 4, 1, 3] with k = 3 and Manhattan distance. The labelled rows are v1 [1, 4, 2, 3] Yes, v2 [5, 1, 1, 0] No, v3 [2, 5, 3, 2] Yes, v4 [4, 4, 1, 6] No, v5 [0, 0, 1, 4] No.",
+      "Five items, written as (hours, mark): (4, 8), (6, 3), (2, 5), (8, 7), (1, 4). Use the eigenvalues and eigenvectors below. Do not recompute them. Eigenvalue 0.45 has vector [−1.1, 1]. Eigenvalue 8.20 has vector [0.65, 1]. Give the five 1-dimensional values after PCA, to 2 decimal places.",
     steps:
-      "d(v1) = |2−1| + |4−4| + |1−2| + |3−3| = 2, Yes. d(v2) = 3 + 3 + 0 + 3 = 9, No. d(v3) = 0 + 1 + 2 + 1 = 4, Yes. d(v4) = 2 + 0 + 0 + 3 = 5, No. d(v5) = 2 + 4 + 0 + 1 = 7, No. The three nearest are v1, v3, and v4: Yes, Yes, No. The majority is Yes.",
+      "8.20 is the larger eigenvalue, so use [0.65, 1]. Item 1: 4×0.65 + 8 = 10.60. Item 2: 6×0.65 + 3 = 6.90. Item 3: 2×0.65 + 5 = 6.30. Item 4: 8×0.65 + 7 = 12.20. Item 5: 1×0.65 + 4 = 4.65.",
     stepsZh:
-      "距離：v1 = 2（Yes）、v2 = 9（No）、v3 = 4（Yes）、v4 = 5（No）、v5 = 7（No）。最近三個是 v1、v3、v4，票是 Yes、Yes、No。多數是 Yes。",
+      "8.20 比較大，用 [0.65, 1]。五個值是 10.60、6.90、6.30、12.20、4.65。跟卷一樣，只用題目給的向量，不要自己再算。",
   },
   {
-    id: "w4",
-    lecture: "2",
-    title: "Centroid distance",
+    id: "a7",
+    title: "Filter, then the z-score",
     prompt:
-      "Cluster 1 holds (1, 2), (3, 4), (5, 0). Cluster 2 holds (7, 6), (9, 2). Give each centroid, then the Euclidean distance between the centroids, to 2 decimal places.",
+      "The values are 100, 250, 400, 1300 and 550. Keep only values smaller than 1000, then give the z-score of 400. Use (x − μ) / σ, where μ is the mean and σ is the population standard deviation.",
     steps:
-      "Centroid 1 is ((1+3+5)/3, (2+4+0)/3) = (3, 2). Centroid 2 is ((7+9)/2, (6+2)/2) = (8, 4). Distance $sqrt((3 − 8)^2 + (2 − 4)^2) = sqrt(29) ≈ 5.39$.",
+      "1300 is removed. The remaining values are 100, 250, 400 and 550. μ = (100 + 250 + 400 + 550) / 4 = 325. The population standard deviation is σ = 167.7051. The z-score of 400 is (400 − 325) / 167.7051 = 0.447.",
     stepsZh:
-      "中心 1 是 (3, 2)。中心 2 是 (8, 4)。距離 $sqrt((3 − 8)^2 + (2 − 4)^2) = sqrt(29) ≈ 5.39$。",
+      "去掉 1300。剩下 100、250、400、550。μ = 325。總體標準差 σ = 167.7051。400 的 z-score 是 (400 − 325) / 167.7051 = 0.447。",
   },
+];
+
+export const comprehensive: WorkedItem[] = [
   {
-    id: "w5",
-    lecture: "6",
-    title: "One forward pass, then the loss",
+    id: "c1",
+    title: "Sigmoid network, then the loss",
     prompt:
-      "Two inputs, two hidden units, one output. Every unit is a sigmoid. Round each activation to the nearest integer before it is used by the next layer. For x1 = 1 and x2 = 1 the weights are: hidden 1, bias −1, weights 2 and 1; hidden 2, bias 1, weights −3 and 0; output, bias 0, weights 1 and 2. The label is 0. Give the rounded activations and the mean squared error $(1/2)(h − y)^2$.",
+      "Two inputs, three hidden units and two outputs. Every one of those five units uses a sigmoid. w(j, i) is the weight from unit i in the previous layer to unit j, and w(j, 0) is the bias of unit j. An input counts as layer 0. For x1 = 2 and x2 = 1 the weights are: hidden 1, bias 1, weights 8 and 12; hidden 2, bias 1, weights −6 and −10; hidden 3, bias 1, weights 5 and −15; output 1, bias 1, weights 15, 8 and −6; output 2, bias 1, weights 10, 4 and −3. Part 1: find the two outputs. Round each activation to the nearest integer before the next layer uses it. Part 2: the ground truth is [1, 0]. Give the mean squared error, (sum of squared errors) / 2.",
     steps:
-      "Hidden 1: z = −1 + 2·1 + 1·1 = 2, σ(2) ≈ 0.881, rounds to 1. Hidden 2: z = 1 + (−3)·1 + 0·1 = −2, σ(−2) ≈ 0.119, rounds to 0. Output: z = 0 + 1·1 + 2·0 = 1, σ(1) ≈ 0.731, rounds to 1. With y = 0, $J = (1/2)(1 − 0)^2 = 0.5$. This is Lecture 6’s MSE: one half outside the square, and no 1/m.",
+      "Hidden 1: z = 1 + 8×2 + 12×1 = 29, sigmoid ≈ 1. Hidden 2: z = 1 + (−6)×2 + (−10)×1 = −21, sigmoid ≈ 0. Hidden 3: z = 1 + 5×2 + (−15)×1 = −4, sigmoid ≈ 0. Output 1: z = 1 + 15×1 + 8×0 + (−6)×0 = 16, sigmoid ≈ 1. Output 2: z = 1 + 10×1 + 4×0 + (−3)×0 = 11, sigmoid ≈ 1. The outputs are 1 and 1. Loss = ((1 − 1)^2 + (1 − 0)^2) / 2 = 0.5.",
     stepsZh:
-      "隱藏 1：z = 2，σ(2) ≈ 0.881，捨入到 1。隱藏 2：z = −2，σ(−2) ≈ 0.119，捨入到 0。輸出：z = 1，σ(1) ≈ 0.731，捨入到 1。y = 0，所以 $J = (1/2)(1 − 0)^2 = 0.5$。這是 Lecture 6 的 MSE，外面有 1/2，沒有再除 m。",
+      "隱藏層捨入後是 1、0、0。兩個輸出是 1 同 1。標籤是 [1, 0]，損失 = ((1 − 1)^2 + (1 − 0)^2) / 2 = 0.5。",
   },
   {
-    id: "w6",
-    lecture: "9",
-    title: "One SES forecast",
+    id: "c2",
+    title: "kNN, then two centroids",
     prompt:
-      "Actual sales are 8, 11, 9. α = 0.2. The forecast for the first period is 8. Using the slide formula $F_t = α Y_{t−1} + (1 − α) F_{t−1}$, give the forecast for period 4, the period after 9.",
+      "Six attributes and one class. v1 [2, 3, 1, 1, 4, 2] Positive. v2 [5, 1, 4, 3, 2, 6] Negative. v3 [1, 4, 3, 2, 5, 1] Positive. v4 [4, 3, 6, 1, 2, 4] Negative. v5 [2, 6, 4, 5, 5, 3] Negative. Part 1: classify q = [2, 3, 4, 1, 5, 2] by 3-nearest neighbours. The distance is Manhattan, the sum of absolute differences. Part 2: put v1, v2 and v3 in cluster 1, and v4 and v5 in cluster 2. Give the two centroids and the Euclidean distance between them, to 2 decimal places.",
     steps:
-      "F1 = 8. F2 = 0.2·8 + 0.8·8 = 8. F3 = 0.2·11 + 0.8·8 = 8.6. F4 = 0.2·9 + 0.8·8.6 = 1.8 + 6.88 = 8.68. The new actual is the previous one, Y_{t−1}, not the period you are forecasting.",
+      "d(v1) = 0 + 0 + 3 + 0 + 1 + 0 = 4, Positive. d(v2) = 3 + 2 + 0 + 2 + 3 + 4 = 14, Negative. d(v3) = 1 + 1 + 1 + 1 + 0 + 1 = 5, Positive. d(v4) = 2 + 0 + 2 + 0 + 3 + 2 = 9, Negative. d(v5) = 0 + 3 + 0 + 4 + 0 + 1 = 8, Negative. The three nearest are v1, v3 and v5: Positive, Positive, Negative. The majority is Positive. Centroid 1 is (2.67, 2.67, 2.67, 2, 3.67, 3). Centroid 2 is (3, 4.5, 5, 3, 3.5, 3.5). The Euclidean distance is 3.19.",
     stepsZh:
-      "F1 = 8。F2 = 0.2·8 + 0.8·8 = 8。F3 = 0.2·11 + 0.8·8 = 8.6。F4 = 0.2·9 + 0.8·8.6 = 8.68。用的是上一期實際值，不是你正在預測的那一期。",
-  },
-  {
-    id: "w7",
-    lecture: "1",
-    title: "Clip, then a z-score",
-    prompt:
-      "The values are 80, 40, 900, 1100, 260. Keep only values smaller than 1000, then standardise 900 with the population z-score $(x − μ) / σ$. Give μ, σ, and the z-score to 3 decimal places.",
-    steps:
-      "1100 is dropped. The four values are 80, 40, 900, 260. μ = (80 + 40 + 900 + 260) / 4 = 320. The squared deviations are 57600, 78400, 336400, and 3600, summing to 476000. The population variance divides by 4, so 119000, and σ = $sqrt(119000) ≈ 344.964$. z(900) = (900 − 320) / 344.964 ≈ 1.681.",
-    stepsZh:
-      "丟掉 1100。剩下 80、40、900、260。μ = 320。平方離差和是 476000，總體變異數除以 4 得 119000，σ = $sqrt(119000) ≈ 344.964$。z(900) = (900 − 320) / 344.964 ≈ 1.681。",
-  },
-  {
-    id: "w8",
-    lecture: "10",
-    title: "Project onto the larger eigenvector",
-    prompt:
-      "Five pairs (hours, score): (4, 8), (2, 5), (6, 9), (1, 3), (5, 7). You are given the eigenvalues and vectors already: 0.40 with [−0.5, 1], and 8.20 with [0.6, 1]. Produce the five 1-dimensional values. Do not rescale the printed vector, and do not subtract the mean. Keep 2 decimal places.",
-    steps:
-      "8.20 is larger than 0.40, so the direction is [0.6, 1]. Dot each pair with that vector. 4·0.6 + 8 = 10.40. 2·0.6 + 5 = 6.20. 6·0.6 + 9 = 12.60. 1·0.6 + 3 = 3.60. 5·0.6 + 7 = 10.00. The small eigenvalue is not the first component.",
-    stepsZh:
-      "8.20 比 0.40 大，方向用 [0.6, 1]。逐點做內積：10.40、6.20、12.60、3.60、10.00。小的特徵值不是第一主成分。題目叫你直接用印出來的向量，不要再單位化，也不要先減平均。",
-  },
-  {
-    id: "w9",
-    lecture: "8",
-    title: "Amdahl with a new serial fraction",
-    prompt: "10% of a program is serial and 5 processors are used. Give the speedup, and the speedup as the processor count goes to infinity.",
-    steps:
-      "s = 0.1 and the parallel fraction is 0.9. Speedup = 1 / (0.1 + 0.9/5) = 1 / 0.28 ≈ 3.57. As p → ∞ the parallel term vanishes, so the limit is 1/s = 10. s is the serial fraction, not the 90% that runs in parallel.",
-    stepsZh:
-      "s = 0.1，並行部分是 0.9。加速比 = 1 / (0.1 + 0.9/5) = 1 / 0.28 ≈ 3.57。p → ∞ 時上限是 1/s = 10。s 是串行比例，不是那 90%。",
-  },
-  {
-    id: "w10",
-    lecture: "3",
-    title: "Information gain on a new split",
-    prompt:
-      "Eight rows: 4 Yes and 4 No. A colour split puts 3 Yes and 1 No on red, and 1 Yes and 3 No on blue. Give the parent entropy, the entropy of one child, and the information gain.",
-    steps:
-      "The parent is balanced, so H = 1. One child has probabilities 3/4 and 1/4. $H = −(3/4) log_2(3/4) − (1/4) log_2(1/4) ≈ 0.311 + 0.500 = 0.811$. The other child has the same entropy. Both children have 4 of the 8 rows, so the weighted entropy is 0.811 and IG ≈ 1 − 0.811 = 0.189.",
-    stepsZh:
-      "父節點一半一半，H = 1。子節點概率 3/4 同 1/4，$H ≈ 0.811$。兩邊人數相同，加權後仍是 0.811。IG ≈ 1 − 0.811 = 0.189。",
+      "距離：v1 = 4（Positive）、v2 = 14（Negative）、v3 = 5（Positive）、v4 = 9（Negative）、v5 = 8（Negative）。最近三個是 Positive、Positive、Negative，多數是 Positive。中心 1 是 (2.67, 2.67, 2.67, 2, 3.67, 3)，中心 2 是 (3, 4.5, 5, 3, 3.5, 3.5)。歐氏距離是 3.19。",
   },
 ];

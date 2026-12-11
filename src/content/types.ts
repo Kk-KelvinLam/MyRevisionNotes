@@ -74,7 +74,6 @@ export type QuizItem = {
 
 export type WorkedItem = {
   id: string;
-  lecture: string;
   title: string;
   prompt: string;
   steps: string;
