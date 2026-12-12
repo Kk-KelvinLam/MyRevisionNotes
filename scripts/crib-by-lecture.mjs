@@ -115,6 +115,12 @@ const html = `<!DOCTYPE html>
         <h2>2 · A1 clustering</h2>
         <p><b>Example.</b> Centroid of (1,1), (1,3), (3,1), (3,3) is (2, 2). Complete link uses the farthest pair: (1,1) to (8,5) is √65 = 8.062. k = 3. Start at (0,0), (6,4), (1,5). Stop after 3 iterations. A tie takes the smaller index. Final centres (2,2), (7,5), (4,9) hold {A,B,C,D}, {E,F,G}, {H,I,J}.</p>
       </article>
+      <article>
+        <h2>Steps to write</h2>
+        <p><b>σ.</b> Mean, subtract, square, add, divide by n or n−1, square root, then z = (x−μ)/σ.</p>
+        <p><b>Apriori.</b> Count, drop below minsup, join, keep a set only if every subset was kept. conf = count(X∪Y)/count(X).</p>
+        <p><b>Bayes / k-means.</b> Count the class, count each feature inside it, multiply by P(class), compare, do not divide by P(X). k-means: nearest centre, tie takes the smaller index, replace the centre by the mean, repeat.</p>
+      </article>
     </div>
     <div>
       ${lec(
@@ -194,6 +200,7 @@ const html = `<!DOCTYPE html>
       <article>
         <h2>7 · Jaccard, restart, Dijkstra</h2>
         <p><b>Example.</b> A2, undirected neighbours: N(A) = {B, C}, N(D) = {B, C, E}. Intersection 2, union 3, Jaccard = 2/3 = 0.667. Directed PageRank, d = 0.8, n = 6, start at 1/6. After two iterations, to 3 d.p.: A 0.073, B 0.073, C 0.167, D 0.207, E 0.260, F 0.220. Strong components are {A,B}, {C,D}, {E,F}. Personalized restart returns to the named source. Dijkstra A→B 1, A→C 4, B→C 1, C→D 1 finishes at 0, 1, 2, 3. A negative edge: do not use Dijkstra.</p>
+        <p><b>One pass.</b> Old scores only. New scores must sum to 1. Season: year mean, quarter÷mean, average that quarter; divide to strip, multiply to restore. Largest IG is the root.</p>
       </article>
     </div>
     <div>
