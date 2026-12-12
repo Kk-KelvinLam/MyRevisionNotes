@@ -233,8 +233,8 @@ const html = `<!DOCTYPE html>
       </article>
       <article>
         <h2>10 · Determinant</h2>
-        <p><b>Formula.</b> For ${eq("[[a,b],[c,d]]")}, ${eq("\\det=ad-bc")}. Eigenvalues solve ${eq("\\det(A-\\lambda I)=0")}, which for 2×2 is ${eq("\\lambda^2-(a+d)\\lambda+(ad-bc)=0")}.</p>
-        <p><b>Example.</b> Drill matrix [[0, 1], [−2, −3]]. Then det(A−λI) = (−λ)(−3−λ) − (1)(−2) = λ² + 3λ + 2 = 0, so λ = −1 or −2. On the covariance, λ² − 104.6λ + 178.9875 = 0. Roots stay ≈ 1.74 and 102.86. The first component is the larger root.</p>
+        <p><b>Formula.</b> 2×2 ${eq("[[a,b],[c,d]]")}: ${eq("\\det=ad-bc")}. 3×3 ${eq("[[a,b,c],[d,e,f],[g,h,i]]")}: ${eq("a(ei-fh)-b(di-fg)+c(dh-eg)")}. The middle cofactor is subtracted. Eigenvalues solve ${eq("\\det(A-\\lambda I)=0")}.</p>
+        <p><b>Example.</b> 2×2 drill [[0, 1], [−2, −3]]: det(A−λI) = λ² + 3λ + 2 = 0, so λ = −1 or −2. 3×3 check, not a slide: [[1, 2, 3], [0, 1, 4], [5, 6, 0]] gives 1(0−24) − 2(0−20) + 3(0−5) = −24 + 40 − 15 = 1.</p>
       </article>
     </div>
   </div>
