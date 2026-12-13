@@ -577,7 +577,7 @@ export const lateLectures: Lecture[] = [
       { name: "Naïve", expr: "F_t = Y_{t−1}" },
       { name: "Bias", expr: "(Σ_{t=1}^{n} (Y_t − F_t)) / n" },
       { name: "MAD", expr: "(Σ_{t=1}^{n} |Y_t − F_t|) / n" },
-      { name: "SES", expr: "F_t = α Y_t + (1 − α) F_{t−1}" },
+      { name: "SES", expr: "slide: F_t = α Y_{t−1} + (1−α) F_{t−1}. Level after Y_t forecasts t+1: α Y_t + (1−α) F_{t−1}" },
     ],
     pitfalls: [
       "J 有 1/2，梯度裡的 1/m 沒有 1/2，因為導數把 2 消掉。",
