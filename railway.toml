@@ -1,8 +1,7 @@
 [build]
 builder = "NIXPACKS"
-buildCommand = "VITE_AUTH_ENABLED=false NITRO_PRESET=node-server PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm run build"
+buildCommand = "echo taken-down"
 
 [deploy]
-startCommand = "node .output/server/index.mjs"
-healthcheckPath = "/"
+startCommand = "node scripts/offline.mjs"
 restartPolicyType = "ON_FAILURE"
